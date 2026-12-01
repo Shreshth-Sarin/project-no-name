@@ -1,0 +1,24 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Godot text formats: always LF, diff as text
+*.gd       text eol=lf
+*.gdshader text eol=lf
+*.tscn     text eol=lf
+*.tres     text eol=lf
+*.import   text eol=lf
+*.uid      text eol=lf
+*.cfg      text eol=lf
+*.godot    text eol=lf
+*.json     text eol=lf
+
+# Art: never touch line endings, never try to diff/merge
+*.glb   binary
+*.gltf  text eol=lf
+*.png   binary
+*.jpg   binary
+*.wav   binary
+*.ogg   binary
+*.mp3   binary
+*.ttf   binary
+*.otf   binary

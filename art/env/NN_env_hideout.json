@@ -1,0 +1,376 @@
+{
+ "file": "NN_env_hideout.glb",
+ "atlas": "NN_env_hideout_atlas.png",
+ "emission": "NN_env_hideout_emit.png",
+ "tile_px": 32,
+ "materials": {
+  "M_NN_env_hideout": "all shell + props (nearest, no mipmaps)",
+  "M_NN_env_hideout_cloth": "clothes pile: same atlas, double-sided",
+  "M_NN_env_hideout_mirror": "mirror glass only: replace with a reflection / creator-camera texture"
+ },
+ "props": {
+  "street_door": {
+   "node": "NN_env_hideout_street_door",
+   "group": "core",
+   "role": "door",
+   "tris": 48
+  },
+  "neighbour_door": {
+   "node": "NN_env_hideout_neighbour_door",
+   "group": "clutter",
+   "role": "door",
+   "tris": 48
+  },
+  "apt_door": {
+   "node": "NN_env_hideout_apt_door",
+   "group": "core",
+   "role": "door",
+   "tris": 84
+  },
+  "window": {
+   "node": "NN_env_hideout_window",
+   "group": "shell",
+   "role": null,
+   "tris": 50
+  },
+  "radiator": {
+   "node": "NN_env_hideout_radiator",
+   "group": "shell",
+   "role": null,
+   "tris": 12
+  },
+  "pipe": {
+   "node": "NN_env_hideout_pipe",
+   "group": "shell",
+   "role": null,
+   "tris": 12
+  },
+  "fridge": {
+   "node": "NN_env_hideout_fridge",
+   "group": "core",
+   "role": null,
+   "tris": 12
+  },
+  "kitchenette": {
+   "node": "NN_env_hideout_kitchenette",
+   "group": "core",
+   "role": null,
+   "tris": 178
+  },
+  "calendar": {
+   "node": "NN_env_hideout_calendar",
+   "group": "clutter",
+   "role": null,
+   "tris": 12
+  },
+  "mattress": {
+   "node": "NN_env_hideout_mattress",
+   "group": "core",
+   "role": null,
+   "tris": 36
+  },
+  "tv": {
+   "node": "NN_env_hideout_tv",
+   "group": "core",
+   "role": "tv",
+   "tris": 58
+  },
+  "boombox": {
+   "node": "NN_env_hideout_boombox",
+   "group": "core",
+   "role": "tapes",
+   "tris": 60
+  },
+  "shop_table": {
+   "node": "NN_env_hideout_shop_table",
+   "group": "core",
+   "role": "shop",
+   "tris": 116
+  },
+  "chair": {
+   "node": "NN_env_hideout_chair",
+   "group": "core",
+   "role": null,
+   "tris": 72
+  },
+  "mirror_frame": {
+   "node": "NN_env_hideout_mirror_frame",
+   "group": "core",
+   "role": "mirror",
+   "tris": 12
+  },
+  "mirror_glass": {
+   "node": "NN_env_hideout_mirror_glass",
+   "group": "core",
+   "role": "mirror_glass",
+   "tris": 2
+  },
+  "ceiling_bulb": {
+   "node": "NN_env_hideout_ceiling_bulb",
+   "group": "shell",
+   "role": null,
+   "tris": 32
+  },
+  "hall_tube": {
+   "node": "NN_env_hideout_hall_tube",
+   "group": "shell",
+   "role": null,
+   "tris": 12
+  },
+  "rug": {
+   "node": "NN_env_hideout_rug",
+   "group": "clutter",
+   "role": null,
+   "tris": 12
+  },
+  "poster_fight": {
+   "node": "NN_env_hideout_poster_fight",
+   "group": "clutter",
+   "role": null,
+   "tris": 2
+  },
+  "poster_crown": {
+   "node": "NN_env_hideout_poster_crown",
+   "group": "clutter",
+   "role": null,
+   "tris": 2
+  },
+  "clothes_pile": {
+   "node": "NN_env_hideout_clothes_pile",
+   "group": "clutter",
+   "role": null,
+   "tris": 800
+  },
+  "clothes_rack": {
+   "node": "NN_env_hideout_clothes_rack",
+   "group": "clutter",
+   "role": "wardrobe",
+   "tris": 316
+  },
+  "pizza_boxes": {
+   "node": "NN_env_hideout_pizza_boxes",
+   "group": "clutter",
+   "role": null,
+   "tris": 24
+  },
+  "bottles": {
+   "node": "NN_env_hideout_bottles",
+   "group": "clutter",
+   "role": null,
+   "tris": 60
+  },
+  "hall_clutter": {
+   "node": "NN_env_hideout_hall_clutter",
+   "group": "clutter",
+   "role": null,
+   "tris": 64
+  }
+ },
+ "shell_tris": 470,
+ "lights": {
+  "LIGHT_bulb": {
+   "pos": [
+    3.25,
+    2.15,
+    4.0
+   ],
+   "color": [
+    1.0,
+    0.82,
+    0.58
+   ],
+   "watts_blender": 70.0
+  },
+  "LIGHT_tv": {
+   "pos": [
+    1.65,
+    0.85,
+    5.9
+   ],
+   "color": [
+    0.45,
+    0.62,
+    1.0
+   ],
+   "watts_blender": 12.0
+  },
+  "LIGHT_neon_window": {
+   "pos": [
+    3.6,
+    1.6,
+    1.75
+   ],
+   "color": [
+    1.0,
+    0.3,
+    0.55
+   ],
+   "watts_blender": 45.0
+  },
+  "LIGHT_hall_tube": {
+   "pos": [
+    0.0,
+    2.5,
+    2.6
+   ],
+   "color": [
+    0.82,
+    1.0,
+    0.86
+   ],
+   "watts_blender": 40.0
+  },
+  "LIGHT_stairwell": {
+   "pos": [
+    0.0,
+    4.6,
+    7.6
+   ],
+   "color": [
+    1.0,
+    0.55,
+    0.3
+   ],
+   "watts_blender": 15.0
+  },
+  "LIGHT_street_glass": {
+   "pos": [
+    0.0,
+    1.9,
+    0.4
+   ],
+   "color": [
+    0.55,
+    0.72,
+    1.0
+   ],
+   "watts_blender": 6.0
+  },
+  "LIGHT_hotplate": {
+   "pos": [
+    2.5,
+    1.05,
+    1.75
+   ],
+   "color": [
+    1.0,
+    0.4,
+    0.15
+   ],
+   "watts_blender": 4.0
+  },
+  "LIGHT_desk_lamp": {
+   "pos": [
+    3.23,
+    0.95,
+    1.772
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "watts_blender": 8.0
+  }
+ },
+ "markers": {
+  "SPAWN_intro": {
+   "pos": [
+    0.0,
+    0.0,
+    0.7
+   ],
+   "yaw_deg_blender": 0,
+   "info": "intro walk start, just inside the street door, facing down the hallway"
+  },
+  "WALK_hall": {
+   "pos": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "yaw_deg_blender": 0,
+   "info": "turn left here, into the apartment"
+  },
+  "WALK_door": {
+   "pos": [
+    1.4,
+    0.0,
+    4.0
+   ],
+   "yaw_deg_blender": 90,
+   "info": "through the apartment door"
+  },
+  "MIRROR_stand": {
+   "pos": [
+    4.35,
+    0.0,
+    4.0
+   ],
+   "yaw_deg_blender": 90,
+   "info": "the player stops here, 1.4 m from the mirror; creator opens"
+  },
+  "CAM_mirror_view": {
+   "pos": [
+    5.69,
+    1.5,
+    4.0
+   ],
+   "yaw_deg_blender": -90,
+   "info": "camera at the mirror looking back at the player (flip the image horizontally to read as a reflection)"
+  },
+  "INTERACT_mirror": {
+   "pos": [
+    4.6,
+    1.0,
+    4.0
+   ],
+   "yaw_deg_blender": 90,
+   "info": "re-open the creator"
+  },
+  "INTERACT_shop": {
+   "pos": [
+    3.6,
+    1.0,
+    2.85
+   ],
+   "yaw_deg_blender": 180,
+   "info": "jewelry shop (the stash tray), standing behind the chair"
+  },
+  "INTERACT_tapes": {
+   "pos": [
+    1.9,
+    0.8,
+    5.4
+   ],
+   "yaw_deg_blender": -90,
+   "info": "tape player (boombox)"
+  },
+  "SPAWN_hideout": {
+   "pos": [
+    3.0,
+    0.0,
+    3.0
+   ],
+   "yaw_deg_blender": 135,
+   "info": "return-to-hideout spawn"
+  },
+  "INTERACT_rack": {
+   "pos": [
+    4.7,
+    1.0,
+    2.9
+   ],
+   "yaw_deg_blender": 90,
+   "info": "clothes rack (outfit change hook, later)"
+  }
+ },
+ "colliders": "nodes named COL_*-colonly (Godot builds static collision only)",
+ "intro_walk": [
+  "SPAWN_intro",
+  "WALK_hall",
+  "WALK_door",
+  "MIRROR_stand"
+ ],
+ "upgrades": "groups: shell (walls, fixtures), core (furniture the hideout always has), clutter (swap or remove in later states)"
+}

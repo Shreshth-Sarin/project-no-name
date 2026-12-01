@@ -1,0 +1,28 @@
+# Godot 4+ cache: imported assets, shader cache, editor state. Rebuilt from the
+# source files + their .import files, so it never goes in git.
+.godot/
+
+# Android build template (installed per machine when you set up Android export)
+/android/
+
+# Export output (builds go outside the repo or in here)
+/build/
+*.apk
+*.aab
+*.ipa
+*.exe
+*.pck
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*~
+.vscode/
+.idea/
+
+# NOTE: keep these IN git (they are not junk):
+#   *.import   import settings per asset (filter, mipmaps, compression)
+#   *.uid      stable resource IDs for scripts/shaders (Godot 4.4+)
+#   export_presets.cfg   (passwords live in .godot/export_credentials.cfg, which is ignored)
