@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_atk"]
+
+[resource]
+script = ExtResource("1_atk")
+id = &"hook"
+windup_ms = 150.0
+active_ms = 95.0
+recovery_ms = 280.0
+damage = 16.0
+posture = 15.0
+range_m = 2.0
+arc_rad = 1.05
+max_targets = 2

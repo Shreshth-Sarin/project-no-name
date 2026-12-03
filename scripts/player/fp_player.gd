@@ -1,49 +1,55 @@
 class_name FPPlayer
 extends CharacterBody3D
-## First-person walker: WASD + mouse look. Used in the hideout now; the combat player builds on it later.
-## Numbers from game.js (updatePlayer / updateCamera / mousemove):
-##   walk 4.6 m/s, velocity damping k = 14, eye height 1.62 m, collision radius 0.4 m,
-##   yaw = sens × 0.0011 rad per mouse pixel, head bob 0.028 m at bob += dt × speed × 2.2.
+## First-person player: movement, mouse look and the camera. Port of game.js updatePlayer() (movement parts),
+## updateCamera() and the mousemove handler. Combat state lives in the PlayerCombat child.
+##   walk 4.6 m/s, velocity damping k = 14, eye 1.62 m, yaw = sens × 0.0011 rad per px, head bob 0.028 m,
+##   camera height per stance (+0.03 / 0 / -0.09), guard -0.03, slip dip and roll, screen shake, FOV kick.
+## Flick mode (free_look off): vertical mouse = stance (PlayerCombat), pitch is automatic: it aims at the nearest
+## opponent's chest and tilts a little with the stance. Free look (walking around the hideout): the mouse pitches.
 ##
-## Expected scene (scenes/player/player.tscn):
-##   Player (CharacterBody3D, this script)
-##   ├─ CollisionShape3D  (CapsuleShape3D r 0.4, h 1.8, at y 0.9)
-##   └─ Head (Node3D)     (y is set from EYE_HEIGHT at runtime)
-##      └─ Camera3D
+## Scene: Player (this) → CollisionShape3D, Body (kit), PlayerCombat, FPArms, Head (y 1.62) → Camera3D → ArmTargets
 
 const WALK_SPEED := 4.6
-const ACCEL_K := 14.0       # prototype: vel = damp(vel, target, 14, dt)
+const ACCEL_K := 14.0
 const EYE_HEIGHT := 1.62
-const MOUSE_K := 0.0011     # rad per pixel per sensitivity unit
-const PITCH_LIMIT := 1.2    # rad, prototype free-look clamp
-const BOB_AMP := 0.028
-const BOB_RATE := 2.2
+const MOUSE_K := 0.0011
+const PITCH_LIMIT := 1.2
+const STANCE_CAM_Y := [0.03, 0.0, -0.09]
+const STANCE_PITCH := [0.05, 0.0, -0.07]
 
-## Hideout: the mouse pitches the camera. Combat in "flick" mode turns this off:
-## vertical mouse motion becomes the stance stick and pitch is automatic (aim at the nearest opponent's chest).
-@export var free_look := true
+## Raw mouse motion in screen pixels while captured. PlayerCombat listens for the stance flick.
+signal look_input(relative: Vector2)
+
+## On: the mouse pitches the camera (walking around). Off: combat — vertical mouse is the stance stick.
+@export var free_look := false
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var combat: PlayerCombat = get_node_or_null("PlayerCombat")
 
 var yaw := 0.0
 var pitch := 0.0
-var _bob := 0.0
-var _move_amt := 0.0
+var bob := 0.0
+var move_amt := 0.0
+var look_vx := 0.0             ## recent horizontal mouse motion, for the arm sway (prototype lookVX)
+var look_vy := 0.0
+var _walk_vel := Vector3.ZERO  ## prototype p.vel (walking only; slip and lunge are added on top)
+var _st_y := 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _last_step := 0
 
 
 func _ready() -> void:
+	Fight.player = self
 	head.position.y = EYE_HEIGHT
 	camera.fov = GameData.cfg_get("fov")
-	camera.near = 0.05      # prototype camera near / far
+	camera.near = 0.05
 	camera.far = 120.0
 	GameData.cfg_changed.connect(_on_cfg_changed)
 	yaw = rotation.y
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-## Face a world yaw (radians, Godot convention: 0 = looking down -Z).
 func set_facing(yaw_rad: float) -> void:
 	yaw = yaw_rad
 	pitch = 0.0
@@ -52,43 +58,114 @@ func set_facing(yaw_rad: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		# screen_relative = raw screen pixels, not scaled by window stretch: closest match to the browser's movementX.
 		var d: Vector2 = event.screen_relative
+		look_input.emit(d)
 		var k: float = GameData.cfg_get("sens") * MOUSE_K
-		yaw -= d.x * k
+		var mx := clampf(d.x, -250.0, 250.0)
+		look_vx += mx
+		var locked := combat != null and combat.lock != null and Fight.hittable(combat.lock)
+		if not locked:
+			yaw -= mx * k
 		if free_look:
 			pitch = clampf(pitch - d.y * k, -PITCH_LIMIT, PITCH_LIMIT)
+			look_vy += d.y
 	elif event.is_action_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # placeholder until the pause menu exists
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # click back into the game
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_viewport().set_input_as_handled()
 
 
-func _process(delta: float) -> void:
-	# Look is applied every rendered frame (not per physics tick) so the mouse never feels stepped.
-	rotation.y = yaw
-	head.rotation.x = pitch
-	# Head bob, prototype updateCamera: sin(bob × 2) × 0.028 × moveAmt.
-	var speed := Vector2(velocity.x, velocity.z).length()
-	_move_amt = lerpf(_move_amt, clampf(speed / WALK_SPEED, 0.0, 1.0), 1.0 - exp(-10.0 * delta))
-	if speed > 1.0:
-		_bob += delta * speed * BOB_RATE
-	head.position.y = EYE_HEIGHT + sin(_bob * 2.0) * BOB_AMP * _move_amt
-
-
 func _physics_process(delta: float) -> void:
-	# get_vector returns a circle-clamped 2D input; forward is -y, which maps to -Z (Godot's forward).
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var wish := Basis(Vector3.UP, yaw) * Vector3(input.x, 0.0, input.y) * WALK_SPEED
+	var dead := combat != null and combat.dead
+	var speed := 0.0 if dead else WALK_SPEED * (combat.speed_mult() if combat else 1.0)
+	var wish := Basis(Vector3.UP, yaw) * Vector3(input.x, 0.0, input.y) * speed
 	var t := 1.0 - exp(-ACCEL_K * delta)
-	velocity.x = lerpf(velocity.x, wish.x, t)
-	velocity.z = lerpf(velocity.z, wish.z, t)
+	_walk_vel.x = lerpf(_walk_vel.x, wish.x, t)
+	_walk_vel.z = lerpf(_walk_vel.z, wish.z, t)
+	var extra := (combat.dodge_velocity() + combat.lunge_velocity()) if combat else Vector3.ZERO
+	velocity.x = _walk_vel.x + extra.x
+	velocity.z = _walk_vel.z + extra.z
 	if is_on_floor():
 		velocity.y = 0.0
 	else:
 		velocity.y -= _gravity * delta
 	move_and_slide()
+	# prototype: player and enemies push each other apart (60 / 40)
+	for e in Fight.enemies:
+		if not is_instance_valid(e) or e.state in ["dead", "thrown", "grabbed"]:
+			continue
+		var d: Vector3 = global_position - e.global_position
+		d.y = 0.0
+		var dist: float = d.length()
+		var m: float = 0.82 * e.scale_f
+		if dist < m and dist > 0.001:
+			var push: Vector3 = d * ((m - dist) / dist)
+			global_position += push * 0.6
+			e.global_position -= push * 0.4
+	var sp := Vector2(velocity.x, velocity.z).length()
+	move_amt = Fight.damp(move_amt, clampf(sp / WALK_SPEED, 0.0, 1.0), 10.0, delta)
+	if sp > 1.0:
+		bob += delta * sp * 2.2
+		var st := floori(bob / PI)
+		if st != _last_step:
+			_last_step = st
+			Fight.play("step")
+
+
+func _process(delta: float) -> void:
+	var rdt := Fight.rdt
+	# ── yaw assists (prototype updatePlayer) ──
+	if combat and not combat.dead:
+		var lock: Node3D = combat.lock
+		if lock and Fight.hittable(lock):
+			yaw += Fight.ang_to(lock) * minf(1.0, delta * 12.0)
+		elif GameData.cfg_get("soft_lock"):
+			var boss := _boss()
+			if boss and Fight.hittable(boss):
+				var a := Fight.ang_to(boss)
+				if absf(a) < 0.7 and Fight.dist_to(boss) < 7.0:
+					yaw += a * minf(1.0, delta * 2.2)
+		# automatic pitch in flick mode: aim at the nearest opponent's chest, tilt with the stance
+		if not free_look:
+			var tgt: Node3D = lock if lock else Fight.find_target(4.5, 0.9)
+			var tp := 0.0
+			if tgt:
+				tp = atan2(1.3 * tgt.scale_f - EYE_HEIGHT, maxf(0.9, Fight.dist_to(tgt))) * 0.6
+			tp += STANCE_PITCH[combat.stance]
+			pitch = Fight.damp(pitch, tp, 9.0, delta)
+	look_vx = Fight.damp(look_vx, 0.0, 10.0, rdt)
+	look_vy = Fight.damp(look_vy, 0.0, 10.0, rdt)
+	# ── camera (prototype updateCamera, first-person branch) ──
+	var tt := Fight.real_ms() * 0.001
+	var tr := Fight.trauma * Fight.trauma
+	var sy := (sin(tt * 37.1) + sin(tt * 23.7 + 1.3)) * 0.5 * tr * 0.045
+	var spt := (sin(tt * 41.3 + 2.1) + sin(tt * 29.9)) * 0.5 * tr * 0.045
+	var sr := sin(tt * 31.7 + 0.7) * tr * 0.06
+	var dodge_roll := 0.0
+	var dodge_dip := 0.0
+	var stance := 1
+	var guarding := false
+	if combat:
+		stance = combat.stance
+		guarding = combat.is_guarding()
+		if not combat.dodge.is_empty():
+			var k: float = (Fight.now - combat.dodge.t0) / combat.dodge.dur
+			dodge_roll = -combat.dodge.mr * 0.07 * sin(k * PI)
+			dodge_dip = -0.08 * sin(k * PI)
+	_st_y = Fight.damp(_st_y, STANCE_CAM_Y[stance], 22.0, rdt)
+	head.position.y = EYE_HEIGHT + _st_y + sin(bob * 2.0) * 0.028 * move_amt + (-0.03 if guarding else 0.0) + dodge_dip
+	rotation.y = yaw
+	head.rotation = Vector3(pitch + spt + Fight.pitch_kick, sy, Fight.roll + sr + dodge_roll)
+	camera.fov = float(GameData.cfg_get("fov")) + Fight.fov_kick
+
+
+func _boss() -> Node3D:
+	for e in Fight.enemies:
+		if is_instance_valid(e) and e.is_boss:
+			return e
+	return null
 
 
 func _on_cfg_changed(key: String, value: Variant) -> void:

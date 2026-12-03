@@ -20,5 +20,6 @@ environment = SubResource("Environment_qejuq")
 
 [node name="Player" parent="." unique_id=2075808303 instance=ExtResource("3_ed1to")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.7)
+free_look = true
 
 [editable path="NN_env_hideout"]

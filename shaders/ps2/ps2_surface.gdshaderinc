@@ -18,6 +18,7 @@ uniform float snap_amount : hint_range(0.0, 1.0, 0.05) = 1.0;   // per material:
 // the world and never clip into walls or enemies. The prototype got the same result with a second camera.
 instance uniform float ps2_viewmodel = 0.0;
 const float VIEWMODEL_DEPTH = 0.02;   // share of the depth range the arms use, right at the near plane
+const float VIEWMODEL_FOV = 72.0;     // degrees: the prototype's arm camera (armCam), whatever the world FOV is
 
 group_uniforms emission;
 uniform vec3 emission_color : source_color = vec3(0.0);
@@ -27,13 +28,23 @@ group_uniforms;
 
 void vertex() {
 	// POSITION must be written on every path once a shader writes it, so compute both and mix.
-	vec4 q = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	vec4 view = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	vec4 q = PROJECTION_MATRIX * view;
 	vec4 s = q;
 	if (ps2_snap_grid.x > 0.0 && ps2_snap_grid.y > 0.0)
 		s.xy = floor(q.xy / q.w * ps2_snap_grid + 0.5) / ps2_snap_grid * q.w;
-	vec4 p = mix(q, s, snap_amount * (1.0 - ps2_viewmodel));
-	// Godot 4 uses reversed Z: near plane = depth 1. Pull viewmodel depth into the top 2 % of the range.
-	p.z = mix(p.z, p.w - (p.w - p.z) * VIEWMODEL_DEPTH, ps2_viewmodel);
+	vec4 p = mix(q, s, snap_amount);
+	if (ps2_viewmodel > 0.5) {
+		// Arms: own FOV (like the prototype's arm camera), no snapping, and depth pulled against the near plane
+		// (Godot 4 uses reversed Z: near plane = depth 1) so they always draw in front of the world.
+		// Keep the signs: the renderer can bake a y flip into the projection (render targets).
+		mat4 proj = PROJECTION_MATRIX;
+		float f = 1.0 / tan(radians(VIEWMODEL_FOV) * 0.5);
+		proj[0][0] *= f / abs(proj[1][1]);
+		proj[1][1] = f * sign(proj[1][1]);
+		p = proj * view;
+		p.z = p.w - (p.w - p.z) * VIEWMODEL_DEPTH;
+	}
 	POSITION = p;
 }
 

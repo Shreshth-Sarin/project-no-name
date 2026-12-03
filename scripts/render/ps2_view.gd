@@ -65,6 +65,29 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_resize)
 	_apply_enabled()
 	_apply_snap()
+	if not Engine.is_editor_hint():
+		add_to_group(&"ps2_view")     # Fight.glitch() and the combat HUD find the view through this group
+
+
+## Where a world point lands on screen (this Control's space), through the camera inside the SubViewport.
+## The HUD uses it to draw crisp markers over the low-res image (prototype overlayScene). Check is_behind first.
+func world_to_screen(world: Vector3) -> Vector2:
+	var sv := get_sub_viewport()
+	var cam := sv.get_camera_3d() if sv else null
+	if cam == null:
+		return Vector2(-1e5, -1e5)
+	return cam.unproject_position(world) / Vector2(sv.size) * size
+
+
+func is_behind(world: Vector3) -> bool:
+	var sv := get_sub_viewport()
+	var cam := sv.get_camera_3d() if sv else null
+	return cam == null or cam.is_position_behind(world)
+
+
+func view_camera() -> Camera3D:
+	var sv := get_sub_viewport()
+	return sv.get_camera_3d() if sv else null
 
 
 func get_sub_viewport() -> SubViewport:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_atk"]
+
+[resource]
+script = ExtResource("1_atk")
+id = &"finisher"
+windup_ms = 210.0
+active_ms = 120.0
+recovery_ms = 380.0
+damage = 0.0
+posture = 0.0
+range_m = 3.0
+arc_rad = 0.9
+max_targets = 1

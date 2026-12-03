@@ -87,6 +87,40 @@ func _apply_view() -> void:
 		var fp_part := first_person and role in FP_ROLES
 		mi.layers = WORLD_LAYER if (fp_part or not first_person) else BODY_LAYER
 		mi.set_instance_shader_parameter(&"ps2_viewmodel", 1.0 if fp_part else 0.0)
+	_apply_arm_stretch()
+
+
+## First person: FPArmRig lengthens the upper arm and forearm to the prototype's proportions; stretch the meshes on
+## those bones to match (along the bone, +Y). Jewelry and glints are moved, not stretched. Third person: undo.
+func _apply_arm_stretch() -> void:
+	var arm_rig := find_child("FPArmRig", true, false) as FPArmRig
+	if arm_rig:
+		arm_rig.active = first_person
+	for i in 2:
+		var side := "L" if i == 0 else "R"
+		var k := arm_rig.stretch_factors(i) if (arm_rig and first_person) else Vector2.ONE
+		for bone_i in 2:
+			var att := find_child(("upperarm_" if bone_i == 0 else "forearm_") + side, true, false) as Node3D
+			if att == null:
+				continue
+			var f := k.x if bone_i == 0 else k.y
+			var stretch := Basis.from_scale(Vector3(1.0, f, 1.0))
+			for c in att.get_children():
+				var n := c as Node3D
+				if n == null:
+					continue
+				if not n.has_meta(&"nn_rest"):
+					n.set_meta(&"nn_rest", n.transform)
+				var rest: Transform3D = n.get_meta(&"nn_rest")
+				var mi := n as MeshInstance3D
+				if mi and not String(mi.name).contains("_jwl_"):
+					n.transform = Transform3D(stretch, Vector3.ZERO) * rest
+				else:
+					# keep the shape: move its centre to where the stretched arm puts it
+					var c0 := rest.origin
+					if mi:
+						c0 = rest * mi.mesh.get_aabb().get_center()
+					n.transform = Transform3D(rest.basis, rest.origin + stretch * c0 - c0)
 
 
 # Manifest names use Blender's ".L" / ".R"; glTF import turns the dot into "_".
