@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://orcukmnbyx6x"]
+
+[ext_resource type="PackedScene" uid="uid://osv01cecqljl" path="res://art/env/NN_env_hideout.glb" id="1_hcqsc"]
+[ext_resource type="Script" uid="uid://crlnr28y7yix6" path="res://scripts/world/hideout.gd" id="1_xaypy"]
+[ext_resource type="PackedScene" uid="uid://bpj3an6tkhrit" path="res://scenes/player/player.tscn" id="3_ed1to"]
+
+[sub_resource type="Environment" id="Environment_qejuq"]
+background_mode = 1
+background_color = Color(0.07058824, 0.050980393, 0.0627451, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22745098, 0.14117648, 0.1882353, 1)
+
+[node name="hideout" type="Node3D" unique_id=693796862]
+script = ExtResource("1_xaypy")
+
+[node name="NN_env_hideout" parent="." unique_id=1233589593 instance=ExtResource("1_hcqsc")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2128616639]
+environment = SubResource("Environment_qejuq")
+
+[node name="Player" parent="." unique_id=2075808303 instance=ExtResource("3_ed1to")]
+
+[editable path="NN_env_hideout"]
