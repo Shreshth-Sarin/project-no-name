@@ -63,6 +63,12 @@ func _check(path: String) -> Dictionary:
 				var mat := m.surface_get_material(i)
 				if mat is BaseMaterial3D and not mats.has(mat.resource_name):
 					mats[mat.resource_name] = _mat(mat)
+				elif mat is ShaderMaterial and not mats.has(mat.resource_name):
+					var sm := mat as ShaderMaterial
+					var tex: Texture2D = sm.get_shader_parameter("albedo_tex")
+					mats[mat.resource_name] = {"shader": sm.shader.resource_path.get_file() if sm.shader else "none",
+							"albedo": "%dx%d" % [tex.get_width(), tex.get_height()] if tex else "none",
+							"emission": sm.get_shader_parameter("emission_color") != null and sm.get_shader_parameter("emission_color") != Color.BLACK}
 		if n is CollisionShape3D and n.shape:
 			col_shapes[n.shape.get_class()] = col_shapes.get(n.shape.get_class(), 0) + 1
 			if n.shape is BoxShape3D and not col_shapes.has("sample"):

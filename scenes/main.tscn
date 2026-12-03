@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://e5hao3yrk500"]
+
+[ext_resource type="Script" uid="uid://cxvcrga0aiccb" path="res://scripts/render/ps2_view.gd" id="1_view"]
+[ext_resource type="PackedScene" uid="uid://orcukmnbyx6x" path="res://scenes/hideout/hideout.tscn" id="2_hideout"]
+[ext_resource type="Script" uid="uid://dkt8rbnpv8y0d" path="res://ui/debug/shader_tuner.gd" id="3_tuner"]
+
+[node name="Main" type="Node" unique_id=843036783]
+
+[node name="PS2View" type="Control" parent="." unique_id=1633974125]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_view")
+
+[node name="SubViewport" type="SubViewport" parent="PS2View" unique_id=779070753]
+size = Vector2i(793, 270)
+render_target_update_mode = 4
+
+[node name="hideout" parent="PS2View/SubViewport" unique_id=2086078100 instance=ExtResource("2_hideout")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=311765408]
+
+[node name="ShaderTuner" type="PanelContainer" parent="HUD" unique_id=1518953053 node_paths=PackedStringArray("view")]
+script = ExtResource("3_tuner")
+view = NodePath("../../PS2View")

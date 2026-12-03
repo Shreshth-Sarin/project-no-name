@@ -1,0 +1,36 @@
+// PS2 surface: textured, Lambert-lit (no specular, like the prototype's MeshLambertMaterial), with vertex snapping.
+// The import plugin (addons/nn_import) switches every imported material to this, copying the texture, colour and
+// emission over. Shared by ps2_surface.gdshader (one-sided) and ps2_surface_double.gdshader (cloth pile).
+//
+// Vertex snapping (game.js psxPatch): clip-space x/y snapped to a coarse grid = the PS1/PS2 wobble.
+// The grid is one global for every material: Project Settings → Shader Globals → ps2_snap_grid (vec2).
+// PS2View sets it at runtime from its "Snap Grid" property. (0, 0) = snapping off.
+
+global uniform vec2 ps2_snap_grid;
+
+uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable, hint_default_white;
+uniform bool use_vertex_color = false;
+uniform float snap_amount : hint_range(0.0, 1.0, 0.05) = 1.0;   // per material: 0 = never wobbles
+
+group_uniforms emission;
+uniform vec3 emission_color : source_color = vec3(0.0);
+uniform float emission_energy : hint_range(0.0, 16.0, 0.05) = 1.0;
+uniform sampler2D emission_tex : source_color, filter_nearest_mipmap, repeat_enable, hint_default_white;
+group_uniforms;
+
+void vertex() {
+	// POSITION must be written on every path once a shader writes it, so compute both and mix.
+	vec4 q = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	vec4 s = q;
+	if (ps2_snap_grid.x > 0.0 && ps2_snap_grid.y > 0.0)
+		s.xy = floor(q.xy / q.w * ps2_snap_grid + 0.5) / ps2_snap_grid * q.w;
+	POSITION = mix(q, s, snap_amount);
+}
+
+void fragment() {
+	vec4 a = texture(albedo_tex, UV) * albedo_color;
+	if (use_vertex_color) a *= COLOR;
+	ALBEDO = a.rgb;
+	EMISSION = emission_color * texture(emission_tex, UV).rgb * emission_energy;
+}

@@ -13,6 +13,9 @@
 *.exe
 *.pck
 
+# Test screenshots written by tests/*_check scenes
+/tests/_out/
+
 # OS / editor junk
 .DS_Store
 Thumbs.db

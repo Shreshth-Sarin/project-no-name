@@ -1,0 +1,49 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwb38xsed6tvn"]
+
+[ext_resource type="Shader" uid="uid://cx44ue2y7yj1h" path="res://shaders/ps2/ps2_post.gdshader" id="1_post"]
+
+[resource]
+shader = ExtResource("1_post")
+shader_parameter/glitch_amount = 0.0
+shader_parameter/glitch_block_px = 8.0
+shader_parameter/glitch_chance = 0.18
+shader_parameter/glitch_shift = 0.03
+shader_parameter/glitch_rate = 14.0
+shader_parameter/chroma_enabled = true
+shader_parameter/chroma_base = 0.0012
+shader_parameter/chroma_glitch = 0.004
+shader_parameter/smear_enabled = true
+shader_parameter/smear_px = 2.0
+shader_parameter/smear_mix = 0.22
+shader_parameter/blur_amount = 0.0
+shader_parameter/blur_step_px = 2.0
+shader_parameter/bloom_enabled = true
+shader_parameter/bloom_threshold = 0.62
+shader_parameter/bloom_radius_px = 3.0
+shader_parameter/bloom_strength = 0.35
+shader_parameter/grade_enabled = true
+shader_parameter/grade_shadow = Color(0.101961, 0.0588235, 0.0313726, 1)
+shader_parameter/grade_highlight = Color(1, 0.941176, 0.847059, 1)
+shader_parameter/grade_amount = 0.35
+shader_parameter/grade_low = 0.02
+shader_parameter/grade_high = 0.95
+shader_parameter/contrast_enabled = true
+shader_parameter/contrast_gamma = 1.12
+shader_parameter/contrast_gain = 1.06
+shader_parameter/tint_color = Color(0, 0, 0, 1)
+shader_parameter/tint_strength = 0.12
+shader_parameter/dither_enabled = true
+shader_parameter/dither_levels = 26.0
+shader_parameter/dither_cell_px = 2.0
+shader_parameter/dither_strength = 0.9
+shader_parameter/scanlines_enabled = true
+shader_parameter/scanline_period_px = 3.0
+shader_parameter/scanline_width_px = 1.0
+shader_parameter/scanline_brightness = 0.86
+shader_parameter/grain_enabled = true
+shader_parameter/grain_amount = 0.06
+shader_parameter/vignette_enabled = true
+shader_parameter/vignette_inner = 0.25
+shader_parameter/vignette_outer = 0.85
+shader_parameter/vignette_darkest = 0.55
+shader_parameter/vignette_aspect = 1.25
