@@ -74,6 +74,7 @@ const SAVE_DEFAULTS := {
 	"equip": {},        # slot -> jewel id
 	"tapes": {},        # level index -> true
 	"hideout_track": 0,
+	"look": {},          # player look (NN_chr_player_kit.json default_look shape); empty = kit default. Added 2026-12-03
 }
 
 var cfg: Dictionary = DEFAULTS.duplicate(true)

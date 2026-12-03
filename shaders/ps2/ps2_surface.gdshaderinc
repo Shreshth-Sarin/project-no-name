@@ -13,6 +13,12 @@ uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enabl
 uniform bool use_vertex_color = false;
 uniform float snap_amount : hint_range(0.0, 1.0, 0.05) = 1.0;   // per material: 0 = never wobbles
 
+// Per mesh instance, set by code (PlayerBody): 1 = first-person arm ("viewmodel"). No vertex snapping (the
+// prototype never snapped its arms) and depth squeezed against the near plane, so the arms always draw in front of
+// the world and never clip into walls or enemies. The prototype got the same result with a second camera.
+instance uniform float ps2_viewmodel = 0.0;
+const float VIEWMODEL_DEPTH = 0.02;   // share of the depth range the arms use, right at the near plane
+
 group_uniforms emission;
 uniform vec3 emission_color : source_color = vec3(0.0);
 uniform float emission_energy : hint_range(0.0, 16.0, 0.05) = 1.0;
@@ -25,7 +31,10 @@ void vertex() {
 	vec4 s = q;
 	if (ps2_snap_grid.x > 0.0 && ps2_snap_grid.y > 0.0)
 		s.xy = floor(q.xy / q.w * ps2_snap_grid + 0.5) / ps2_snap_grid * q.w;
-	POSITION = mix(q, s, snap_amount);
+	vec4 p = mix(q, s, snap_amount * (1.0 - ps2_viewmodel));
+	// Godot 4 uses reversed Z: near plane = depth 1. Pull viewmodel depth into the top 2 % of the range.
+	p.z = mix(p.z, p.w - (p.w - p.z) * VIEWMODEL_DEPTH, ps2_viewmodel);
+	POSITION = p;
 }
 
 void fragment() {

@@ -1,0 +1,96 @@
+class_name PlayerBody
+extends Node3D
+## Full-body player model (art/chr/NN_chr_player_kit.glb). Attach to the instanced .glb root inside player.tscn.
+##  - Outfit: shows one hair / top / bottom / shoes item and the equipped jewelry, hides the rest (the .glb holds every
+##    piece). Look comes from GameData.save["look"] (empty = the kit's default_look); jewelry from GameData.save["equip"].
+##  - First person: the camera sees only the arms (manifest rule "first_person": hands, forearms, and the top's
+##    upperarm / sleeve / cuff). Every other mesh goes on render layer 2 ("Player body"), which the FP camera's
+##    cull mask leaves out. Cutscene / finisher cameras keep layer 2 on and see the whole body.
+##  - The FP arm meshes are drawn as a "viewmodel" (ps2_viewmodel instance uniform in ps2_surface): no vertex snap,
+##    depth pulled to the near plane, so fists never clip into walls or enemies. Off for third-person shots.
+## Game only (not @tool): in the editor every outfit piece shows at once. Running it in the editor would write ~200
+## visibility overrides into player.tscn.
+
+const KIT_JSON := "res://art/chr/NN_chr_player_kit.json"
+const BODY_LAYER := 2            # render layer 2 (bit value 2)
+const WORLD_LAYER := 1
+const FP_ROLES := ["hand", "forearm", "upperarm", "sleeve", "sleeve_full", "cuff"]
+const CATEGORIES := ["hair", "top", "bottom", "shoes"]
+
+## On: gameplay view (arms only, viewmodel). Off: third person (everything on layer 1, normal depth, wobble).
+## Finisher / cutscene code sets this off while its camera is live.
+@export var first_person := true:
+	set(v):
+		first_person = v
+		if is_inside_tree():
+			_apply_view()
+
+var manifest: Dictionary
+var look: Dictionary             # current look (default_look merged with the saved look)
+var _meshes := {}                # Godot node name -> MeshInstance3D
+
+
+func _ready() -> void:
+	var json := load(KIT_JSON) as JSON
+	if json == null:
+		push_error("PlayerBody: can't load %s" % KIT_JSON)
+		return
+	manifest = json.data
+	for mi in find_children("*", "MeshInstance3D", true, false):
+		_meshes[String(mi.name)] = mi
+	apply_look(GameData.save.get("look", {}))
+	apply_jewelry(GameData.save.get("equip", {}))
+	_apply_view()
+
+
+## look = same shape as the manifest's default_look ({"hair": {"id": "fade"}, "top": {"id": "tee"}, ...}).
+## Missing keys fall back to default_look. Colours (runtime recolour bake) are not applied yet.
+func apply_look(new_look: Dictionary) -> void:
+	look = (manifest.default_look as Dictionary).duplicate(true)
+	look.merge(new_look, true)
+	for cat in CATEGORIES:
+		var chosen: String = look[cat].id
+		var items: Dictionary = manifest.categories[cat]
+		for id in items:
+			for m in items[id].meshes:
+				_show(m, id == chosen)
+	_hide_hair_under_hat()
+
+
+## equip = GameData.save.equip shape: slot -> jewel id (neck, wristL, wristR, rings, face, head).
+func apply_jewelry(equip: Dictionary) -> void:
+	var items: Dictionary = manifest.categories.jewelry
+	for id in items:
+		var on: bool = equip.get(items[id].slot) == id
+		for m in items[id].meshes:
+			_show(m, on)
+		for g in items[id].get("glints", []):
+			var n := find_child(g, true, false) as Node3D
+			if n:
+				n.visible = on
+	look["_hat"] = equip.get("head", "")
+	_hide_hair_under_hat()
+
+
+func _hide_hair_under_hat() -> void:
+	if look.is_empty():
+		return
+	var hair: Dictionary = manifest.categories.hair[look.hair.id]
+	var hat: String = look.get("_hat", "")
+	for m in hair.meshes:
+		_show(m, hat == "" or not (m in hair.hide_under_hat))
+
+
+func _apply_view() -> void:
+	for mi: MeshInstance3D in _meshes.values():
+		var role: String = mi.get_meta("extras", {}).get("nn_role", "")
+		var fp_part := first_person and role in FP_ROLES
+		mi.layers = WORLD_LAYER if (fp_part or not first_person) else BODY_LAYER
+		mi.set_instance_shader_parameter(&"ps2_viewmodel", 1.0 if fp_part else 0.0)
+
+
+# Manifest names use Blender's ".L" / ".R"; glTF import turns the dot into "_".
+func _show(manifest_name: String, on: bool) -> void:
+	var mi: MeshInstance3D = _meshes.get(manifest_name.replace(".", "_"))
+	if mi:
+		mi.visible = on

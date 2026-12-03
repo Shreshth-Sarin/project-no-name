@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://bpj3an6tkhrit"]
+[gd_scene load_steps=5 format=3 uid="uid://bpj3an6tkhrit"]
 
 [ext_resource type="Script" uid="uid://dp1vkw63w07o6" path="res://scripts/player/fp_player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" path="res://art/chr/NN_chr_player_kit.glb" id="2_kit"]
+[ext_resource type="Script" path="res://scripts/player/player_body.gd" id="3_body"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qejuq"]
 radius = 0.4
@@ -13,7 +15,41 @@ script = ExtResource("1_8afob")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_qejuq")
 
+[node name="Body" parent="." instance=ExtResource("2_kit")]
+transform = Transform3D(-0.93, 0, 0, 0, 0.93, 0, 0, 0, -0.93, 0, 0, 0)
+script = ExtResource("3_body")
+
+[node name="ArmIK" type="TwoBoneIK3D" parent="Body/NN_chr_player_rig/Skeleton3D"]
+setting_count = 2
+settings/0/target_node = NodePath("../../../../Head/Camera3D/ArmTargets/HandL")
+settings/0/pole_node = NodePath("../../../../Head/Camera3D/ArmTargets/PoleL")
+settings/0/root_bone_name = "upperarm.L"
+settings/0/middle_bone_name = "forearm.L"
+settings/0/end_bone_name = "hand.L"
+settings/1/target_node = NodePath("../../../../Head/Camera3D/ArmTargets/HandR")
+settings/1/pole_node = NodePath("../../../../Head/Camera3D/ArmTargets/PoleR")
+settings/1/root_bone_name = "upperarm.R"
+settings/1/middle_bone_name = "forearm.R"
+settings/1/end_bone_name = "hand.R"
+
 [node name="Head" type="Node3D" parent="." unique_id=120563284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1768300307]
+cull_mask = 1048573
+
+[node name="ArmTargets" type="Node3D" parent="Head/Camera3D"]
+
+[node name="HandL" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.15, -0.46)
+
+[node name="HandR" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.15, -0.46)
+
+[node name="PoleL" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.75, 0.15)
+
+[node name="PoleR" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -0.75, 0.15)
+
+[editable path="Body"]

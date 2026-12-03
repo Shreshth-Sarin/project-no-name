@@ -124,6 +124,11 @@ debug_toggle={
 ]
 }
 
+[layer_names]
+
+3d_render/layer_1="World"
+3d_render/layer_2="Player body (hidden in first person)"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
