@@ -73,7 +73,7 @@ func now() -> float:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
+	if event.is_echo() or Fight.cinematic:
 		return
 	if event.is_action_pressed("guard"):
 		guard_down()
@@ -95,7 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Prototype mousemove (flick mode): mostly-vertical motion moves a virtual stick; horizontal turns or switches lock.
 func _on_look_input(rel: Vector2) -> void:
-	if dead or player.free_look or GameData.cfg_get("stance_mode") != "flick":
+	if dead or player.free_look or Fight.cinematic or GameData.cfg_get("stance_mode") != "flick":
 		return
 	var mx := clampf(rel.x, -250.0, 250.0)
 	var my := clampf(rel.y, -250.0, 250.0)
@@ -225,6 +225,8 @@ func act_phase(a: Dictionary = action) -> Array:
 func _resolve_hit(a: Dictionary) -> void:
 	var data: AttackData = a.data
 	Fight.play("whoosh", [a.kind != &"straight"])
+	if a.get("cine", false):
+		return                       # a cinematic punch: ParryKill handles the impact
 	if a.kind == &"finisher":
 		var e = a.target
 		if e and is_instance_valid(e) and e.state == "broken" and Fight.dist_to(e) < data.range_m + 0.6:
@@ -416,6 +418,13 @@ func _on_parry(e, a: Dictionary, off: float) -> void:
 	Fight.callout("PARRY ×%d" % chain if chain >= 2 else "PARRY", "parry")
 	Fight.readout("PARRY · %s" % Fight.fmt_off(off), "good")
 	parried.emit(e, off)
+	if GameData.cfg_get("parry_kill") and not e.is_boss and not Fight.cinematic and is_instance_valid(player):
+		# Not in the prototype: parrying a goon kills it, in a third-person slow-motion shot.
+		# Bosses keep the prototype parry (posture damage + recoil), so their fights stay posture → break → finish.
+		var pk: Node = preload("res://scripts/combat/parry_kill.gd").new()
+		add_child(pk)
+		pk.start(self, e, &"L" if side_hand == &"R" else &"R")
+		return
 	e.on_parried(a)
 
 

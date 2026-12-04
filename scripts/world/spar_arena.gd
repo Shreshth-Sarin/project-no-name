@@ -30,8 +30,11 @@ const PROPS := [[-8.0, -8.0, 2.3, 1.3], [8.5, 5.5, 1.3, 2.3], [-7.5, 7.5, 2.3, 1
 		[-10.6, 0.8, 1.2, 1.2], [3.5, 10.6, 1.3, 1.3]]
 const SURFACE := preload("res://shaders/ps2/ps2_surface.gdshader")
 
-## Spawn the sparring partner when the level starts (off = empty arena for walking around).
+## Spawn an opponent when the level starts (off = empty arena for walking around).
 @export var spawn_partner := true
+## Who you spar with. "Goon": the prototype's basic goon (parry kills it, no guard). "Sparring partner": the
+## prototype's Spar opponent (boss rules: adaptive guard, combos, feints, posture break + finisher).
+@export_enum("Goon", "Sparring partner") var partner := "Goon"
 
 ## Largest cell when surfaces are split (m). Smaller = less vertex wobble, more triangles.
 const CELL := 1.0
@@ -58,12 +61,46 @@ func _ready() -> void:
 		p.global_position = Vector3(0, 0, 4)
 		p.set_facing(0.0)
 	if spawn_partner:
-		var e := Enemy.new()
-		e.name = "SparPartner"
-		e.setup(EnemyDefs.SPAR, true)
-		add_child(e)
-		e.global_position = Vector3(0, 0, 1.6)
+		_spawn_partner(Vector3(0, 0, 1.6))
 	Fight.banner("SPARRING", "NO DAMAGE · READ THE HEIGHT · GUARD ON IMPACT")
+
+
+## Spar: when the partner is knocked out (parry kill), a fresh one walks in a few seconds later.
+const RESPAWN_S := 3.0
+var _down_since := -1.0
+
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint() or not spawn_partner or Fight.cinematic:
+		return
+	var partner := get_node_or_null("SparPartner") as Enemy
+	if partner and partner.state == "dead":
+		if _down_since < 0.0:
+			_down_since = Fight.real_ms()
+		elif Fight.real_ms() - _down_since > RESPAWN_S * 1000.0:
+			_down_since = -1.0
+			partner.name = "SparPartnerDown"
+			partner.queue_free()
+			_spawn_partner()
+	elif partner == null:
+		_spawn_partner()
+
+
+func _spawn_partner(at := Vector3.INF) -> void:
+	var e := Enemy.new()
+	e.name = "SparPartner"
+	if partner == "Goon":
+		e.setup(EnemyDefs.GOON, false)
+	else:
+		e.setup(EnemyDefs.SPAR, true)
+	add_child(e)
+	var pos := Vector3(0, 0, 1.6) if at == Vector3.INF else at
+	var p := Fight.player as FPPlayer
+	if p and at == Vector3.INF:
+		pos = p.global_position + Basis(Vector3.UP, p.yaw) * Vector3(0, 0, -3.5)
+		pos.x = clampf(pos.x, -H + 2.0, H - 2.0)
+		pos.z = clampf(pos.z, -H + 2.0, H - 2.0)
+	e.global_position = Vector3(pos.x, 0.0, pos.z)
 
 
 func _exit_tree() -> void:

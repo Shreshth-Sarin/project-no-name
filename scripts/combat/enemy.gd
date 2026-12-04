@@ -51,6 +51,9 @@ var stagger_dur := 300.0
 var block_streak := 0
 var inside := true
 var seed := randf() * 10.0
+var vy := 0.0
+var spin := 0.0
+var landed := true
 
 var _vis: Node3D
 var _upper: Node3D
@@ -207,12 +210,16 @@ func _process(delta: float) -> void:
 	var turn := 8.0
 	var sp: float = def.speed
 	var k := now - st
+	if state == "dead":
+		_update_dead(dt)
+		_pose(dt)
+		return
 	if not (state in ["broken", "dead"]) and now - last_post_t > 1500.0:
 		var rate: float = def.regen * (0.35 + 0.65 * hp / hp_max) if is_boss else def.regen
 		posture = maxf(0.0, posture - rate * dt * (1.3 if guarding else 1.0))
 	match state:
 		"stalk":
-			guarding = true
+			guarding = is_boss or def.get("guards", false)    # prototype: goons only guard if their type does
 			if now > guard_swap_t:
 				var tot: float = heights_seen[0] + heights_seen[1] + heights_seen[2]
 				if tot > 0.5 and randf() < def.get("guard_adapt", 0.0):
@@ -352,6 +359,8 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		hp = 0.0
 		if is_boss:
 			break_enemy()
+		else:
+			kill(kd.normalized(), 7.0 if a.kind == &"hook" else 5.0)   # prototype killEnemy
 		return
 	if posture >= posture_max:
 		break_enemy()
@@ -417,6 +426,10 @@ func do_finisher() -> void:
 	Fight.glitch(0.9)
 	Fight.play("finisher")
 	Fight.stats.finishers += 1
+	if not is_boss:
+		kill(kd, 12.0)
+		Fight.callout("LIGHTS OUT", "big")
+		return
 	var practice: bool = def.get("practice", false)
 	if not practice:
 		marks -= 1
@@ -426,6 +439,46 @@ func do_finisher() -> void:
 	kv += kd * 5.0
 	set_state("down")
 	Fight.callout("LIGHTS OUT" if practice else "REMEMBER THE NAME", "big")
+
+
+## Prototype killEnemy(e, dir, force): the enemy is knocked out and flies (force 12 = finisher). It stays down.
+func kill(dir: Vector3, force: float) -> void:
+	if state == "dead":
+		return
+	Fight.drop_pending(self)
+	combo = []
+	atk = {}
+	guarding = false
+	hp = 0.0
+	set_state("dead")
+	landed = false
+	kv = Vector3(dir.x, 0.0, dir.z) * force
+	vel = Vector3.ZERO
+	vy = force * 0.45 + 1.0
+	y = maxf(y, 0.01)
+	spin = randf_range(-5.0, 5.0)
+	flash_t = Fight.now
+	Fight.play("crash", [0.3])
+
+
+## Prototype updateDead(): fly, spin, land, slide; a fast body hitting a wall stops dead.
+func _update_dead(dt: float) -> void:
+	var pos := global_position + kv * dt
+	if not landed:
+		y += vy * dt
+		vy -= 25.0 * dt
+		yaw += spin * dt
+		if y <= 0.0:
+			y = 0.0
+			vy = 0.0
+			landed = true
+			Fight.play("hit", [true, Fight.pan_for(self)])
+	else:
+		kv *= exp(-dt * 5.0)
+	var pushed := Fight.collide(pos, 0.4)
+	if pushed.distance_to(pos) > 0.0001 and kv.length() > 4.0:
+		kv *= 0.2
+	global_position = Vector3(pushed.x, 0.0, pushed.z)
 
 
 # ───────────── pose (prototype poseEnemy) ─────────────
@@ -512,7 +565,7 @@ func _pose(dt: float) -> void:
 			L.t = Vector3(0.22, 0.08, 0.14)
 			R.t = Vector3(-0.22, 0.08, 0.14)
 			ks = 6.0
-		"down", "getup":
+		"down", "getup", "dead":
 			L.t = Vector3(0.45, 0.3, 0.05)
 			R.t = Vector3(-0.45, 0.3, 0.05)
 	if now - hit_t < 220.0:
@@ -538,7 +591,7 @@ func _pose(dt: float) -> void:
 	var sw := sin(walk) * 0.55 * minf(1.0, spd / 2.0)
 	_leg_l.rotation.x = sw
 	_leg_r.rotation.x = -sw
-	var fall_t := 1.0 if state == "down" else (1.0 - clampf(k / 450.0, 0.0, 1.0) if state == "getup" else 0.0)
+	var fall_t := 1.0 if state in ["down", "dead"] else (1.0 - clampf(k / 450.0, 0.0, 1.0) if state == "getup" else 0.0)
 	fall = Fight.damp(fall, fall_t, 9.0, dt)
 	_vis.rotation = Vector3(-fall * PI / 2.0, yaw, 0.0)
 	_vis.position.y = y + fall * 0.15

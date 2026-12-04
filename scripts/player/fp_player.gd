@@ -64,7 +64,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mx := clampf(d.x, -250.0, 250.0)
 		look_vx += mx
 		var locked := combat != null and combat.lock != null and Fight.hittable(combat.lock)
-		if not locked:
+		if not locked and not Fight.cinematic:
 			yaw -= mx * k
 		if free_look:
 			pitch = clampf(pitch - d.y * k, -PITCH_LIMIT, PITCH_LIMIT)
@@ -79,7 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dead := combat != null and combat.dead
-	var speed := 0.0 if dead else WALK_SPEED * (combat.speed_mult() if combat else 1.0)
+	var speed := 0.0 if (dead or Fight.cinematic) else WALK_SPEED * (combat.speed_mult() if combat else 1.0)
 	var wish := Basis(Vector3.UP, yaw) * Vector3(input.x, 0.0, input.y) * speed
 	var t := 1.0 - exp(-ACCEL_K * delta)
 	_walk_vel.x = lerpf(_walk_vel.x, wish.x, t)
@@ -117,7 +117,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	var rdt := Fight.rdt
 	# ── yaw assists (prototype updatePlayer) ──
-	if combat and not combat.dead:
+	if combat and not combat.dead and not Fight.cinematic:
 		var lock: Node3D = combat.lock
 		if lock and Fight.hittable(lock):
 			yaw += Fight.ang_to(lock) * minf(1.0, delta * 12.0)

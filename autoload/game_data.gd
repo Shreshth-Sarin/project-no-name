@@ -37,6 +37,7 @@ const DEFAULTS := {
 	"stance_hud": true,
 	"audio_tells": true,
 	"soft_lock": true,
+	"parry_kill": true,      # NOT in the prototype (added 2026-12-03): parrying a goon (not a boss) plays the kill cinematic
 }
 
 ## Prototype SCHEMA: drives the tuning panel. Ranges/steps/hints copied as-is.
@@ -58,6 +59,7 @@ const SCHEMA := [
 	{ k = "touch_sens", label = "Touch turn speed", min = 0.5, max = 4, step = 0.1, unit = "×", hint = "" },
 	{ k = "parry_cancel", label = "Guard cancels punch recovery", bool = true },
 	{ k = "soft_lock", label = "Duel soft-lock (camera drifts to boss)", bool = true },
+	{ k = "parry_kill", label = "Parry kills goons, cinematic (not in the prototype)", bool = true },
 	{ k = "timing", label = "Timing readout (ms early / late)", bool = true },
 	{ k = "stance_hud", label = "Stance / threat HUD under crosshair", bool = true },
 	{ k = "audio_tells", label = "Audio tell per attack height", bool = true },

@@ -23,6 +23,7 @@ var _readout := { text = "", style = "", t0 = -1e9 }
 var _banner := { title = "", sub = "", t0 = -1e9 }
 var _hurt_tex: GradientTexture2D
 var _view: PS2View
+var _bars := 0.0               ## letterbox amount during a cinematic (0..1)
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _view == null or not is_instance_valid(_view):
 		_view = get_tree().get_first_node_in_group(&"ps2_view") as PS2View
+	_bars = Fight.damp(_bars, 1.0 if Fight.cinematic else 0.0, 10.0, Fight.rdt)
 	queue_redraw()
 
 
@@ -56,6 +58,16 @@ func _draw() -> void:
 	var sz := size
 	var mid := sz * 0.5
 	var now := Fight.now
+	if Fight.cinematic or _bars > 0.01:
+		# cinematic: letterbox bars (prototype #letterbox: 11 % of the height each), callout and flash only
+		var bh := sz.y * 0.11 * _bars
+		draw_rect(Rect2(0, 0, sz.x, bh), Color.BLACK)
+		draw_rect(Rect2(0, sz.y - bh, sz.x, bh), Color.BLACK)
+		if Fight.cinematic:
+			_draw_callout(sz, mid)
+			if Fight.flash > 0.005:
+				draw_rect(Rect2(Vector2.ZERO, sz), Color(1, 1, 1, Fight.flash))
+			return
 	_draw_markers()
 	# crosshair
 	draw_circle(mid, 3.5, Color(0, 0, 0, 0.55))
@@ -91,17 +103,7 @@ func _draw() -> void:
 		var a: float = 1.0 if rk < 1.3 else 1.0 - (rk - 1.3) / 0.25
 		var col: Color = { "good": GOOD, "warn": WARN, "bad": BAD_TXT }.get(_readout.style, PAPER)
 		_text_c(_readout.text, Vector2(mid.x, mid.y + 104.0), 13, Color(col, a), true)
-	# callout: pop 0.75 s
-	var ck: float = (Fight.real_ms() - _callout.t0) / 750.0
-	if ck < 1.0 and _callout.text != "":
-		var s := lerpf(1.45, 1.0, clampf(ck / 0.12, 0.0, 1.0))
-		var a: float = 1.0 if ck < 0.7 else 1.0 - (ck - 0.7) / 0.3
-		var dy: float = 0.0 if ck < 0.7 else -0.12 * (ck - 0.7) / 0.3
-		var fs := (86 if _callout.style == "big" else 64) * s
-		var col: Color = { "parry": GOOD, "bad": HOT }.get(_callout.style, PAPER)
-		var p := Vector2(mid.x, sz.y * 0.3 + fs * (0.35 + dy))
-		_text_c(_callout.text, p + Vector2(4, 4), int(fs), Color(0, 0, 0, a))
-		_text_c(_callout.text, p, int(fs), Color(col, a))
+	_draw_callout(sz, mid)
 	# health (bottom left) and posture (bottom centre, fills from the middle)
 	_text("HEALTH", Vector2(26, sz.y - 42), 11, Color(PAPER, 0.85))
 	_bar(Rect2(26, sz.y - 36, 260, 12), clampf(c.hp / 100.0, 0.0, 1.0), PAPER, false)
@@ -161,6 +163,20 @@ func _draw() -> void:
 		draw_texture_rect(_hurt_tex, Rect2(Vector2.ZERO, sz), false, Color(1, 1, 1, hurt))
 
 
+## Callout: pops in, holds, fades up (index.html @keyframes pop, 0.75 s).
+func _draw_callout(sz: Vector2, mid: Vector2) -> void:
+	var ck: float = (Fight.real_ms() - _callout.t0) / 750.0
+	if ck < 1.0 and _callout.text != "":
+		var s := lerpf(1.45, 1.0, clampf(ck / 0.12, 0.0, 1.0))
+		var a: float = 1.0 if ck < 0.7 else 1.0 - (ck - 0.7) / 0.3
+		var dy: float = 0.0 if ck < 0.7 else -0.12 * (ck - 0.7) / 0.3
+		var fs := (86 if _callout.style == "big" else 64) * s
+		var col: Color = { "parry": GOOD, "bad": HOT }.get(_callout.style, PAPER)
+		var p := Vector2(mid.x, sz.y * 0.3 + fs * (0.35 + dy))
+		_text_c(_callout.text, p + Vector2(4, 4), int(fs), Color(0, 0, 0, a))
+		_text_c(_callout.text, p, int(fs), Color(col, a))
+
+
 ## Enemy attack markers, guard bars, off-screen arrows, lock mark (prototype overlayScene + updateIndicators).
 func _draw_markers() -> void:
 	if _view == null:
@@ -207,6 +223,18 @@ func _draw_markers() -> void:
 				var bar := Vector2(0.46, 0.055) * ppm
 				draw_rect(Rect2(sp - bar * Vector2(1.12, 2.2) * 0.5, bar * Vector2(1.12, 2.2)), Color(0, 0, 0, 0.85))
 				draw_rect(Rect2(sp - bar * 0.5, bar), Color(PAPER, 0.95))
+		# goon tag: posture + health bars over the head once it has taken anything (prototype .etag)
+		if not e.is_boss and e.state != "dead" and e.dist < 10.0 and (e.posture > 0.5 or e.hp < e.hp_max or e.state == "broken"):
+			var tp: Vector3 = e.global_position + Vector3(0, 2.12 * e.scale_f, 0)
+			if not _view.is_behind(tp):
+				var sp := _view.world_to_screen(tp)
+				var pr := Rect2(sp.x - 32, sp.y - 14, 64, 5)
+				draw_rect(pr, Color(0, 0, 0, 0.6))
+				var pw := 64.0 * minf(1.0, e.posture / e.posture_max)
+				draw_rect(Rect2(sp.x - pw * 0.5, pr.position.y, pw, 5), WARN)
+				var hr := Rect2(sp.x - 32, sp.y - 7, 64, 5)
+				draw_rect(hr, Color(0, 0, 0, 0.6))
+				draw_rect(Rect2(hr.position, Vector2(64.0 * maxf(0.0, e.hp) / e.hp_max, 5)), PAPER)
 		if e.state == "broken":
 			var mp: Vector3 = e.global_position + Vector3(0, 2.12 * e.scale_f, 0)
 			if not _view.is_behind(mp):

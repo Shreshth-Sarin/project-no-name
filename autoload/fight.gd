@@ -39,6 +39,10 @@ var enemies: Array = []
 var pending: Array = []
 var stats := {}
 var mode := "practice"        ## "practice" = no damage to the player (Spar)
+## A cinematic is playing (ParryKill): player input is ignored, the HUD shows letterbox bars only.
+var cinematic := false
+## Extra time scale a cinematic sets (slow motion it controls itself, on top of hitstop / slowmo()).
+var cine_scale := 1.0
 ## Arena walls and props as XZ rectangles (Rect2: x→world x, y→world z), for enemies, which move without physics
 ## (prototype colliders + collide()). The level fills this; the player uses real StaticBody3D walls.
 var boxes: Array[Rect2] = []
@@ -94,6 +98,7 @@ func _process(_delta: float) -> void:
 		ts = lerpf(_slow_scale, 1.0, k * k * k)
 	elif _slow_active:
 		_slow_active = false
+	ts *= cine_scale
 	time_scale = ts
 	Engine.time_scale = maxf(ts, 0.0001)    # 0 exactly would stall some timers
 	now += rdt * 1000.0 * ts

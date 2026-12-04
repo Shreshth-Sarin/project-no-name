@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bpj3an6tkhrit"]
 
 [ext_resource type="Script" uid="uid://dp1vkw63w07o6" path="res://scripts/player/fp_player.gd" id="1_8afob"]
-[ext_resource type="PackedScene" path="res://art/chr/NN_chr_player_kit.glb" id="2_kit"]
-[ext_resource type="Script" path="res://scripts/player/player_body.gd" id="3_body"]
-[ext_resource type="Script" path="res://scripts/player/hand_aim.gd" id="4_aim"]
-[ext_resource type="Script" path="res://scripts/player/player_combat.gd" id="5_combat"]
-[ext_resource type="Script" path="res://scripts/player/fp_arms.gd" id="6_arms"]
-[ext_resource type="Script" path="res://scripts/player/fp_arm_rig.gd" id="7_rig"]
+[ext_resource type="PackedScene" uid="uid://kj7hs3ib1rpl" path="res://art/chr/NN_chr_player_kit.glb" id="2_kit"]
+[ext_resource type="Script" uid="uid://d4lis183odlfm" path="res://scripts/player/player_body.gd" id="3_body"]
+[ext_resource type="Script" uid="uid://cxa4u1gmi5gw0" path="res://scripts/player/hand_aim.gd" id="4_aim"]
+[ext_resource type="Script" uid="uid://bostaphqvxpxi" path="res://scripts/player/player_combat.gd" id="5_combat"]
+[ext_resource type="Script" uid="uid://puh57jbxdslp" path="res://scripts/player/fp_arms.gd" id="6_arms"]
+[ext_resource type="Script" uid="uid://cwj2n0kqt7q45" path="res://scripts/player/fp_arm_rig.gd" id="7_rig"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qejuq"]
 radius = 0.4
@@ -19,29 +19,91 @@ script = ExtResource("1_8afob")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_qejuq")
 
-[node name="Body" parent="." instance=ExtResource("2_kit")]
+[node name="Body" parent="." unique_id=1946307616 instance=ExtResource("2_kit")]
 transform = Transform3D(-0.93, 0, 0, 0, 0.93, 0, 0, 0, -0.93, 0, 0, 0)
 script = ExtResource("3_body")
 
-[node name="FPArmRig" type="SkeletonModifier3D" parent="Body/NN_chr_player_rig/Skeleton3D" node_paths=PackedStringArray("shoulder_l", "shoulder_r")]
+[node name="hand_L" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="2" unique_id=1974837958]
+transform = Transform3D(-0.9371887, -0.22838229, -0.26366323, -0.34840477, 0.5758772, 0.7395812, -0.01706934, 0.7849886, -0.6192751, 0.17204311, 1.5806451, 0.49462354)
+
+[node name="forearm_L" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="3" unique_id=1734672855]
+transform = Transform3D(0.8203835, -0.44527772, 0.35874856, 0.5307923, 0.8263567, -0.18813652, -0.2126812, 0.34476456, 0.9142781, 0.34728155, 1.2554338, 0.358942)
+
+[node name="upperarm_L" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="4" unique_id=270432160]
+transform = Transform3D(0.80388796, 0.26898065, 0.53048617, 0.5875166, -0.22011057, -0.778702, -0.0926903, 0.93765724, -0.3349743, 0.22580643, 1.3548386, -0.06451612)
+
+[node name="hand_R" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="5" unique_id=1353908208]
+transform = Transform3D(-0.9371887, 0.22838229, 0.26366323, 0.34840477, 0.5758772, 0.7395812, 0.01706934, 0.7849886, -0.6192751, -0.17204311, 1.5806451, 0.49462354)
+
+[node name="forearm_R" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="6" unique_id=2102110800]
+transform = Transform3D(0.8203835, 0.44527772, -0.35874856, -0.5307923, 0.8263567, -0.18813652, 0.2126812, 0.34476456, 0.9142781, -0.34728155, 1.2554338, 0.358942)
+
+[node name="upperarm_R" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="7" unique_id=2100162200]
+transform = Transform3D(0.80388796, -0.26898065, -0.53048617, -0.5875166, -0.22011057, -0.778702, 0.0926903, 0.93765724, -0.3349743, -0.22580643, 1.3548386, -0.06451612)
+
+[node name="FPArmRig" type="SkeletonModifier3D" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="16" unique_id=470781600 node_paths=PackedStringArray("shoulder_l", "shoulder_r")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
 script = ExtResource("7_rig")
 shoulder_l = NodePath("../../../../Head/Camera3D/ArmTargets/ShoulderL")
 shoulder_r = NodePath("../../../../Head/Camera3D/ArmTargets/ShoulderR")
 
-[node name="ArmIK" type="TwoBoneIK3D" parent="Body/NN_chr_player_rig/Skeleton3D"]
+[node name="ArmIK" type="TwoBoneIK3D" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="17" unique_id=1827320984]
 setting_count = 2
 settings/0/target_node = NodePath("../../../../Head/Camera3D/ArmTargets/HandL")
 settings/0/pole_node = NodePath("../../../../Head/Camera3D/ArmTargets/PoleL")
 settings/0/root_bone_name = "upperarm.L"
+settings/0/root_bone = 5
 settings/0/middle_bone_name = "forearm.L"
+settings/0/middle_bone = 6
+settings/0/pole_direction = 0
 settings/0/end_bone_name = "hand.L"
+settings/0/end_bone = 7
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
 settings/1/target_node = NodePath("../../../../Head/Camera3D/ArmTargets/HandR")
 settings/1/pole_node = NodePath("../../../../Head/Camera3D/ArmTargets/PoleR")
 settings/1/root_bone_name = "upperarm.R"
+settings/1/root_bone = 8
 settings/1/middle_bone_name = "forearm.R"
+settings/1/middle_bone = 9
+settings/1/pole_direction = 0
 settings/1/end_bone_name = "hand.R"
+settings/1/end_bone = 10
+settings/1/use_virtual_end = false
+settings/1/extend_end_bone = false
 
-[node name="HandAim" type="SkeletonModifier3D" parent="Body/NN_chr_player_rig/Skeleton3D" node_paths=PackedStringArray("camera")]
+[node name="HandAim" type="SkeletonModifier3D" parent="Body/NN_chr_player_rig/Skeleton3D" parent_id_path=PackedInt32Array(1946307616, 1968791247) index="18" unique_id=1640469631 node_paths=PackedStringArray("camera")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
 script = ExtResource("4_aim")
 camera = NodePath("../../../../Head/Camera3D")
 
@@ -51,31 +113,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1768300307]
 cull_mask = 1048573
 
-[node name="ArmTargets" type="Node3D" parent="Head/Camera3D"]
+[node name="ArmTargets" type="Node3D" parent="Head/Camera3D" unique_id=23939113]
 
-[node name="ShoulderL" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="ShoulderL" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=163835826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, -0.36, 0.06)
 
-[node name="ShoulderR" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="ShoulderR" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=2130388945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, -0.36, 0.06)
 
-[node name="HandL" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="HandL" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=1981622348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.15, -0.46)
 
-[node name="HandR" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="HandR" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=161267152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.15, -0.46)
 
-[node name="PoleL" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="PoleL" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=769693942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -0.78, 0.21)
 
-[node name="PoleR" type="Marker3D" parent="Head/Camera3D/ArmTargets"]
+[node name="PoleR" type="Marker3D" parent="Head/Camera3D/ArmTargets" unique_id=805654411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.78, 0.21)
 
-[node name="PlayerCombat" type="Node" parent="." node_paths=PackedStringArray("player")]
+[node name="PlayerCombat" type="Node" parent="." unique_id=153963794 node_paths=PackedStringArray("player")]
 script = ExtResource("5_combat")
 player = NodePath("..")
 
-[node name="FPArms" type="Node" parent="." node_paths=PackedStringArray("combat", "player", "hand_l", "hand_r", "hand_aim", "arm_group")]
+[node name="FPArms" type="Node" parent="." unique_id=1137722461 node_paths=PackedStringArray("combat", "player", "hand_l", "hand_r", "hand_aim", "arm_group")]
 script = ExtResource("6_arms")
 combat = NodePath("../PlayerCombat")
 player = NodePath("..")
