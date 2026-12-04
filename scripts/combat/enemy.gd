@@ -2,9 +2,13 @@ class_name Enemy
 extends Node3D
 ## An opponent. Port of game.js createEnemy / buildHumanoid (PS2 box body), planAttack, startAttack, nextCombo,
 ## updateEnemy (boss / spar states), poseEnemy, hitEnemy, counterParry, breakEnemy, doFinisher.
-## Built from boxes in code like the prototype; a modelled goon replaces the boxes later, the logic stays.
+## Body: goon types (defs with an "archetype") use the modelled goon kit (GoonBody); bosses and the sparring partner
+## still use the prototype's box humanoid until they have models. The pose code is the same for both: arm targets in
+## upper-body space, spine lean / twist, leg swing; on the kit it drives the skeleton (spine + thigh bones, TwoBoneIK3D
+## arms).
 ## Ported so far: the boss / sparring path (stalk, adaptive guard, combos, feints, unblockables, recoil, stagger,
-## broken, finisher, down / get up). Not yet: horde approach + attack tokens, guns, grab / throw, death and gore.
+## broken, finisher, down / get up), goon death, blocker guards, armor. Not yet: horde approach + attack tokens, guns
+## (gunners hold their gun but punch), grab / throw.
 ##
 ## Faces +Z (Vector3.MODEL_FRONT) like the prototype's humanoid. Movement is the prototype's own (no physics body):
 ## it slides along the arena's wall boxes (Fight.boxes).
@@ -61,6 +65,13 @@ var _leg_l: Node3D
 var _leg_r: Node3D
 var _arms := {}
 var _mats: Array[ShaderMaterial] = []
+## Kit body (goons): the model, its arm IK, and the build's rest data the pose code works from.
+var body: GoonBody
+var look: Dictionary = {}                    ## set before adding to use a fixed look (else generated from a random seed)
+var armor := []                              ## worn armor pieces: { id, hp, hp_max, heights, guard } (EnemyDefs.ARMOR)
+var build_override := ""                     ## set before adding: force lean / standard / heavy (if the type's kit allows it)
+var _ik: TwoBoneIK3D
+var _kit := {}                               ## bone indices, rest globals, arm remap (see _build_kit)
 
 
 ## Call before adding to the tree.
@@ -117,6 +128,9 @@ func _box(size: Vector3, m: Material, parent: Node3D, pos := Vector3.ZERO) -> Me
 
 
 func _build() -> void:
+	if def.has("archetype") and not is_boss:
+		_build_kit()
+		return
 	_vis = Node3D.new()
 	_vis.rotation_order = EULER_ORDER_YXZ
 	_vis.scale = Vector3.ONE * scale_f
@@ -153,6 +167,111 @@ func _build() -> void:
 		}
 
 
+## Goon kit body. The prototype's arm poses are numbers around its box humanoid's shoulders (±0.33, 0.56 above the
+## upper-body origin, arms 0.82 m); the kit's shoulders sit lower and its arms are shorter, so each target is
+## re-expressed around the kit's shoulder and scaled by arm length (same pose shapes). Hit heights (EH) don't change.
+func _build_kit() -> void:
+	_vis = Node3D.new()
+	_vis.rotation_order = EULER_ORDER_YXZ
+	_vis.scale = Vector3.ONE * scale_f
+	add_child(_vis)
+	_upper = Node3D.new()
+	_upper.position.y = 0.92
+	_vis.add_child(_upper)
+	body = GoonBody.new()
+	_vis.add_child(body)
+	if look.is_empty():
+		look = GoonGen.generate(def.archetype, randi() % 100000)
+	if build_override != "" and build_override in GoonGen.manifest().archetypes[def.archetype].builds:
+		look.build = build_override
+	# the build changes the numbers (health, speed, combos...): EnemyDefs.BUILDS
+	def = EnemyDefs.with_build(def, look.get("build", "standard"))
+	hp = def.hp
+	hp_max = def.hp
+	posture_max = def.posture
+	for w in look.get("armor", []):
+		if EnemyDefs.ARMOR.has(w.id):
+			var ad: Dictionary = EnemyDefs.ARMOR[w.id]
+			armor.append({ id = w.id, hp = ad.hp, hp_max = ad.hp, heights = ad.heights, guard = ad.get("guard", false) })
+	body.apply_look(look)
+	_mats.append(body.material)
+	var sk := body.skeleton
+	var kscale := GoonBody.BASE_SCALE
+	var bi := {}
+	for n in ["hips", "spine", "upperarm.L", "upperarm.R", "forearm.L", "hand.L", "thigh.L", "thigh.R"]:
+		bi[n] = sk.find_bone(n)
+	var g := {}
+	for n in bi:
+		g[n] = sk.get_bone_global_rest(bi[n])
+	var arm_len: float = ((g["forearm.L"].origin - g["upperarm.L"].origin).length() + (g["hand.L"].origin - g["forearm.L"].origin).length()) * kscale + 0.05
+	_kit = { bones = bi, rest = g, k = arm_len / 0.82 }
+	_ik = TwoBoneIK3D.new()
+	_ik.name = "ArmIK"
+	sk.add_child(_ik)
+	_ik.set("setting_count", 2)
+	var i := 0
+	for key in ["L", "R"]:
+		var side := 1.0 if key == "L" else -1.0
+		var sh_kit: Vector3 = g["upperarm." + key].origin * kscale - Vector3(0, 0.92, 0)
+		var tgt := Marker3D.new()
+		var pole := Marker3D.new()
+		_upper.add_child(tgt)
+		_upper.add_child(pole)
+		var pole_dir := Vector3(side * 0.8, -1.0, -0.5).normalized()
+		pole.position = sh_kit + pole_dir * 0.6
+		_ik.set("settings/%d/root_bone_name" % i, "upperarm." + key)
+		_ik.set("settings/%d/middle_bone_name" % i, "forearm." + key)
+		_ik.set("settings/%d/end_bone_name" % i, "hand." + key)
+		_ik.set("settings/%d/target_node" % i, _ik.get_path_to(tgt))
+		_ik.set("settings/%d/pole_node" % i, _ik.get_path_to(pole))
+		_arms[key] = {
+			side = side, u = null, f = null, fist = null, target = tgt, sh_kit = sh_kit,
+			sh = Vector3(side * 0.33, 0.56, 0.0), elbow = Vector3.ZERO, fp = Vector3.ZERO,
+			cur = Vector3(side * 0.15, 0.62, 0.3), t = Vector3.ZERO,
+			pole = pole_dir,
+		}
+		i += 1
+
+## Drive the kit skeleton from the prototype pose values (called by _pose).
+func _pose_kit(lean: float, twist: float, uy: float, sw: float) -> void:
+	var sk := body.skeleton
+	var bi: Dictionary = _kit.bones
+	var g: Dictionary = _kit.rest
+	var dy := (uy - 0.92) / GoonBody.BASE_SCALE
+	var hips_g: Transform3D = g.hips
+	# spine: lean + twist about its head, upper body lowered by dy (broken slump)
+	var h: Vector3 = g.spine.origin
+	var spine_g := Transform3D(Basis.IDENTITY, h + Vector3(0, dy, 0)) * Transform3D(Basis.from_euler(Vector3(lean, twist, 0.0)), Vector3.ZERO) \
+			* Transform3D(Basis.IDENTITY, -h) * (g.spine as Transform3D)
+	_set_pose(sk, bi.spine, hips_g.affine_inverse() * spine_g)
+	for key in ["L", "R"]:
+		var side := 1.0 if key == "L" else -1.0
+		var th: Transform3D = g["thigh." + key]
+		var leg_g := Transform3D(Basis.IDENTITY, th.origin) * Transform3D(Basis(Vector3.RIGHT, sw * side), Vector3.ZERO) \
+				* Transform3D(Basis.IDENTITY, -th.origin) * th
+		_set_pose(sk, bi["thigh." + key], hips_g.affine_inverse() * leg_g)
+		var A: Dictionary = _arms[key]
+		var kit_sh: Vector3 = A.sh_kit
+		(A.target as Marker3D).position = kit_sh + ((A.cur as Vector3) - (A.sh as Vector3)) * float(_kit.k)
+
+
+static func _set_pose(sk: Skeleton3D, b: int, local: Transform3D) -> void:
+	sk.set_bone_pose_position(b, local.origin)
+	sk.set_bone_pose_rotation(b, local.basis.get_rotation_quaternion())
+
+
+## Damage looks: bruises as health drops (light ≤ 50 %, heavy ≤ 20 %), blood once hurt, dead face on a corpse.
+func _update_damage_look() -> void:
+	if body == null:
+		return
+	if state == "dead":
+		body.set_damage(body.look.face.bruise, "heavy", "dead")
+		return
+	var k := hp / hp_max
+	body.set_damage("heavy" if k <= 0.2 else ("light" if k <= 0.5 else "none"), "light" if k < 1.0 else "none",
+			"hurt" if k <= 0.2 else "angry")
+
+
 # ───────────── attacks (prototype planAttack / startAttack / nextCombo) ─────────────
 
 func plan_attack() -> void:
@@ -160,10 +279,21 @@ func plan_attack() -> void:
 			else def.get("combo", [1]).pick_random()
 	combo = []
 	for i in n:
-		combo.append({ height = randi_range(0, 2), dir = ["L", "R", "S"].pick_random(),
+		combo.append({ height = randi_range(0, 2), dir = _pick_dir(),
 				unblockable = i == n - 1 and randf() < def.get("unblock", 0.0),
 				feint = i == 0 and randf() < def.get("feint", 0.0) })
 	start_attack(combo.pop_front(), 1.0)
+
+
+## Attack direction: equal (prototype) unless the build weights it (lean = mostly straights, heavy = mostly hooks).
+func _pick_dir() -> String:
+	var w: Dictionary = def.get("dir", {})
+	if w.is_empty():
+		return ["L", "R", "S"].pick_random()
+	var r := randf() * (float(w.L) + float(w.R) + float(w.S))
+	if r < float(w.L):
+		return "L"
+	return "R" if r < float(w.L) + float(w.R) else "S"
 
 
 func start_attack(spec: Dictionary, mul: float) -> void:
@@ -220,7 +350,10 @@ func _process(delta: float) -> void:
 	match state:
 		"stalk":
 			guarding = is_boss or def.get("guards", false)    # prototype: goons only guard if their type does
-			if now > guard_swap_t:
+			if not is_boss and guarding and now > guard_swap_t:   # prototype blocker: half the time your stance
+				guard_h = Fight.combat.stance if (randf() < 0.5 and Fight.combat) else randi_range(0, 2)
+				guard_swap_t = now + randf_range(1100.0, 2400.0)
+			if is_boss and now > guard_swap_t:
 				var tot: float = heights_seen[0] + heights_seen[1] + heights_seen[2]
 				if tot > 0.5 and randf() < def.get("guard_adapt", 0.0):
 					guard_h = heights_seen.find(heights_seen.max())
@@ -315,7 +448,12 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		return
 	var busy := state in ["windup", "strike", "recoil", "stagger", "down", "getup", "recover"]
 	if guarding and not busy and guard_h == a.height:
-		add_posture(data.posture * 0.6)
+		var br: Variant = _armor_piece(-1)               # bracers: soak the blocked posture until they break
+		add_posture(data.posture * 0.6 * (0.5 if br != null else 1.0))
+		if br != null:
+			br.hp -= data.damage
+			if br.hp <= 0.0:
+				_break_armor(br)
 		Fight.play("block", [Fight.pan_for(self)])
 		Fight.hitstop(35.0)
 		Fight.shake(0.1)
@@ -333,8 +471,19 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 	block_streak = 0
 	var rec := state == "recoil"
 	var dmg := data.damage * (1.5 if rec else 1.0) * (0.6 if state == "down" else 1.0)
+	# armor pieces at the hit height take the hit first; the goon only gets hurt once that height is bare
+	var piece: Variant = _armor_piece(a.height)
+	var armored := false
+	if piece != null:
+		piece.hp -= dmg
+		dmg = 0.0
+		if piece.hp <= 0.0:
+			_break_armor(piece)                  # the breaking hit lands its stagger
+		else:
+			armored = true
+			Fight.readout("ARMOR · %s %d%%%s" % [_armor_name(piece.id), roundi(100.0 * piece.hp / piece.hp_max), _open_heights()], "warn")
 	hp -= dmg
-	add_posture(data.posture * (1.6 if rec else 1.0))
+	add_posture(data.posture * (1.6 if rec else 1.0) * (0.5 if armored else 1.0))
 	flash_t = now
 	hit_t = now
 	hit_dir = (-1.0 if a.hand == &"L" else 1.0) if a.kind == &"hook" else 0.0
@@ -342,8 +491,9 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		heights_seen[a.height] += 1.0
 	var kd := global_position - Fight.player.global_position
 	kd.y = 0.0
-	kv += kd.normalized() * (2.2 if a.kind == &"hook" else 1.3)
-	if not (def.get("armor", false) or is_boss) and state in ["windup", "stalk", "recover"]:
+	kv += kd.normalized() * (2.2 if a.kind == &"hook" else 1.3) * float(def.get("knock", 1.0))
+	var shrug: bool = def.get("shrug", false) and a.kind == &"straight" and not rec
+	if not (def.get("armor", false) or is_boss or armored or shrug) and state in ["windup", "stalk", "recover"]:
 		if state == "windup":
 			Fight.readout("INTERRUPTED", "good")
 		combo = []
@@ -362,6 +512,7 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		else:
 			kill(kd.normalized(), 7.0 if a.kind == &"hook" else 5.0)   # prototype killEnemy
 		return
+	_update_damage_look()
 	if posture >= posture_max:
 		break_enemy()
 
@@ -442,7 +593,100 @@ func do_finisher() -> void:
 
 
 ## Prototype killEnemy(e, dir, force): the enemy is knocked out and flies (force 12 = finisher). It stays down.
-func kill(dir: Vector3, force: float) -> void:
+## gore_part: "head" / "forearm.L" / "forearm.R" comes off (kit goons, gore setting on). The brief's triggers are
+## weapon kills (katana finisher and IAI decapitate; heavy katana / knife kills can take a forearm), which arrive with
+## the weapon port; until then nothing passes a part.
+# ───────────── armor pieces (EnemyDefs.ARMOR) ─────────────
+
+## The intact piece covering a height (0-2), or the intact bracers (-1). First worn takes the hits.
+func _armor_piece(h: int):
+	for p in armor:
+		if p.hp > 0.0 and ((h < 0 and p.guard) or (h >= 0 and h in p.heights)):
+			return p
+	return null
+
+
+func _break_armor(p: Dictionary, quiet := false) -> void:
+	p.hp = 0.0
+	var kd := global_position - Fight.player.global_position
+	kd.y = 0.0
+	if body:
+		body.break_armor(p.id, kd.normalized() * 3.5 + Vector3.UP * 2.5)
+	if quiet:
+		return
+	Fight.play("block", [Fight.pan_for(self)])
+	Fight.hitstop(60.0)
+	Fight.shake(0.25)
+	Fight.readout("ARMOR BROKEN · %s%s" % [_armor_name(p.id), _open_heights()], "good")
+
+
+## True if intact armor covers height h (0-2). Bracers don't count (they guard, they don't cover a height).
+func armored_at(h: int) -> bool:
+	return _armor_piece(h) != null
+
+
+## Intact pieces that cover a height (bracers not counted).
+func pieces_left() -> int:
+	var n := 0
+	for p in armor:
+		if p.hp > 0.0 and not p.guard:
+			n += 1
+	return n
+
+
+## A parry on this goon (not in the prototype; GameData "armor_parry"). Returns the names of the pieces the parry
+## knocked off, or [] if the goon has no armor in the way and the parry should kill.
+##   height — the riposte lands where you guarded: every piece at the parried attack's height comes off.
+##            A parry at a bare height kills, so a riot goon dies on the first parry of an attack at an opened height.
+##   all    — the first parry strips every piece (bracers too); the next one kills.
+##   piece  — each parry knocks off one piece (the one at the attack's height first); kills once no armor is left.
+func parry_armor(h: int) -> Array:
+	var mode: String = GameData.cfg_get("armor_parry")
+	var hit := []
+	if mode == "height":
+		var p: Variant = _armor_piece(h)
+		while p != null:
+			hit.append(p)
+			p.hp = 0.0
+			p = _armor_piece(h)
+	else:
+		for p in armor:
+			if p.hp > 0.0 and (mode == "all" or not p.guard):
+				hit.append(p)
+		if mode == "piece" and hit.size() > 0:
+			var first: Variant = _armor_piece(h)
+			hit = [first if first != null else hit[0]]
+	var names := []
+	for p in hit:
+		_break_armor(p, true)
+		names.append(_armor_name(p.id))
+	return names
+
+
+static func _armor_name(id: String) -> String:
+	return id.replace("_", " ").to_upper()
+
+
+## " · go HIGH / LOW" — the heights with no intact armor (empty if none are bare).
+func _open_heights() -> String:
+	var open := []
+	for hh in 3:
+		if _armor_piece(hh) == null:
+			open.append(PlayerCombat.HN[hh])
+	return " · go %s" % " / ".join(open) if open.size() > 0 and open.size() < 3 else ""
+
+
+## Armor left over all pieces (0-1), for the HUD tag; -1 if the goon wears none.
+func armor_frac() -> float:
+	var t := 0.0
+	var m := 0.0
+	for p in armor:
+		t += p.hp
+		m += p.hp_max
+	return t / m if m > 0.0 else -1.0
+
+
+func kill(dir: Vector3, force: float, gore_part := "") -> void:
 	if state == "dead":
 		return
 	Fight.drop_pending(self)
@@ -459,6 +703,9 @@ func kill(dir: Vector3, force: float) -> void:
 	spin = randf_range(-5.0, 5.0)
 	flash_t = Fight.now
 	Fight.play("crash", [0.3])
+	_update_damage_look()
+	if gore_part != "" and body:
+		body.dismember(gore_part, Vector3(dir.x, 0.0, dir.z).normalized() * force * 0.5 + Vector3.UP * 3.0)
 
 
 ## Prototype updateDead(): fly, spin, land, slide; a fast body hitting a wall stops dead.
@@ -581,6 +828,8 @@ func _pose(dt: float) -> void:
 			A.cur = A.t
 		else:
 			A.cur = (A.cur as Vector3).lerp(A.t, 1.0 - exp(-dt * ks))
+		if body:
+			continue                             # kit: _pose_kit places the IK targets
 		_solve_ik(A)
 		_set_seg(A.u, A.sh, A.elbow)
 		_set_seg(A.f, A.elbow, A.fp)
@@ -589,8 +838,11 @@ func _pose(dt: float) -> void:
 	var spd := Vector2(vel.x, vel.z).length()
 	walk += dt * spd * 3.2
 	var sw := sin(walk) * 0.55 * minf(1.0, spd / 2.0)
-	_leg_l.rotation.x = sw
-	_leg_r.rotation.x = -sw
+	if body:
+		_pose_kit(_upper.rotation.x, _upper.rotation.y, _upper.position.y, sw)
+	else:
+		_leg_l.rotation.x = sw
+		_leg_r.rotation.x = -sw
 	var fall_t := 1.0 if state in ["down", "dead"] else (1.0 - clampf(k / 450.0, 0.0, 1.0) if state == "getup" else 0.0)
 	fall = Fight.damp(fall, fall_t, 9.0, dt)
 	_vis.rotation = Vector3(-fall * PI / 2.0, yaw, 0.0)

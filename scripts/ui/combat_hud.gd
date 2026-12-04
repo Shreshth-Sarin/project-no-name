@@ -224,7 +224,7 @@ func _draw_markers() -> void:
 				draw_rect(Rect2(sp - bar * Vector2(1.12, 2.2) * 0.5, bar * Vector2(1.12, 2.2)), Color(0, 0, 0, 0.85))
 				draw_rect(Rect2(sp - bar * 0.5, bar), Color(PAPER, 0.95))
 		# goon tag: posture + health bars over the head once it has taken anything (prototype .etag)
-		if not e.is_boss and e.state != "dead" and e.dist < 10.0 and (e.posture > 0.5 or e.hp < e.hp_max or e.state == "broken"):
+		if not e.is_boss and e.state != "dead" and e.dist < 10.0 and (e.posture > 0.5 or e.hp < e.hp_max or e.state == "broken" or (e.armor_frac() >= 0.0 and e.armor_frac() < 1.0)):
 			var tp: Vector3 = e.global_position + Vector3(0, 2.12 * e.scale_f, 0)
 			if not _view.is_behind(tp):
 				var sp := _view.world_to_screen(tp)
@@ -235,6 +235,18 @@ func _draw_markers() -> void:
 				var hr := Rect2(sp.x - 32, sp.y - 7, 64, 5)
 				draw_rect(hr, Color(0, 0, 0, 0.6))
 				draw_rect(Rect2(hr.position, Vector2(64.0 * maxf(0.0, e.hp) / e.hp_max, 5)), PAPER)
+				var af: float = e.armor_frac()   # armor left (grey bar on top; gone when every piece is broken)
+				if af >= 0.0:                    # armored goon: H / M / L pips, filled = armor still covers that height
+					for hh in 3:
+						var pip := Rect2(sp.x - 42, sp.y - 21 + hh * 7, 6, 5)
+						if e.armored_at(hh):
+							draw_rect(pip, Color(0.62, 0.66, 0.7))
+						else:
+							draw_rect(pip, Color(0.62, 0.66, 0.7), false, 1.0)
+				if af > 0.0:
+					var ar := Rect2(sp.x - 32, sp.y - 21, 64, 5)
+					draw_rect(ar, Color(0, 0, 0, 0.6))
+					draw_rect(Rect2(ar.position, Vector2(64.0 * af, 5)), Color(0.62, 0.66, 0.7))
 		if e.state == "broken":
 			var mp: Vector3 = e.global_position + Vector3(0, 2.12 * e.scale_f, 0)
 			if not _view.is_behind(mp):

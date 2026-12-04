@@ -22,6 +22,9 @@ func _ready() -> void:
 	cam = Fight.player.camera
 	var e: Enemy = Fight.enemies[0]
 	e.next_atk_t = 1e12          # partner waits while we test the arms
+	e.hp = 1e6                   # and survives the test punches (goons die in two hooks)
+	e.hp_max = 1e6
+	GameData.cfg["parry_kill"] = false   # this test checks the plain parry (no kill cinematic); not saved
 	print("enemy: ", e.state, " dist ", snappedf(e.dist, 0.01))
 	# 1. stance flick
 	for step in [["up", -60.0, 0], ["down", 60.0, 1], ["down", 60.0, 2], ["up", -60.0, 1]]:
@@ -56,7 +59,8 @@ func _ready() -> void:
 	for want_ok in [true, false]:
 		e.next_atk_t = Fight.now
 		var t0 := Fight.real_ms()
-		while e.state != "windup" and Fight.real_ms() - t0 < 4000:
+		# wait for a parryable attack (heavy builds throw red unblockables, lean builds feint)
+		while not (e.state == "windup" and not e.atk.unblockable and e.atk.feint_at == 0.0) and Fight.real_ms() - t0 < 8000:
 			await _frames(1)
 		var h: int = e.atk.height
 		var dir: String = e.atk.dir

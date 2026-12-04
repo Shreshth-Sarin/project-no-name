@@ -1,0 +1,6798 @@
+{
+ "version": 1,
+ "kit": "NN_chr_goon",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (shared animations)",
+ "atlas": {
+  "size": [
+   256,
+   256
+  ],
+  "tile": 32,
+  "slots": {
+   "face": [
+    0,
+    0
+   ],
+   "head_side": [
+    1,
+    0
+   ],
+   "head_back": [
+    2,
+    0
+   ],
+   "head_top": [
+    3,
+    0
+   ],
+   "skin": [
+    4,
+    0
+   ],
+   "skin2": [
+    5,
+    0
+   ],
+   "hat_a": [
+    6,
+    0
+   ],
+   "hat_b": [
+    7,
+    0
+   ],
+   "top_front": [
+    0,
+    1
+   ],
+   "top_back": [
+    1,
+    1
+   ],
+   "top_side": [
+    2,
+    1
+   ],
+   "top_bunch": [
+    3,
+    1
+   ],
+   "top_sleeve": [
+    4,
+    1
+   ],
+   "top_cuff": [
+    5,
+    1
+   ],
+   "top_x1": [
+    6,
+    1
+   ],
+   "top_x2": [
+    7,
+    1
+   ],
+   "bot_front": [
+    0,
+    2
+   ],
+   "bot_back": [
+    1,
+    2
+   ],
+   "bot_side": [
+    2,
+    2
+   ],
+   "bot_x1": [
+    3,
+    2
+   ],
+   "bot_x2": [
+    4,
+    2
+   ],
+   "bot_x3": [
+    5,
+    2
+   ],
+   "wrap": [
+    6,
+    2
+   ],
+   "knuckle": [
+    7,
+    2
+   ],
+   "shoe_side": [
+    0,
+    3
+   ],
+   "shoe_top": [
+    1,
+    3
+   ],
+   "shoe_front": [
+    2,
+    3
+   ],
+   "shoe_x1": [
+    3,
+    3
+   ],
+   "hair_a": [
+    4,
+    3
+   ],
+   "hair_b": [
+    5,
+    3
+   ],
+   "hair_c": [
+    6,
+    3
+   ],
+   "hair_d": [
+    7,
+    3
+   ],
+   "arm_plate": [
+    0,
+    4
+   ],
+   "arm_plate2": [
+    1,
+    4
+   ],
+   "arm_strap": [
+    2,
+    4
+   ],
+   "arm_pad": [
+    3,
+    4
+   ],
+   "arm_guard": [
+    4,
+    4
+   ],
+   "arm_helm": [
+    5,
+    4
+   ],
+   "arm_visor": [
+    6,
+    4
+   ],
+   "arm_junk": [
+    7,
+    4
+   ],
+   "gear_cloth": [
+    0,
+    5
+   ],
+   "gear_knit": [
+    1,
+    5
+   ],
+   "gear_cap": [
+    2,
+    5
+   ],
+   "gear_band": [
+    3,
+    5
+   ],
+   "gear_leather": [
+    4,
+    5
+   ],
+   "gear_metal": [
+    5,
+    5
+   ],
+   "gear_ammo": [
+    6,
+    5
+   ],
+   "gear_x": [
+    7,
+    5
+   ],
+   "gore_meat": [
+    0,
+    6
+   ],
+   "gore_bone": [
+    1,
+    6
+   ],
+   "gore_x": [
+    2,
+    6
+   ],
+   "top_x3": [
+    3,
+    6
+   ],
+   "arm_tape": [
+    4,
+    6
+   ],
+   "gear_small": [
+    5,
+    6
+   ],
+   "hair_e": [
+    6,
+    6
+   ],
+   "hair_f": [
+    7,
+    6
+   ]
+  }
+ },
+ "layer_order": [
+  "skin",
+  "hands",
+  "tattoo",
+  "hair",
+  "facial_hair",
+  "eyes",
+  "brows",
+  "mouth",
+  "scar",
+  "bruise",
+  "mask",
+  "top",
+  "bottom",
+  "shoes",
+  "headwear",
+  "gear",
+  "armor",
+  "blood"
+ ],
+ "mask_rule": "mask pure R/G/B -> piece colour R/G/B, white -> skin colour, black -> painted colour kept; out = shade.rgb * colour (sRGB); shade alpha 0 = untouched",
+ "palettes": {
+  "skin": [
+   "#f6d7c3",
+   "#ecc0a1",
+   "#e0ac69",
+   "#d39a6a",
+   "#c68642",
+   "#b07246",
+   "#a0663c",
+   "#8a5a3c",
+   "#7a4a2e",
+   "#6b4226",
+   "#553320",
+   "#3e2517"
+  ],
+  "hair": [
+   "#0d0b0a",
+   "#2b1d14",
+   "#4a3020",
+   "#7a5230",
+   "#d9b26f",
+   "#8a3a1f",
+   "#9a9a9a",
+   "#e9e4dc",
+   "#c23b5a",
+   "#3d6fb5"
+  ],
+  "cloth": [
+   "#1c1b20",
+   "#3a3a42",
+   "#7a7a80",
+   "#e6dfcd",
+   "#43465e",
+   "#2b4a7a",
+   "#5a7fa8",
+   "#2b6f5e",
+   "#3e5a2b",
+   "#6b4f2c",
+   "#b8864e",
+   "#8d2b45",
+   "#c1121f",
+   "#e76f51",
+   "#e9b949",
+   "#7b2cbf"
+  ]
+ },
+ "base": {
+  "collection": "NN_chr_goon_base_body",
+  "meshes": [
+   "NN_chr_goon_finger1.L",
+   "NN_chr_goon_finger1.R",
+   "NN_chr_goon_finger2.L",
+   "NN_chr_goon_finger2.R",
+   "NN_chr_goon_finger3.L",
+   "NN_chr_goon_finger3.R",
+   "NN_chr_goon_finger4.L",
+   "NN_chr_goon_finger4.R",
+   "NN_chr_goon_fist.L",
+   "NN_chr_goon_fist.R",
+   "NN_chr_goon_forearm.L",
+   "NN_chr_goon_forearm.R",
+   "NN_chr_goon_neck",
+   "NN_chr_goon_thumb.L",
+   "NN_chr_goon_thumb.R",
+   "NN_chr_goon_wrap.L",
+   "NN_chr_goon_wrap.R"
+  ],
+  "tris": 316,
+  "layers": {
+   "skin": "base/skin",
+   "hands": "base/hands",
+   "gore": "gore/caps"
+  },
+  "notes": "neck, forearms, hands (bare skin). The head is its own category (one head shape is always shown)."
+ },
+ "categories": {
+  "head": {
+   "standard": {
+    "name": "Standard",
+    "collection": "NN_chr_goon_head_standard",
+    "meshes": [
+     "NN_chr_goon_head_standard_ear.L",
+     "NN_chr_goon_head_standard_ear.R",
+     "NN_chr_goon_head_standard_head"
+    ],
+    "tris": 68,
+    "layer": null,
+    "channels": {},
+    "defaults": {}
+   },
+   "jaw": {
+    "name": "Square jaw",
+    "collection": "NN_chr_goon_head_jaw",
+    "meshes": [
+     "NN_chr_goon_head_jaw_ear.L",
+     "NN_chr_goon_head_jaw_ear.R",
+     "NN_chr_goon_head_jaw_head"
+    ],
+    "tris": 68,
+    "layer": null,
+    "channels": {},
+    "defaults": {}
+   },
+   "narrow": {
+    "name": "Narrow",
+    "collection": "NN_chr_goon_head_narrow",
+    "meshes": [
+     "NN_chr_goon_head_narrow_ear.L",
+     "NN_chr_goon_head_narrow_ear.R",
+     "NN_chr_goon_head_narrow_head"
+    ],
+    "tris": 68,
+    "layer": null,
+    "channels": {},
+    "defaults": {}
+   },
+   "round": {
+    "name": "Round",
+    "collection": "NN_chr_goon_head_round",
+    "meshes": [
+     "NN_chr_goon_head_round_ear.L",
+     "NN_chr_goon_head_round_ear.R",
+     "NN_chr_goon_head_round_head"
+    ],
+    "tris": 68,
+    "layer": null,
+    "channels": {},
+    "defaults": {}
+   }
+  },
+  "hands": {
+   "bare": {
+    "name": "Bare hands",
+    "collection": null,
+    "meshes": [],
+    "tris": 0,
+    "layer": null,
+    "channels": {},
+    "defaults": {}
+   },
+   "wraps": {
+    "name": "Hand wraps",
+    "collection": null,
+    "meshes": [],
+    "tris": 0,
+    "layer": "base/wraps",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#e6dfcd"
+    }
+   },
+   "gloves": {
+    "name": "Leather gloves",
+    "collection": null,
+    "meshes": [],
+    "tris": 0,
+    "layer": "hands/gloves",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    }
+   },
+   "fingerless": {
+    "name": "Fingerless gloves",
+    "collection": null,
+    "meshes": [],
+    "tris": 0,
+    "layer": "hands/fingerless",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    }
+   }
+  },
+  "hair": {
+   "buzz": {
+    "name": "Buzz cut",
+    "collection": "NN_chr_goon_hair_buzz",
+    "meshes": [],
+    "tris": 0,
+    "layer": "hair/buzz",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [],
+    "notes": ""
+   },
+   "fade": {
+    "name": "High-top fade",
+    "collection": "NN_chr_goon_hair_fade",
+    "meshes": [
+     "NN_chr_goon_hair_fade_block"
+    ],
+    "tris": 28,
+    "layer": "hair/fade",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [
+     "NN_chr_goon_hair_fade_block"
+    ],
+    "notes": ""
+   },
+   "cornrows": {
+    "name": "Cornrows",
+    "collection": "NN_chr_goon_hair_cornrows",
+    "meshes": [],
+    "tris": 0,
+    "layer": "hair/cornrows",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [],
+    "notes": ""
+   },
+   "twists": {
+    "name": "Twists",
+    "collection": "NN_chr_goon_hair_twists",
+    "meshes": [
+     "NN_chr_goon_hair_twist1",
+     "NN_chr_goon_hair_twist10",
+     "NN_chr_goon_hair_twist2",
+     "NN_chr_goon_hair_twist3",
+     "NN_chr_goon_hair_twist4",
+     "NN_chr_goon_hair_twist5",
+     "NN_chr_goon_hair_twist6",
+     "NN_chr_goon_hair_twist7",
+     "NN_chr_goon_hair_twist8",
+     "NN_chr_goon_hair_twist9",
+     "NN_chr_goon_hair_twists_cap"
+    ],
+    "tris": 164,
+    "layer": "hair/twists",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [
+     "NN_chr_goon_hair_twist1",
+     "NN_chr_goon_hair_twist10",
+     "NN_chr_goon_hair_twist2",
+     "NN_chr_goon_hair_twist3",
+     "NN_chr_goon_hair_twist4",
+     "NN_chr_goon_hair_twist5",
+     "NN_chr_goon_hair_twist6",
+     "NN_chr_goon_hair_twist7",
+     "NN_chr_goon_hair_twist8",
+     "NN_chr_goon_hair_twist9",
+     "NN_chr_goon_hair_twists_cap"
+    ],
+    "notes": ""
+   },
+   "slicked": {
+    "name": "Slicked back",
+    "collection": "NN_chr_goon_hair_slicked",
+    "meshes": [
+     "NN_chr_goon_hair_slicked_ridge"
+    ],
+    "tris": 28,
+    "layer": "hair/slicked",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [
+     "NN_chr_goon_hair_slicked_ridge"
+    ],
+    "notes": ""
+   },
+   "bald": {
+    "name": "Bald",
+    "collection": "NN_chr_goon_hair_bald",
+    "meshes": [],
+    "tris": 0,
+    "layer": null,
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [],
+    "notes": ""
+   },
+   "mohawk": {
+    "name": "Mohawk",
+    "collection": "NN_chr_goon_hair_mohawk",
+    "meshes": [
+     "NN_chr_goon_hair_mohawk_back",
+     "NN_chr_goon_hair_mohawk_front"
+    ],
+    "tris": 24,
+    "layer": "hair/mohawk",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [
+     "NN_chr_goon_hair_mohawk_back",
+     "NN_chr_goon_hair_mohawk_front"
+    ]
+   },
+   "bun": {
+    "name": "Bun",
+    "collection": "NN_chr_goon_hair_bun",
+    "meshes": [
+     "NN_chr_goon_hair_bun"
+    ],
+    "tris": 28,
+    "layer": "hair/bun",
+    "channels": {
+     "R": "hair"
+    },
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "hide_under_hat": [
+     "NN_chr_goon_hair_bun"
+    ]
+   }
+  },
+  "top": {
+   "hoodie": {
+    "name": "Hoodie",
+    "collection": "NN_chr_goon_top_hoodie",
+    "meshes": [
+     "NN_chr_goon_top_hoodie_cuff.L",
+     "NN_chr_goon_top_hoodie_cuff.R",
+     "NN_chr_goon_top_hoodie_hood",
+     "NN_chr_goon_top_hoodie_torso",
+     "NN_chr_goon_top_hoodie_upperarm.L",
+     "NN_chr_goon_top_hoodie_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/hoodie",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#43465e",
+     "G": "#43465e",
+     "B": "#e6dfcd"
+    },
+    "sleeve": "pushed_up",
+    "notes": ""
+   },
+   "tee": {
+    "name": "T-shirt",
+    "collection": "NN_chr_goon_top_tee",
+    "meshes": [
+     "NN_chr_goon_top_tee_collar",
+     "NN_chr_goon_top_tee_sleeve.L",
+     "NN_chr_goon_top_tee_sleeve.R",
+     "NN_chr_goon_top_tee_torso",
+     "NN_chr_goon_top_tee_upperarm.L",
+     "NN_chr_goon_top_tee_upperarm.R"
+    ],
+    "tris": 224,
+    "layer": "top/tee",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#7a7a80",
+     "B": "#c1121f"
+    },
+    "sleeve": "short",
+    "notes": ""
+   },
+   "tank": {
+    "name": "Tank top",
+    "collection": "NN_chr_goon_top_tank",
+    "meshes": [
+     "NN_chr_goon_top_tank_torso",
+     "NN_chr_goon_top_tank_upperarm.L",
+     "NN_chr_goon_top_tank_upperarm.R"
+    ],
+    "tris": 116,
+    "layer": "top/tank",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#e6dfcd",
+     "G": "#e6dfcd",
+     "B": "#e6dfcd"
+    },
+    "sleeve": "none",
+    "notes": ""
+   },
+   "track_jacket": {
+    "name": "Track jacket",
+    "collection": "NN_chr_goon_top_track_jacket",
+    "meshes": [
+     "NN_chr_goon_top_track_jacket_collar",
+     "NN_chr_goon_top_track_jacket_cuff.L",
+     "NN_chr_goon_top_track_jacket_cuff.R",
+     "NN_chr_goon_top_track_jacket_torso",
+     "NN_chr_goon_top_track_jacket_upperarm.L",
+     "NN_chr_goon_top_track_jacket_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/track_jacket",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#8d2b45",
+     "G": "#e6dfcd",
+     "B": "#1c1b20"
+    },
+    "sleeve": "pushed_up",
+    "notes": ""
+   },
+   "puffer_vest": {
+    "name": "Puffer vest over tee",
+    "collection": "NN_chr_goon_top_puffer_vest",
+    "meshes": [
+     "NN_chr_goon_top_puffer_vest_collar",
+     "NN_chr_goon_top_puffer_vest_sleeve.L",
+     "NN_chr_goon_top_puffer_vest_sleeve.R",
+     "NN_chr_goon_top_puffer_vest_torso",
+     "NN_chr_goon_top_puffer_vest_upperarm.L",
+     "NN_chr_goon_top_puffer_vest_upperarm.R"
+    ],
+    "tris": 240,
+    "layer": "top/puffer_vest",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#3e5a2b",
+     "G": "#e6dfcd",
+     "B": "#e9b949"
+    },
+    "sleeve": "short",
+    "notes": ""
+   },
+   "flannel": {
+    "name": "Open flannel over tank",
+    "collection": "NN_chr_goon_top_flannel",
+    "meshes": [
+     "NN_chr_goon_top_flannel_collar",
+     "NN_chr_goon_top_flannel_cuff.L",
+     "NN_chr_goon_top_flannel_cuff.R",
+     "NN_chr_goon_top_flannel_torso",
+     "NN_chr_goon_top_flannel_upperarm.L",
+     "NN_chr_goon_top_flannel_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/flannel",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#c1121f",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "sleeve": "rolled",
+    "notes": ""
+   },
+   "leather_jacket": {
+    "name": "Leather jacket over tee",
+    "collection": "NN_chr_goon_top_leather_jacket",
+    "meshes": [
+     "NN_chr_goon_top_leather_jacket_collar",
+     "NN_chr_goon_top_leather_jacket_cuff.L",
+     "NN_chr_goon_top_leather_jacket_cuff.R",
+     "NN_chr_goon_top_leather_jacket_torso",
+     "NN_chr_goon_top_leather_jacket_upperarm.L",
+     "NN_chr_goon_top_leather_jacket_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/leather_jacket",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "sleeve": "pushed_up",
+    "notes": "goon only"
+   },
+   "jersey": {
+    "name": "Basketball jersey",
+    "collection": "NN_chr_goon_top_jersey",
+    "meshes": [
+     "NN_chr_goon_top_jersey_torso",
+     "NN_chr_goon_top_jersey_upperarm.L",
+     "NN_chr_goon_top_jersey_upperarm.R"
+    ],
+    "tris": 116,
+    "layer": "top/jersey",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#2b4a7a",
+     "G": "#e6dfcd",
+     "B": "#e6dfcd"
+    },
+    "sleeve": "none",
+    "notes": "goon only"
+   }
+  },
+  "bottom": {
+   "track_pants": {
+    "name": "Track pants",
+    "collection": "NN_chr_goon_bottom_track_pants",
+    "meshes": [
+     "NN_chr_goon_bottom_track_pants_pelvis",
+     "NN_chr_goon_bottom_track_pants_shin.L",
+     "NN_chr_goon_bottom_track_pants_shin.R",
+     "NN_chr_goon_bottom_track_pants_thigh.L",
+     "NN_chr_goon_bottom_track_pants_thigh.R"
+    ],
+    "tris": 172,
+    "layer": "bottom/track_pants",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#7a7a80",
+     "B": "#e6dfcd"
+    },
+    "length": "long",
+    "notes": ""
+   },
+   "jeans": {
+    "name": "Straight jeans",
+    "collection": "NN_chr_goon_bottom_jeans",
+    "meshes": [
+     "NN_chr_goon_bottom_jeans_pelvis",
+     "NN_chr_goon_bottom_jeans_shin.L",
+     "NN_chr_goon_bottom_jeans_shin.R",
+     "NN_chr_goon_bottom_jeans_thigh.L",
+     "NN_chr_goon_bottom_jeans_thigh.R"
+    ],
+    "tris": 172,
+    "layer": "bottom/jeans",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#5a7fa8",
+     "G": "#b8864e",
+     "B": "#7a7a80"
+    },
+    "length": "long",
+    "notes": ""
+   },
+   "basketball_shorts": {
+    "name": "Basketball shorts",
+    "collection": "NN_chr_goon_bottom_basketball_shorts",
+    "meshes": [
+     "NN_chr_goon_bottom_basketball_shorts_knee.L",
+     "NN_chr_goon_bottom_basketball_shorts_knee.R",
+     "NN_chr_goon_bottom_basketball_shorts_pelvis",
+     "NN_chr_goon_bottom_basketball_shorts_shin.L",
+     "NN_chr_goon_bottom_basketball_shorts_shin.R",
+     "NN_chr_goon_bottom_basketball_shorts_thigh.L",
+     "NN_chr_goon_bottom_basketball_shorts_thigh.R"
+    ],
+    "tris": 196,
+    "layer": "bottom/basketball_shorts",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#2b4a7a",
+     "G": "#e6dfcd",
+     "B": "#1c1b20"
+    },
+    "length": "knee",
+    "notes": ""
+   },
+   "cargo": {
+    "name": "Cargo pants",
+    "collection": "NN_chr_goon_bottom_cargo",
+    "meshes": [
+     "NN_chr_goon_bottom_cargo_pelvis",
+     "NN_chr_goon_bottom_cargo_pocket.L",
+     "NN_chr_goon_bottom_cargo_pocket.R",
+     "NN_chr_goon_bottom_cargo_shin.L",
+     "NN_chr_goon_bottom_cargo_shin.R",
+     "NN_chr_goon_bottom_cargo_thigh.L",
+     "NN_chr_goon_bottom_cargo_thigh.R"
+    ],
+    "tris": 196,
+    "layer": "bottom/cargo",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#3e5a2b",
+     "G": "#6b4f2c",
+     "B": "#1c1b20"
+    },
+    "length": "long",
+    "notes": ""
+   },
+   "joggers": {
+    "name": "Cuffed joggers",
+    "collection": "NN_chr_goon_bottom_joggers",
+    "meshes": [
+     "NN_chr_goon_bottom_joggers_cuff.L",
+     "NN_chr_goon_bottom_joggers_cuff.R",
+     "NN_chr_goon_bottom_joggers_pelvis",
+     "NN_chr_goon_bottom_joggers_shin.L",
+     "NN_chr_goon_bottom_joggers_shin.R",
+     "NN_chr_goon_bottom_joggers_thigh.L",
+     "NN_chr_goon_bottom_joggers_thigh.R"
+    ],
+    "tris": 260,
+    "layer": "bottom/joggers",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#3a3a42",
+     "G": "#3a3a42",
+     "B": "#e6dfcd"
+    },
+    "length": "long",
+    "notes": ""
+   },
+   "denim_shorts": {
+    "name": "Denim shorts",
+    "collection": "NN_chr_goon_bottom_denim_shorts",
+    "meshes": [
+     "NN_chr_goon_bottom_denim_shorts_knee.L",
+     "NN_chr_goon_bottom_denim_shorts_knee.R",
+     "NN_chr_goon_bottom_denim_shorts_pelvis",
+     "NN_chr_goon_bottom_denim_shorts_shin.L",
+     "NN_chr_goon_bottom_denim_shorts_shin.R",
+     "NN_chr_goon_bottom_denim_shorts_thigh.L",
+     "NN_chr_goon_bottom_denim_shorts_thigh.R"
+    ],
+    "tris": 196,
+    "layer": "bottom/denim_shorts",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#5a7fa8",
+     "G": "#b8864e",
+     "B": "#e6dfcd"
+    },
+    "length": "above_knee",
+    "notes": ""
+   }
+  },
+  "shoes": {
+   "low_tops": {
+    "name": "Worn low-tops",
+    "collection": "NN_chr_goon_shoes_low_tops",
+    "meshes": [
+     "NN_chr_goon_shoes_low_tops_shoe.L",
+     "NN_chr_goon_shoes_low_tops_shoe.R"
+    ],
+    "tris": 88,
+    "layer": "shoes/low_tops",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#e6dfcd",
+     "G": "#e6dfcd",
+     "B": "#c1121f"
+    },
+    "notes": ""
+   },
+   "high_tops": {
+    "name": "High-tops",
+    "collection": "NN_chr_goon_shoes_high_tops",
+    "meshes": [
+     "NN_chr_goon_shoes_high_tops_shoe.L",
+     "NN_chr_goon_shoes_high_tops_shoe.R"
+    ],
+    "tris": 120,
+    "layer": "shoes/high_tops",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#e6dfcd",
+     "B": "#c1121f"
+    },
+    "notes": ""
+   },
+   "runners": {
+    "name": "Running shoes",
+    "collection": "NN_chr_goon_shoes_runners",
+    "meshes": [
+     "NN_chr_goon_shoes_runners_shoe.L",
+     "NN_chr_goon_shoes_runners_shoe.R"
+    ],
+    "tris": 88,
+    "layer": "shoes/runners",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#e6dfcd",
+     "B": "#e76f51"
+    },
+    "notes": ""
+   },
+   "work_boots": {
+    "name": "Work boots",
+    "collection": "NN_chr_goon_shoes_work_boots",
+    "meshes": [
+     "NN_chr_goon_shoes_work_boots_shoe.L",
+     "NN_chr_goon_shoes_work_boots_shoe.R"
+    ],
+    "tris": 120,
+    "layer": "shoes/work_boots",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#b8864e",
+     "G": "#1c1b20",
+     "B": "#e9b949"
+    },
+    "notes": ""
+   },
+   "slides": {
+    "name": "Slides with socks",
+    "collection": "NN_chr_goon_shoes_slides",
+    "meshes": [
+     "NN_chr_goon_shoes_slides_sock.L",
+     "NN_chr_goon_shoes_slides_sock.R",
+     "NN_chr_goon_shoes_slides_sockfoot.L",
+     "NN_chr_goon_shoes_slides_sockfoot.R",
+     "NN_chr_goon_shoes_slides_sole.L",
+     "NN_chr_goon_shoes_slides_sole.R",
+     "NN_chr_goon_shoes_slides_strap.L",
+     "NN_chr_goon_shoes_slides_strap.R"
+    ],
+    "tris": 224,
+    "layer": "shoes/slides",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "notes": ""
+   },
+   "skate": {
+    "name": "Skate shoes",
+    "collection": "NN_chr_goon_shoes_skate",
+    "meshes": [
+     "NN_chr_goon_shoes_skate_shoe.L",
+     "NN_chr_goon_shoes_skate_shoe.R",
+     "NN_chr_goon_shoes_skate_tongue.L",
+     "NN_chr_goon_shoes_skate_tongue.R"
+    ],
+    "tris": 112,
+    "layer": "shoes/skate",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#3a3a42",
+     "G": "#e6dfcd",
+     "B": "#e9b949"
+    },
+    "notes": ""
+   }
+  },
+  "gear": {
+   "beanie": {
+    "name": "Beanie",
+    "collection": "NN_chr_goon_gear_beanie",
+    "meshes": [
+     "NN_chr_goon_gear_beanie_hat"
+    ],
+    "tris": 44,
+    "layer": "gear/beanie",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#c1121f"
+    },
+    "slots": [
+     "head"
+    ],
+    "layer_group": "headwear",
+    "hides_hair": true,
+    "notes": ""
+   },
+   "cap_back": {
+    "name": "Backwards cap",
+    "collection": "NN_chr_goon_gear_cap_back",
+    "meshes": [
+     "NN_chr_goon_gear_cap_back_bill",
+     "NN_chr_goon_gear_cap_back_crown"
+    ],
+    "tris": 56,
+    "layer": "gear/cap_back",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#43465e",
+     "G": "#43465e",
+     "B": "#e6dfcd"
+    },
+    "slots": [
+     "head"
+    ],
+    "layer_group": "headwear",
+    "hides_hair": true,
+    "notes": "the bill paints gear_band, so it takes the bandana's colours if both are worn (cap + bandana mask is allowed)"
+   },
+   "bandana_mask": {
+    "name": "Bandana mask",
+    "collection": "NN_chr_goon_gear_bandana_mask",
+    "meshes": [
+     "NN_chr_goon_gear_bandana_mask_mask"
+    ],
+    "tris": 28,
+    "layer": "gear/bandana_mask",
+    "channels": {
+     "R": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#c1121f",
+     "B": "#e6dfcd"
+    },
+    "slots": [
+     "face"
+    ],
+    "layer_group": "gear",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "balaclava": {
+    "name": "Balaclava",
+    "collection": "NN_chr_goon_gear_balaclava",
+    "meshes": [],
+    "tris": 0,
+    "layer": "gear/balaclava",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "slots": [
+     "face",
+     "head"
+    ],
+    "layer_group": "mask",
+    "hides_hair": true,
+    "notes": ""
+   },
+   "shades": {
+    "name": "Shades",
+    "collection": "NN_chr_goon_gear_shades",
+    "meshes": [
+     "NN_chr_goon_gear_shades_armL",
+     "NN_chr_goon_gear_shades_armR",
+     "NN_chr_goon_gear_shades_lens"
+    ],
+    "tris": 36,
+    "layer": "gear/shades",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "slots": [
+     "eyes"
+    ],
+    "layer_group": "gear",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "cigarette": {
+    "name": "Cigarette",
+    "collection": "NN_chr_goon_gear_cigarette",
+    "meshes": [
+     "NN_chr_goon_gear_cigarette_cig"
+    ],
+    "tris": 12,
+    "layer": "gear/cigarette",
+    "channels": {},
+    "defaults": {},
+    "slots": [
+     "mouth"
+    ],
+    "layer_group": "gear",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "belt_holster": {
+    "name": "Belt + holster",
+    "collection": "NN_chr_goon_gear_belt_holster",
+    "meshes": [
+     "NN_chr_goon_gear_belt_holster_belt",
+     "NN_chr_goon_gear_belt_holster_grip",
+     "NN_chr_goon_gear_belt_holster_holster"
+    ],
+    "tris": 52,
+    "layer": "gear/belt_holster",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#6b4f2c",
+     "G": "#9a9a9a"
+    },
+    "slots": [
+     "waist"
+    ],
+    "layer_group": "gear",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "bandolier": {
+    "name": "Shell bandolier",
+    "collection": "NN_chr_goon_gear_bandolier",
+    "meshes": [
+     "NN_chr_goon_gear_bandolier_back",
+     "NN_chr_goon_gear_bandolier_front",
+     "NN_chr_goon_gear_bandolier_top"
+    ],
+    "tris": 36,
+    "layer": "gear/bandolier",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#6b4f2c",
+     "G": "#c1121f"
+    },
+    "slots": [
+     "chest_strap"
+    ],
+    "layer_group": "gear",
+    "hides_hair": false,
+    "notes": "",
+    "excludes_tops": [
+     "puffer_vest"
+    ]
+   }
+  },
+  "armor": {
+   "helmet": {
+    "name": "Motorcycle helmet",
+    "collection": "NN_chr_goon_armor_helmet",
+    "meshes": [
+     "NN_chr_goon_armor_helmet_shell"
+    ],
+    "tris": 76,
+    "layer": "armor/helmet",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#c1121f"
+    },
+    "slots": [
+     "head",
+     "face"
+    ],
+    "layer_group": "armor",
+    "hides_hair": true,
+    "notes": ""
+   },
+   "hockey_mask": {
+    "name": "Hockey mask",
+    "collection": "NN_chr_goon_armor_hockey_mask",
+    "meshes": [
+     "NN_chr_goon_armor_hockey_mask_plate"
+    ],
+    "tris": 44,
+    "layer": "armor/hockey_mask",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#e6dfcd"
+    },
+    "slots": [
+     "face"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "vest_plate": {
+    "name": "Plate carrier",
+    "collection": "NN_chr_goon_armor_vest_plate",
+    "meshes": [
+     "NN_chr_goon_armor_vest_plate_vest"
+    ],
+    "tris": 60,
+    "layer": "armor/vest_plate",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#3e5a2b",
+     "G": "#1c1b20",
+     "B": "#e9b949"
+    },
+    "slots": [
+     "chest"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": "",
+    "excludes_tops": [
+     "puffer_vest"
+    ]
+   },
+   "vest_junk": {
+    "name": "Taped phone-book vest",
+    "collection": "NN_chr_goon_armor_vest_junk",
+    "meshes": [
+     "NN_chr_goon_armor_vest_junk_vest"
+    ],
+    "tris": 44,
+    "layer": "armor/vest_junk",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#b8864e"
+    },
+    "slots": [
+     "chest"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": "",
+    "excludes_tops": [
+     "puffer_vest"
+    ]
+   },
+   "shoulders": {
+    "name": "Shoulder pads",
+    "collection": "NN_chr_goon_armor_shoulders",
+    "meshes": [
+     "NN_chr_goon_armor_shoulders_pad.L",
+     "NN_chr_goon_armor_shoulders_pad.R"
+    ],
+    "tris": 88,
+    "layer": "armor/shoulders",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "slots": [
+     "shoulders"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "bracers": {
+    "name": "Riot bracers",
+    "collection": "NN_chr_goon_armor_bracers",
+    "meshes": [
+     "NN_chr_goon_armor_bracers_guard.L",
+     "NN_chr_goon_armor_bracers_guard.R"
+    ],
+    "tris": 56,
+    "layer": "armor/bracers",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#3a3a42"
+    },
+    "slots": [
+     "forearms"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "bracers_tape": {
+    "name": "Taped magazine bracers",
+    "collection": "NN_chr_goon_armor_bracers_tape",
+    "meshes": [
+     "NN_chr_goon_armor_bracers_tape_guard.L",
+     "NN_chr_goon_armor_bracers_tape_guard.R"
+    ],
+    "tris": 56,
+    "layer": "armor/bracers_tape",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#e6dfcd"
+    },
+    "slots": [
+     "forearms"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": ""
+   },
+   "knee_pads": {
+    "name": "Knee pads",
+    "collection": "NN_chr_goon_armor_knee_pads",
+    "meshes": [
+     "NN_chr_goon_armor_knee_pads_pad.L",
+     "NN_chr_goon_armor_knee_pads_pad.R"
+    ],
+    "tris": 56,
+    "layer": "armor/knee_pads",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "slots": [
+     "knees"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": "shares the arm_pad tile with the shoulder pads (same paint); the generator gives all armor on one goon the same colours"
+   },
+   "shin_guards": {
+    "name": "Shin guards",
+    "collection": "NN_chr_goon_armor_shin_guards",
+    "meshes": [
+     "NN_chr_goon_armor_shin_guards_guard.L",
+     "NN_chr_goon_armor_shin_guards_guard.R"
+    ],
+    "tris": 56,
+    "layer": "armor/shin_guards",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#3a3a42"
+    },
+    "slots": [
+     "shins"
+    ],
+    "layer_group": "armor",
+    "hides_hair": false,
+    "notes": "shares the arm_guard tile with the riot bracers and arm_strap with the plate carrier (same paint); one armor colour set per goon"
+   }
+  },
+  "gore": {
+   "head": {
+    "detach_bone": "head",
+    "stay_meshes": [
+     "NN_chr_goon_gore_caps_neck"
+    ],
+    "fly_meshes": [
+     "NN_chr_goon_gore_caps_head"
+    ],
+    "meshes": [
+     "NN_chr_goon_gore_caps_neck",
+     "NN_chr_goon_gore_caps_head"
+    ],
+    "collection": "NN_chr_goon_gore_caps",
+    "tris": 56
+   },
+   "forearm.L": {
+    "detach_bone": "forearm.L",
+    "stay_meshes": [
+     "NN_chr_goon_gore_caps_upperarm.L"
+    ],
+    "fly_meshes": [
+     "NN_chr_goon_gore_caps_forearm.L"
+    ],
+    "meshes": [
+     "NN_chr_goon_gore_caps_upperarm.L",
+     "NN_chr_goon_gore_caps_forearm.L"
+    ],
+    "collection": "NN_chr_goon_gore_caps",
+    "tris": 56
+   },
+   "forearm.R": {
+    "detach_bone": "forearm.R",
+    "stay_meshes": [
+     "NN_chr_goon_gore_caps_upperarm.R"
+    ],
+    "fly_meshes": [
+     "NN_chr_goon_gore_caps_forearm.R"
+    ],
+    "meshes": [
+     "NN_chr_goon_gore_caps_upperarm.R",
+     "NN_chr_goon_gore_caps_forearm.R"
+    ],
+    "collection": "NN_chr_goon_gore_caps",
+    "tris": 56
+   }
+  }
+ },
+ "face": {
+  "moods": [
+   "calm",
+   "angry",
+   "smirk",
+   "hurt",
+   "dead"
+  ],
+  "eyes": {
+   "shapes": [
+    "default",
+    "narrow",
+    "round",
+    "heavy"
+   ],
+   "layer": "face/eyes_{shape}_{mood}",
+   "channels": {}
+  },
+  "brows": {
+   "shapes": [
+    "thick",
+    "thin",
+    "arched",
+    "bushy"
+   ],
+   "layer": "face/brows_{shape}_{mood}",
+   "channels": {
+    "R": "hair"
+   }
+  },
+  "mouth": {
+   "shapes": [
+    "flat",
+    "full",
+    "wide",
+    "small"
+   ],
+   "layer": "face/mouth_{shape}_{mood}",
+   "channels": {}
+  },
+  "facial_hair": {
+   "options": [
+    "none",
+    "stubble",
+    "mustache",
+    "goatee",
+    "beard"
+   ],
+   "layer": "face/fhair_{id}",
+   "channels": {
+    "R": "hair"
+   }
+  },
+  "scar": {
+   "options": [
+    "none",
+    "brow",
+    "cheek",
+    "nose"
+   ],
+   "layer": "face/scar_{id}",
+   "channels": {}
+  },
+  "tattoo": {
+   "options": [
+    "none",
+    "tear",
+    "cheek_cross",
+    "brow_text",
+    "web",
+    "sleeves"
+   ],
+   "names": {
+    "tear": "Teardrop",
+    "cheek_cross": "Cheek cross",
+    "brow_text": "Brow lettering",
+    "web": "Spider web",
+    "sleeves": "Arm + neck tattoos"
+   },
+   "layer": "face/tattoo_{id}",
+   "channels": {},
+   "notes": "'sleeves' paints the shared skin tiles, so it shows on the neck, upper arms, forearms and bare legs"
+  },
+  "bruise": {
+   "options": [
+    "none",
+    "light",
+    "heavy"
+   ],
+   "layer": "face/bruise_{id}",
+   "channels": {},
+   "notes": "damage states: swap in as the goon's health drops (re-bake the face tile only)"
+  }
+ },
+ "builds": {
+  "lean": {
+   "part_scale_xy": {
+    "torso": [
+     0.9,
+     0.92
+    ],
+    "collar": [
+     0.88,
+     0.88
+    ],
+    "pelvis": [
+     0.9,
+     0.9
+    ],
+    "upperarm": [
+     0.78,
+     0.8
+    ],
+    "sleeve_full": [
+     0.86,
+     0.86
+    ],
+    "sleeve": [
+     0.86,
+     0.86
+    ],
+    "cuff": [
+     0.85,
+     0.85
+    ],
+    "forearm": [
+     0.8,
+     0.82
+    ],
+    "hand": [
+     0.94,
+     0.94
+    ],
+    "thigh": [
+     0.8,
+     0.82
+    ],
+    "shin": [
+     0.82,
+     0.84
+    ],
+    "foot": [
+     0.96,
+     0.96
+    ],
+    "neck": [
+     0.82,
+     0.82
+    ],
+    "ear": [
+     0.93,
+     1
+    ],
+    "pocket": [
+     0.82,
+     0.82
+    ]
+   },
+   "bone_offset_blender": {
+    "upperarm.L": [
+     -0.03,
+     -0.015,
+     -0.02
+    ],
+    "upperarm.R": [
+     0.03,
+     -0.015,
+     -0.02
+    ],
+    "thigh.L": [
+     -0.01,
+     0,
+     0
+    ],
+    "thigh.R": [
+     0.01,
+     0,
+     0
+    ]
+   },
+   "bone_offset_godot": {
+    "upperarm.L": [
+     -0.03,
+     -0.02,
+     0.015
+    ],
+    "upperarm.R": [
+     0.03,
+     -0.02,
+     0.015
+    ],
+    "thigh.L": [
+     -0.01,
+     0,
+     0
+    ],
+    "thigh.R": [
+     0.01,
+     0,
+     0
+    ]
+   },
+   "bone_rot_x_deg": {
+    "spine": 9,
+    "neck": 12,
+    "head": -21
+   },
+   "blend_shapes": {
+    "lean": 1.0
+   },
+   "apply_order": [
+    "spine",
+    "neck",
+    "head",
+    "upperarm.L",
+    "upperarm.R",
+    "thigh.L",
+    "thigh.R"
+   ]
+  },
+  "standard": {
+   "part_scale_xy": {},
+   "bone_offset_blender": {},
+   "bone_offset_godot": {},
+   "bone_rot_x_deg": {},
+   "blend_shapes": {},
+   "apply_order": [
+    "spine",
+    "neck",
+    "head",
+    "upperarm.L",
+    "upperarm.R",
+    "thigh.L",
+    "thigh.R"
+   ]
+  },
+  "heavy": {
+   "part_scale_xy": {
+    "torso": [
+     1.16,
+     1.12
+    ],
+    "collar": [
+     1.15,
+     1.15
+    ],
+    "pelvis": [
+     1.15,
+     1.12
+    ],
+    "upperarm": [
+     1.22,
+     1.22
+    ],
+    "sleeve_full": [
+     1.2,
+     1.2
+    ],
+    "sleeve": [
+     1.2,
+     1.2
+    ],
+    "cuff": [
+     1.2,
+     1.2
+    ],
+    "forearm": [
+     1.16,
+     1.16
+    ],
+    "hand": [
+     1.06,
+     1.06
+    ],
+    "thigh": [
+     1.2,
+     1.2
+    ],
+    "shin": [
+     1.12,
+     1.12
+    ],
+    "foot": [
+     1.05,
+     1.05
+    ],
+    "neck": [
+     1.3,
+     1.25
+    ],
+    "head": [
+     1.03,
+     1.03
+    ],
+    "hair": [
+     1.03,
+     1.03
+    ],
+    "ear": [
+     1.05,
+     1
+    ],
+    "pocket": [
+     1.2,
+     1.2
+    ]
+   },
+   "bone_offset_blender": {
+    "upperarm.L": [
+     0.045,
+     0,
+     -0.008
+    ],
+    "upperarm.R": [
+     -0.045,
+     0,
+     -0.008
+    ],
+    "thigh.L": [
+     0.02,
+     0,
+     0
+    ],
+    "thigh.R": [
+     -0.02,
+     0,
+     0
+    ]
+   },
+   "bone_offset_godot": {
+    "upperarm.L": [
+     0.045,
+     -0.008,
+     0
+    ],
+    "upperarm.R": [
+     -0.045,
+     -0.008,
+     0
+    ],
+    "thigh.L": [
+     0.02,
+     0,
+     0
+    ],
+    "thigh.R": [
+     -0.02,
+     0,
+     0
+    ]
+   },
+   "bone_rot_x_deg": {
+    "spine": -3,
+    "head": 3
+   },
+   "blend_shapes": {
+    "heavy": 1.0
+   },
+   "apply_order": [
+    "spine",
+    "neck",
+    "head",
+    "upperarm.L",
+    "upperarm.R",
+    "thigh.L",
+    "thigh.R"
+   ]
+  }
+ },
+ "rules": {
+  "builds": "cosmetic only: scale each mesh node by part_scale_xy[nn_role] (x, y in its own axes); set blend shapes 'heavy' / 'lean' on torso, pelvis and head meshes; rotate bones about X by bone_rot_x_deg (around their rest head, parents first) and offset the listed bones. Camera height and hit boxes stay fixed; the lean slouch is for third person only, first-person arms ignore it.",
+  "look": "see goon_gen.py header for the look dict; generate(archetype, seed) is deterministic: port goon_gen.generate to GDScript as-is",
+  "slots": "gear and armor share slot names; one piece per slot (armor is picked first)",
+  "hides_hair": "a worn piece with hides_hair hides the hair item's hide_under_hat meshes (its scalp layer still bakes, the piece covers it)",
+  "armor_colours": "all armor pieces on one goon share one colour set (some pieces share tiles)",
+  "scale": "archetype.scale multiplies the kit's base scale (0.93, same as the player) - from the prototype's ETYPES scale",
+  "moods": "eyes / brows / mouth have one layer per mood: calm, angry (default for goons), smirk, hurt, dead (corpses)",
+  "bake": "layers in layer_order: base/skin, gore/caps, base/hands, hands option, face..., top, bottom, shoes, headwear, gear, armor, blood"
+ },
+ "archetypes": {
+  "goon": {
+   "name": "Goon",
+   "prototype": "goon",
+   "scale": 1.0,
+   "armored": false,
+   "builds": [
+    "lean",
+    "standard",
+    "standard",
+    "heavy"
+   ],
+   "top": [
+    "hoodie",
+    "tee",
+    "tank",
+    "track_jacket",
+    "puffer_vest",
+    "flannel",
+    "leather_jacket",
+    "jersey"
+   ],
+   "bottom": [
+    "track_pants",
+    "jeans",
+    "basketball_shorts",
+    "cargo",
+    "joggers",
+    "denim_shorts"
+   ],
+   "shoes": [
+    "low_tops",
+    "high_tops",
+    "runners",
+    "work_boots",
+    "slides",
+    "skate"
+   ],
+   "hands": [
+    "bare",
+    "bare",
+    "wraps",
+    "fingerless"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#f2ead8",
+      "#e6dfcd",
+      "#c8c0b0",
+      "#7a7a80",
+      "#3a3a42",
+      "#1c1b20",
+      "#c1121f",
+      "#8d2b45"
+     ],
+     "B": [
+      "#e63946",
+      "#c1121f",
+      "#e6dfcd"
+     ]
+    }
+   },
+   "gear": [
+    {
+     "pick": [
+      "beanie",
+      "cap_back"
+     ],
+     "p": 0.35
+    },
+    {
+     "pick": [
+      "bandana_mask"
+     ],
+     "p": 0.15
+    },
+    {
+     "pick": [
+      "shades"
+     ],
+     "p": 0.15
+    },
+    {
+     "pick": [
+      "cigarette"
+     ],
+     "p": 0.12
+    }
+   ]
+  },
+  "blocker": {
+   "name": "Blocker",
+   "prototype": "blocker",
+   "scale": 1.03,
+   "armored": false,
+   "builds": [
+    "standard",
+    "heavy"
+   ],
+   "top": [
+    "hoodie",
+    "track_jacket",
+    "tee",
+    "leather_jacket"
+   ],
+   "bottom": [
+    "cargo",
+    "track_pants",
+    "jeans",
+    "joggers"
+   ],
+   "shoes": [
+    "work_boots",
+    "high_tops",
+    "runners"
+   ],
+   "hands": [
+    "gloves",
+    "wraps"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#7ec8e3",
+      "#5a9ec0",
+      "#9ad4ea"
+     ],
+     "G": [
+      "#e6dfcd",
+      "#1c1b20"
+     ]
+    },
+    "armor": {
+     "R": [
+      "#1c1b20",
+      "#3a3a42",
+      "#3e5a2b",
+      "#43465e",
+      "#6b4f2c",
+      "#7a7a80"
+     ],
+     "G": [
+      "#1c1b20",
+      "#3a3a42",
+      "#7a7a80"
+     ],
+     "B": [
+      "#e9b949",
+      "#c1121f",
+      "#e6dfcd"
+     ]
+    }
+   },
+   "armor": [
+    {
+     "pick": [
+      "bracers",
+      "bracers_tape"
+     ]
+    },
+    {
+     "pick": [
+      "knee_pads"
+     ],
+     "p": 0.4
+    }
+   ],
+   "gear": [
+    {
+     "pick": [
+      "beanie",
+      "cap_back"
+     ],
+     "p": 0.3
+    }
+   ],
+   "signature": "forearm guards (it guards often)"
+  },
+  "gunner": {
+   "name": "Gunner",
+   "prototype": "gunner",
+   "scale": 1.0,
+   "armored": false,
+   "builds": [
+    "lean",
+    "standard"
+   ],
+   "top": [
+    "hoodie",
+    "track_jacket",
+    "leather_jacket",
+    "tee",
+    "flannel"
+   ],
+   "bottom": [
+    "jeans",
+    "track_pants",
+    "joggers",
+    "cargo"
+   ],
+   "shoes": [
+    "low_tops",
+    "runners",
+    "high_tops",
+    "skate"
+   ],
+   "hands": [
+    "gloves",
+    "fingerless",
+    "bare"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#3d5a80",
+      "#2b4a7a",
+      "#43465e",
+      "#1f3550"
+     ]
+    }
+   },
+   "gear": [
+    {
+     "pick": [
+      "belt_holster"
+     ]
+    },
+    {
+     "pick": [
+      "bandana_mask",
+      "balaclava"
+     ],
+     "p": 0.6
+    },
+    {
+     "pick": [
+      "beanie",
+      "cap_back"
+     ],
+     "p": 0.4
+    },
+    {
+     "pick": [
+      "shades"
+     ],
+     "p": 0.2
+    }
+   ],
+   "weapon": "pistol (SOCKET_grip_gun.R)",
+   "signature": "holster belt + face cover"
+  },
+  "shotgunner": {
+   "name": "Shotgunner",
+   "prototype": "shotgunner",
+   "scale": 1.05,
+   "armored": false,
+   "builds": [
+    "standard",
+    "heavy"
+   ],
+   "top": [
+    "flannel",
+    "tee",
+    "hoodie",
+    "tank",
+    "track_jacket"
+   ],
+   "bottom": [
+    "cargo",
+    "jeans",
+    "track_pants"
+   ],
+   "shoes": [
+    "work_boots",
+    "high_tops"
+   ],
+   "hands": [
+    "gloves",
+    "bare"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#6b4f2c",
+      "#7a5a34",
+      "#5a4224",
+      "#8a6a3c"
+     ],
+     "B": [
+      "#ffd166",
+      "#e9b949"
+     ]
+    }
+   },
+   "gear": [
+    {
+     "pick": [
+      "bandolier"
+     ]
+    },
+    {
+     "pick": [
+      "beanie",
+      "cap_back"
+     ],
+     "p": 0.5
+    },
+    {
+     "pick": [
+      "cigarette"
+     ],
+     "p": 0.2
+    }
+   ],
+   "weapon": "shotgun (SOCKET_grip.R + SOCKET_grip.L)",
+   "signature": "shell bandolier"
+  },
+  "bruiser": {
+   "name": "Bruiser",
+   "prototype": "bruiser",
+   "scale": 1.22,
+   "armored": true,
+   "builds": [
+    "heavy"
+   ],
+   "heads": [
+    "jaw",
+    "round",
+    "standard"
+   ],
+   "top": [
+    "tank",
+    "tee",
+    "jersey"
+   ],
+   "bottom": [
+    "cargo",
+    "jeans",
+    "track_pants"
+   ],
+   "shoes": [
+    "work_boots"
+   ],
+   "hands": [
+    "wraps",
+    "bare"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#f2ead8",
+      "#e6dfcd",
+      "#c8c0b0"
+     ]
+    },
+    "bottom": {
+     "R": [
+      "#3b0d11",
+      "#4a1418",
+      "#2a0a0e"
+     ]
+    },
+    "armor": {
+     "R": [
+      "#1c1b20",
+      "#3a3a42",
+      "#3e5a2b",
+      "#43465e",
+      "#6b4f2c",
+      "#7a7a80"
+     ],
+     "G": [
+      "#1c1b20",
+      "#3a3a42",
+      "#7a7a80"
+     ],
+     "B": [
+      "#e9b949",
+      "#c1121f",
+      "#e6dfcd"
+     ]
+    }
+   },
+   "armor": [
+    {
+     "pick": [
+      "vest_junk",
+      "vest_plate"
+     ]
+    },
+    {
+     "pick": [
+      "shoulders"
+     ],
+     "p": 0.6
+    },
+    {
+     "pick": [
+      "helmet",
+      "hockey_mask"
+     ],
+     "p": 0.45
+    },
+    {
+     "pick": [
+      "bracers",
+      "bracers_tape"
+     ],
+     "p": 0.5
+    },
+    {
+     "pick": [
+      "knee_pads",
+      "shin_guards"
+     ],
+     "p": 0.4
+    }
+   ],
+   "signature": "huge, chest armor (prototype: armor + unblockables)"
+  },
+  "goon_armored": {
+   "name": "Armored goon",
+   "prototype": "goon",
+   "scale": 1.0,
+   "armored": true,
+   "builds": [
+    "standard",
+    "heavy"
+   ],
+   "top": [
+    "hoodie",
+    "tee",
+    "tank",
+    "track_jacket",
+    "flannel",
+    "leather_jacket",
+    "jersey"
+   ],
+   "bottom": [
+    "track_pants",
+    "jeans",
+    "basketball_shorts",
+    "cargo",
+    "joggers",
+    "denim_shorts"
+   ],
+   "shoes": [
+    "work_boots",
+    "high_tops",
+    "runners",
+    "low_tops"
+   ],
+   "hands": [
+    "bare",
+    "wraps",
+    "gloves"
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#f2ead8",
+      "#c8c0b0",
+      "#7a7a80",
+      "#3a3a42",
+      "#1c1b20",
+      "#c1121f"
+     ]
+    },
+    "armor": {
+     "R": [
+      "#1c1b20",
+      "#3a3a42",
+      "#3e5a2b",
+      "#43465e",
+      "#6b4f2c",
+      "#7a7a80"
+     ],
+     "G": [
+      "#1c1b20",
+      "#3a3a42",
+      "#7a7a80"
+     ],
+     "B": [
+      "#e9b949",
+      "#c1121f",
+      "#e6dfcd"
+     ]
+    }
+   },
+   "armor": [
+    {
+     "pick": [
+      "vest_junk",
+      "vest_plate"
+     ],
+     "p": 0.8
+    },
+    {
+     "pick": [
+      "bracers_tape",
+      "bracers"
+     ],
+     "p": 0.6
+    },
+    {
+     "pick": [
+      "knee_pads"
+     ],
+     "p": 0.4
+    },
+    {
+     "pick": [
+      "hockey_mask"
+     ],
+     "p": 0.25
+    }
+   ],
+   "gear": [
+    {
+     "pick": [
+      "beanie",
+      "cap_back"
+     ],
+     "p": 0.3
+    }
+   ],
+   "signature": "street-made armor; gameplay decides what it blocks"
+  },
+  "riot": {
+   "name": "Riot goon",
+   "prototype": "blocker",
+   "scale": 1.05,
+   "armored": true,
+   "builds": [
+    "standard",
+    "heavy"
+   ],
+   "top": [
+    "hoodie",
+    "tee",
+    "track_jacket"
+   ],
+   "bottom": [
+    "cargo",
+    "track_pants"
+   ],
+   "shoes": [
+    "work_boots"
+   ],
+   "hands": [
+    "gloves"
+   ],
+   "colors": {
+    "armor": {
+     "R": [
+      "#1c1b20",
+      "#3a3a42",
+      "#43465e"
+     ],
+     "G": [
+      "#1c1b20",
+      "#3a3a42"
+     ],
+     "B": [
+      "#e9b949",
+      "#e6dfcd"
+     ]
+    }
+   },
+   "armor": [
+    {
+     "pick": [
+      "helmet"
+     ]
+    },
+    {
+     "pick": [
+      "vest_plate"
+     ]
+    },
+    {
+     "pick": [
+      "shoulders"
+     ]
+    },
+    {
+     "pick": [
+      "bracers"
+     ]
+    },
+    {
+     "pick": [
+      "shin_guards"
+     ]
+    },
+    {
+     "pick": [
+      "knee_pads"
+     ],
+     "p": 0.7
+    }
+   ],
+   "signature": "full matching riot set (elite)"
+  }
+ },
+ "gore_rules": {
+  "detach": "reparent every mesh under the part's detach_bone attachment to a RigidBody3D, show stay_meshes on the body and fly_meshes on the part",
+  "blood": "look.blood none|light|heavy picks gore/blood_<level> as the last layer; re-bake when it changes",
+  "caps_layer": "gore/caps is part of every bake (base.layers.gore) so the stump tiles are always painted"
+ },
+ "budget": {
+  "enemy_tris_target": [
+   800,
+   1500
+  ],
+  "sampled": {
+   "goon": {
+    "max": 1240,
+    "avg": 986
+   },
+   "blocker": {
+    "max": 1312,
+    "avg": 1067
+   },
+   "gunner": {
+    "max": 1280,
+    "avg": 1044
+   },
+   "shotgunner": {
+    "max": 1184,
+    "avg": 999
+   },
+   "bruiser": {
+    "max": 1320,
+    "avg": 1037
+   },
+   "goon_armored": {
+    "max": 1328,
+    "avg": 1058
+   },
+   "riot": {
+    "max": 1364,
+    "avg": 1319
+   }
+  }
+ },
+ "presets": [
+  {
+   "id": "goon_00",
+   "archetype": "goon",
+   "look": {
+    "archetype": "goon",
+    "seed": 0,
+    "skin": "#6b4226",
+    "head": "narrow",
+    "build": "lean",
+    "hair": {
+     "id": "mohawk",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "thick",
+     "mouth": "full",
+     "facial_hair": "goatee",
+     "scar": "none",
+     "tattoo": "brow_text",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#c1121f",
+      "B": "#e6dfcd"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#c1121f",
+      "B": "#43465e"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#2b6f5e",
+      "B": "#7a7a80"
+     }
+    },
+    "hands": {
+     "id": "fingerless",
+     "colors": {
+      "R": "#2b4a7a"
+     }
+    },
+    "gear": [],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_00.png",
+   "visible": [
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_mohawk_back",
+    "NN_chr_goon_hair_mohawk_front",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_01",
+   "archetype": "goon",
+   "look": {
+    "archetype": "goon",
+    "seed": 1,
+    "skin": "#6b4226",
+    "head": "narrow",
+    "build": "standard",
+    "hair": {
+     "id": "twists",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "thin",
+     "mouth": "wide",
+     "facial_hair": "stubble",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#c1121f",
+      "B": "#c1121f"
+     }
+    },
+    "bottom": {
+     "id": "basketball_shorts",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#7b2cbf",
+      "B": "#7a7a80"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#3e5a2b",
+      "B": "#43465e"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_01.png",
+   "visible": [
+    "NN_chr_goon_bottom_basketball_shorts_knee.L",
+    "NN_chr_goon_bottom_basketball_shorts_knee.R",
+    "NN_chr_goon_bottom_basketball_shorts_pelvis",
+    "NN_chr_goon_bottom_basketball_shorts_shin.L",
+    "NN_chr_goon_bottom_basketball_shorts_shin.R",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.L",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_twist1",
+    "NN_chr_goon_hair_twist10",
+    "NN_chr_goon_hair_twist2",
+    "NN_chr_goon_hair_twist3",
+    "NN_chr_goon_hair_twist4",
+    "NN_chr_goon_hair_twist5",
+    "NN_chr_goon_hair_twist6",
+    "NN_chr_goon_hair_twist7",
+    "NN_chr_goon_hair_twist8",
+    "NN_chr_goon_hair_twist9",
+    "NN_chr_goon_hair_twists_cap",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_02",
+   "archetype": "goon",
+   "look": {
+    "archetype": "goon",
+    "seed": 2,
+    "skin": "#8a5a3c",
+    "head": "narrow",
+    "build": "standard",
+    "hair": {
+     "id": "fade",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "bushy",
+     "mouth": "full",
+     "facial_hair": "goatee",
+     "scar": "brow",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tank",
+     "colors": {
+      "R": "#7a7a80",
+      "G": "#7a7a80",
+      "B": "#e6dfcd"
+     }
+    },
+    "bottom": {
+     "id": "basketball_shorts",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#5a7fa8",
+      "B": "#3e5a2b"
+     }
+    },
+    "shoes": {
+     "id": "high_tops",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#5a7fa8",
+      "B": "#c1121f"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#c1121f"
+     }
+    },
+    "gear": [
+     {
+      "id": "cap_back",
+      "colors": {
+       "R": "#5a7fa8",
+       "G": "#2b6f5e",
+       "B": "#b8864e"
+      }
+     },
+     {
+      "id": "bandana_mask",
+      "colors": {
+       "R": "#2b6f5e",
+       "B": "#2b6f5e"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_02.png",
+   "visible": [
+    "NN_chr_goon_bottom_basketball_shorts_knee.L",
+    "NN_chr_goon_bottom_basketball_shorts_knee.R",
+    "NN_chr_goon_bottom_basketball_shorts_pelvis",
+    "NN_chr_goon_bottom_basketball_shorts_shin.L",
+    "NN_chr_goon_bottom_basketball_shorts_shin.R",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.L",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandana_mask_mask",
+    "NN_chr_goon_gear_cap_back_bill",
+    "NN_chr_goon_gear_cap_back_crown",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_high_tops_shoe.L",
+    "NN_chr_goon_shoes_high_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tank_torso",
+    "NN_chr_goon_top_tank_upperarm.L",
+    "NN_chr_goon_top_tank_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_03",
+   "archetype": "goon",
+   "look": {
+    "archetype": "goon",
+    "seed": 3,
+    "skin": "#8a5a3c",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "bald",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "thin",
+     "mouth": "small",
+     "facial_hair": "beard",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "flannel",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#b8864e",
+      "B": "#c1121f"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#8d2b45",
+      "B": "#6b4f2c"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#b8864e",
+      "B": "#c1121f"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#43465e"
+     }
+    },
+    "gear": [
+     {
+      "id": "beanie",
+      "colors": {
+       "R": "#6b4f2c",
+       "G": "#b8864e"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_03.png",
+   "visible": [
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_beanie_hat",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_flannel_collar",
+    "NN_chr_goon_top_flannel_cuff.L",
+    "NN_chr_goon_top_flannel_cuff.R",
+    "NN_chr_goon_top_flannel_torso",
+    "NN_chr_goon_top_flannel_upperarm.L",
+    "NN_chr_goon_top_flannel_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_04",
+   "archetype": "goon",
+   "look": {
+    "archetype": "goon",
+    "seed": 4,
+    "skin": "#d39a6a",
+    "head": "standard",
+    "build": "lean",
+    "hair": {
+     "id": "slicked",
+     "color": "#7a5230"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "bushy",
+     "mouth": "small",
+     "facial_hair": "beard",
+     "scar": "none",
+     "tattoo": "brow_text",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#3a3a42",
+      "G": "#2b4a7a",
+      "B": "#e63946"
+     }
+    },
+    "bottom": {
+     "id": "denim_shorts",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#7a7a80",
+      "B": "#e76f51"
+     }
+    },
+    "shoes": {
+     "id": "skate",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#7b2cbf",
+      "B": "#5a7fa8"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_04.png",
+   "visible": [
+    "NN_chr_goon_bottom_denim_shorts_knee.L",
+    "NN_chr_goon_bottom_denim_shorts_knee.R",
+    "NN_chr_goon_bottom_denim_shorts_pelvis",
+    "NN_chr_goon_bottom_denim_shorts_shin.L",
+    "NN_chr_goon_bottom_denim_shorts_shin.R",
+    "NN_chr_goon_bottom_denim_shorts_thigh.L",
+    "NN_chr_goon_bottom_denim_shorts_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_slicked_ridge",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_skate_shoe.L",
+    "NN_chr_goon_shoes_skate_shoe.R",
+    "NN_chr_goon_shoes_skate_tongue.L",
+    "NN_chr_goon_shoes_skate_tongue.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "blocker_00",
+   "archetype": "blocker",
+   "look": {
+    "archetype": "blocker",
+    "seed": 0,
+    "skin": "#7a4a2e",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "slicked",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "thin",
+     "mouth": "small",
+     "facial_hair": "mustache",
+     "scar": "nose",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#9ad4ea",
+      "G": "#e6dfcd",
+      "B": "#c1121f"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#6b4f2c",
+      "B": "#3a3a42"
+     }
+    },
+    "shoes": {
+     "id": "high_tops",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#e6dfcd",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#b8864e"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#6b4f2c",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/blocker_00.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_slicked_ridge",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_high_tops_shoe.L",
+    "NN_chr_goon_shoes_high_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "blocker_01",
+   "archetype": "blocker",
+   "look": {
+    "archetype": "blocker",
+    "seed": 1,
+    "skin": "#d39a6a",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "bushy",
+     "mouth": "flat",
+     "facial_hair": "beard",
+     "scar": "nose",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#5a9ec0",
+      "G": "#e6dfcd",
+      "B": "#3a3a42"
+     }
+    },
+    "bottom": {
+     "id": "joggers",
+     "colors": {
+      "R": "#2b6f5e",
+      "G": "#5a7fa8",
+      "B": "#c1121f"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#8d2b45",
+      "B": "#2b6f5e"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#3a3a42"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/blocker_01.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_bottom_joggers_cuff.L",
+    "NN_chr_goon_bottom_joggers_cuff.R",
+    "NN_chr_goon_bottom_joggers_pelvis",
+    "NN_chr_goon_bottom_joggers_shin.L",
+    "NN_chr_goon_bottom_joggers_shin.R",
+    "NN_chr_goon_bottom_joggers_thigh.L",
+    "NN_chr_goon_bottom_joggers_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "blocker_02",
+   "archetype": "blocker",
+   "look": {
+    "archetype": "blocker",
+    "seed": 2,
+    "skin": "#c68642",
+    "head": "standard",
+    "build": "heavy",
+    "hair": {
+     "id": "slicked",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "arched",
+     "mouth": "wide",
+     "facial_hair": "mustache",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#7ec8e3",
+      "G": "#e6dfcd",
+      "B": "#e76f51"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#1c1b20",
+      "B": "#1c1b20"
+     }
+    },
+    "shoes": {
+     "id": "high_tops",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#6b4f2c",
+      "B": "#7b2cbf"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#2b4a7a"
+     }
+    },
+    "gear": [
+     {
+      "id": "beanie",
+      "colors": {
+       "R": "#e9b949",
+       "G": "#b8864e"
+      }
+     }
+    ],
+    "armor": [
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#7a7a80",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/blocker_02.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_beanie_hat",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_high_tops_shoe.L",
+    "NN_chr_goon_shoes_high_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "blocker_03",
+   "archetype": "blocker",
+   "look": {
+    "archetype": "blocker",
+    "seed": 3,
+    "skin": "#f6d7c3",
+    "head": "jaw",
+    "build": "standard",
+    "hair": {
+     "id": "bun",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "thin",
+     "mouth": "flat",
+     "facial_hair": "mustache",
+     "scar": "none",
+     "tattoo": "cheek_cross",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#9ad4ea",
+      "G": "#1c1b20",
+      "B": "#e6dfcd"
+     }
+    },
+    "bottom": {
+     "id": "joggers",
+     "colors": {
+      "R": "#7a7a80",
+      "G": "#1c1b20",
+      "B": "#e76f51"
+     }
+    },
+    "shoes": {
+     "id": "high_tops",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#e6dfcd",
+      "B": "#8d2b45"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#2b4a7a"
+     }
+    },
+    "gear": [
+     {
+      "id": "cap_back",
+      "colors": {
+       "R": "#2b6f5e",
+       "G": "#8d2b45",
+       "B": "#3e5a2b"
+      }
+     }
+    ],
+    "armor": [
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/blocker_03.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_bottom_joggers_cuff.L",
+    "NN_chr_goon_bottom_joggers_cuff.R",
+    "NN_chr_goon_bottom_joggers_pelvis",
+    "NN_chr_goon_bottom_joggers_shin.L",
+    "NN_chr_goon_bottom_joggers_shin.R",
+    "NN_chr_goon_bottom_joggers_thigh.L",
+    "NN_chr_goon_bottom_joggers_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_cap_back_bill",
+    "NN_chr_goon_gear_cap_back_crown",
+    "NN_chr_goon_head_jaw_ear.L",
+    "NN_chr_goon_head_jaw_ear.R",
+    "NN_chr_goon_head_jaw_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_high_tops_shoe.L",
+    "NN_chr_goon_shoes_high_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "blocker_04",
+   "archetype": "blocker",
+   "look": {
+    "archetype": "blocker",
+    "seed": 4,
+    "skin": "#6b4226",
+    "head": "narrow",
+    "build": "standard",
+    "hair": {
+     "id": "bald",
+     "color": "#8a3a1f"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "mustache",
+     "scar": "cheek",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tee",
+     "colors": {
+      "R": "#7ec8e3",
+      "G": "#e6dfcd",
+      "B": "#e6dfcd"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#b8864e",
+      "B": "#3a3a42"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#3a3a42",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#7a7a80"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#43465e",
+       "G": "#7a7a80"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#43465e"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/blocker_04.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tee_collar",
+    "NN_chr_goon_top_tee_sleeve.L",
+    "NN_chr_goon_top_tee_sleeve.R",
+    "NN_chr_goon_top_tee_torso",
+    "NN_chr_goon_top_tee_upperarm.L",
+    "NN_chr_goon_top_tee_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "gunner_00",
+   "archetype": "gunner",
+   "look": {
+    "archetype": "gunner",
+    "seed": 0,
+    "skin": "#e0ac69",
+    "head": "round",
+    "build": "lean",
+    "hair": {
+     "id": "buzz",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "arched",
+     "mouth": "wide",
+     "facial_hair": "none",
+     "scar": "brow",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#2b4a7a",
+      "G": "#3e5a2b",
+      "B": "#2b4a7a"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#2b6f5e",
+      "B": "#2b4a7a"
+     }
+    },
+    "shoes": {
+     "id": "skate",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#6b4f2c",
+      "B": "#43465e"
+     }
+    },
+    "hands": {
+     "id": "fingerless",
+     "colors": {
+      "R": "#b8864e"
+     }
+    },
+    "gear": [
+     {
+      "id": "belt_holster",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "shades",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/gunner_00.png",
+   "visible": [
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_belt_holster_belt",
+    "NN_chr_goon_gear_belt_holster_grip",
+    "NN_chr_goon_gear_belt_holster_holster",
+    "NN_chr_goon_gear_shades_armL",
+    "NN_chr_goon_gear_shades_armR",
+    "NN_chr_goon_gear_shades_lens",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_skate_shoe.L",
+    "NN_chr_goon_shoes_skate_shoe.R",
+    "NN_chr_goon_shoes_skate_tongue.L",
+    "NN_chr_goon_shoes_skate_tongue.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "gunner_01",
+   "archetype": "gunner",
+   "look": {
+    "archetype": "gunner",
+    "seed": 1,
+    "skin": "#6b4226",
+    "head": "standard",
+    "build": "standard",
+    "hair": {
+     "id": "fade",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "thick",
+     "mouth": "small",
+     "facial_hair": "none",
+     "scar": "nose",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#43465e",
+      "G": "#e76f51",
+      "B": "#2b4a7a"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#3e5a2b",
+      "B": "#2b6f5e"
+     }
+    },
+    "shoes": {
+     "id": "skate",
+     "colors": {
+      "R": "#7b2cbf",
+      "G": "#2b6f5e",
+      "B": "#7b2cbf"
+     }
+    },
+    "hands": {
+     "id": "fingerless",
+     "colors": {
+      "R": "#e76f51"
+     }
+    },
+    "gear": [
+     {
+      "id": "belt_holster",
+      "colors": {
+       "R": "#8d2b45",
+       "G": "#3e5a2b"
+      }
+     },
+     {
+      "id": "bandana_mask",
+      "colors": {
+       "R": "#8d2b45",
+       "B": "#b8864e"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/gunner_01.png",
+   "visible": [
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandana_mask_mask",
+    "NN_chr_goon_gear_belt_holster_belt",
+    "NN_chr_goon_gear_belt_holster_grip",
+    "NN_chr_goon_gear_belt_holster_holster",
+    "NN_chr_goon_hair_fade_block",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_skate_shoe.L",
+    "NN_chr_goon_shoes_skate_shoe.R",
+    "NN_chr_goon_shoes_skate_tongue.L",
+    "NN_chr_goon_shoes_skate_tongue.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "gunner_02",
+   "archetype": "gunner",
+   "look": {
+    "archetype": "gunner",
+    "seed": 2,
+    "skin": "#3e2517",
+    "head": "standard",
+    "build": "standard",
+    "hair": {
+     "id": "mohawk",
+     "color": "#7a5230"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "bushy",
+     "mouth": "wide",
+     "facial_hair": "none",
+     "scar": "cheek",
+     "tattoo": "sleeves",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#2b4a7a",
+      "G": "#1c1b20",
+      "B": "#b8864e"
+     }
+    },
+    "bottom": {
+     "id": "joggers",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#3a3a42",
+      "B": "#2b4a7a"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#3a3a42",
+      "G": "#8d2b45",
+      "B": "#2b6f5e"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "belt_holster",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#5a7fa8"
+      }
+     },
+     {
+      "id": "bandana_mask",
+      "colors": {
+       "R": "#e76f51",
+       "B": "#8d2b45"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/gunner_02.png",
+   "visible": [
+    "NN_chr_goon_bottom_joggers_cuff.L",
+    "NN_chr_goon_bottom_joggers_cuff.R",
+    "NN_chr_goon_bottom_joggers_pelvis",
+    "NN_chr_goon_bottom_joggers_shin.L",
+    "NN_chr_goon_bottom_joggers_shin.R",
+    "NN_chr_goon_bottom_joggers_thigh.L",
+    "NN_chr_goon_bottom_joggers_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandana_mask_mask",
+    "NN_chr_goon_gear_belt_holster_belt",
+    "NN_chr_goon_gear_belt_holster_grip",
+    "NN_chr_goon_gear_belt_holster_holster",
+    "NN_chr_goon_hair_mohawk_back",
+    "NN_chr_goon_hair_mohawk_front",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "gunner_03",
+   "archetype": "gunner",
+   "look": {
+    "archetype": "gunner",
+    "seed": 3,
+    "skin": "#8a5a3c",
+    "head": "round",
+    "build": "lean",
+    "hair": {
+     "id": "mohawk",
+     "color": "#7a5230"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "thick",
+     "mouth": "flat",
+     "facial_hair": "stubble",
+     "scar": "cheek",
+     "tattoo": "tear",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#1f3550",
+      "G": "#3a3a42",
+      "B": "#6b4f2c"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#2b4a7a",
+      "G": "#1c1b20",
+      "B": "#7a7a80"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#6b4f2c",
+      "G": "#c1121f",
+      "B": "#7a7a80"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "belt_holster",
+      "colors": {
+       "R": "#2b6f5e",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "cap_back",
+      "colors": {
+       "R": "#5a7fa8",
+       "G": "#8d2b45",
+       "B": "#6b4f2c"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/gunner_03.png",
+   "visible": [
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_belt_holster_belt",
+    "NN_chr_goon_gear_belt_holster_grip",
+    "NN_chr_goon_gear_belt_holster_holster",
+    "NN_chr_goon_gear_cap_back_bill",
+    "NN_chr_goon_gear_cap_back_crown",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "gunner_04",
+   "archetype": "gunner",
+   "look": {
+    "archetype": "gunner",
+    "seed": 4,
+    "skin": "#b07246",
+    "head": "jaw",
+    "build": "standard",
+    "hair": {
+     "id": "bald",
+     "color": "#2b1d14"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "goatee",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "flannel",
+     "colors": {
+      "R": "#3d5a80",
+      "G": "#e6dfcd",
+      "B": "#5a7fa8"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#7b2cbf",
+      "G": "#e76f51",
+      "B": "#3e5a2b"
+     }
+    },
+    "shoes": {
+     "id": "low_tops",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#5a7fa8",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "belt_holster",
+      "colors": {
+       "R": "#e9b949",
+       "G": "#c1121f"
+      }
+     },
+     {
+      "id": "bandana_mask",
+      "colors": {
+       "R": "#5a7fa8",
+       "B": "#8d2b45"
+      }
+     },
+     {
+      "id": "shades",
+      "colors": {
+       "R": "#2b4a7a"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/gunner_04.png",
+   "visible": [
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandana_mask_mask",
+    "NN_chr_goon_gear_belt_holster_belt",
+    "NN_chr_goon_gear_belt_holster_grip",
+    "NN_chr_goon_gear_belt_holster_holster",
+    "NN_chr_goon_gear_shades_armL",
+    "NN_chr_goon_gear_shades_armR",
+    "NN_chr_goon_gear_shades_lens",
+    "NN_chr_goon_head_jaw_ear.L",
+    "NN_chr_goon_head_jaw_ear.R",
+    "NN_chr_goon_head_jaw_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_low_tops_shoe.L",
+    "NN_chr_goon_shoes_low_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_flannel_collar",
+    "NN_chr_goon_top_flannel_cuff.L",
+    "NN_chr_goon_top_flannel_cuff.R",
+    "NN_chr_goon_top_flannel_torso",
+    "NN_chr_goon_top_flannel_upperarm.L",
+    "NN_chr_goon_top_flannel_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "shotgunner_00",
+   "archetype": "shotgunner",
+   "look": {
+    "archetype": "shotgunner",
+    "seed": 0,
+    "skin": "#d39a6a",
+    "head": "standard",
+    "build": "standard",
+    "hair": {
+     "id": "bun",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "stubble",
+     "scar": "nose",
+     "tattoo": "tear",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#6b4f2c",
+      "G": "#3e5a2b",
+      "B": "#ffd166"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#c1121f",
+      "B": "#e6dfcd"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#b8864e",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "bandolier",
+      "colors": {
+       "R": "#e9b949",
+       "G": "#3e5a2b"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/shotgunner_00.png",
+   "visible": [
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandolier_back",
+    "NN_chr_goon_gear_bandolier_front",
+    "NN_chr_goon_gear_bandolier_top",
+    "NN_chr_goon_hair_bun",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "shotgunner_01",
+   "archetype": "shotgunner",
+   "look": {
+    "archetype": "shotgunner",
+    "seed": 1,
+    "skin": "#c68642",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "arched",
+     "mouth": "wide",
+     "facial_hair": "beard",
+     "scar": "nose",
+     "tattoo": "cheek_cross",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#8a6a3c",
+      "G": "#7a7a80",
+      "B": "#ffd166"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#6b4f2c",
+      "B": "#c1121f"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#3e5a2b",
+      "B": "#8d2b45"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "bandolier",
+      "colors": {
+       "R": "#43465e",
+       "G": "#2b4a7a"
+      }
+     },
+     {
+      "id": "beanie",
+      "colors": {
+       "R": "#7b2cbf",
+       "G": "#43465e"
+      }
+     },
+     {
+      "id": "cigarette",
+      "colors": {}
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/shotgunner_01.png",
+   "visible": [
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandolier_back",
+    "NN_chr_goon_gear_bandolier_front",
+    "NN_chr_goon_gear_bandolier_top",
+    "NN_chr_goon_gear_beanie_hat",
+    "NN_chr_goon_gear_cigarette_cig",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "shotgunner_02",
+   "archetype": "shotgunner",
+   "look": {
+    "archetype": "shotgunner",
+    "seed": 2,
+    "skin": "#8a5a3c",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "thin",
+     "mouth": "flat",
+     "facial_hair": "none",
+     "scar": "brow",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tank",
+     "colors": {
+      "R": "#7a5a34",
+      "G": "#3a3a42",
+      "B": "#e9b949"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#2b6f5e",
+      "G": "#c1121f",
+      "B": "#1c1b20"
+     }
+    },
+    "shoes": {
+     "id": "high_tops",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#3a3a42",
+      "B": "#3e5a2b"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "bandolier",
+      "colors": {
+       "R": "#b8864e",
+       "G": "#7a7a80"
+      }
+     },
+     {
+      "id": "beanie",
+      "colors": {
+       "R": "#e6dfcd",
+       "G": "#6b4f2c"
+      }
+     },
+     {
+      "id": "cigarette",
+      "colors": {}
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/shotgunner_02.png",
+   "visible": [
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandolier_back",
+    "NN_chr_goon_gear_bandolier_front",
+    "NN_chr_goon_gear_bandolier_top",
+    "NN_chr_goon_gear_beanie_hat",
+    "NN_chr_goon_gear_cigarette_cig",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_high_tops_shoe.L",
+    "NN_chr_goon_shoes_high_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tank_torso",
+    "NN_chr_goon_top_tank_upperarm.L",
+    "NN_chr_goon_top_tank_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "shotgunner_03",
+   "archetype": "shotgunner",
+   "look": {
+    "archetype": "shotgunner",
+    "seed": 3,
+    "skin": "#a0663c",
+    "head": "standard",
+    "build": "heavy",
+    "hair": {
+     "id": "bald",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "thin",
+     "mouth": "full",
+     "facial_hair": "stubble",
+     "scar": "nose",
+     "tattoo": "cheek_cross",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "flannel",
+     "colors": {
+      "R": "#6b4f2c",
+      "G": "#3e5a2b",
+      "B": "#ffd166"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#6b4f2c",
+      "G": "#1c1b20",
+      "B": "#c1121f"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#7a7a80",
+      "B": "#b8864e"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#c1121f"
+     }
+    },
+    "gear": [
+     {
+      "id": "bandolier",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/shotgunner_03.png",
+   "visible": [
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandolier_back",
+    "NN_chr_goon_gear_bandolier_front",
+    "NN_chr_goon_gear_bandolier_top",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_flannel_collar",
+    "NN_chr_goon_top_flannel_cuff.L",
+    "NN_chr_goon_top_flannel_cuff.R",
+    "NN_chr_goon_top_flannel_torso",
+    "NN_chr_goon_top_flannel_upperarm.L",
+    "NN_chr_goon_top_flannel_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "shotgunner_04",
+   "archetype": "shotgunner",
+   "look": {
+    "archetype": "shotgunner",
+    "seed": 4,
+    "skin": "#e0ac69",
+    "head": "round",
+    "build": "standard",
+    "hair": {
+     "id": "bald",
+     "color": "#9a9a9a"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "bushy",
+     "mouth": "wide",
+     "facial_hair": "none",
+     "scar": "nose",
+     "tattoo": "sleeves",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#7a5a34",
+      "G": "#3e5a2b",
+      "B": "#ffd166"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#43465e",
+      "G": "#3e5a2b",
+      "B": "#43465e"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#2b4a7a",
+      "G": "#1c1b20",
+      "B": "#7a7a80"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "bandolier",
+      "colors": {
+       "R": "#b8864e",
+       "G": "#e6dfcd"
+      }
+     },
+     {
+      "id": "cigarette",
+      "colors": {}
+     }
+    ],
+    "armor": [],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/shotgunner_04.png",
+   "visible": [
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_bandolier_back",
+    "NN_chr_goon_gear_bandolier_front",
+    "NN_chr_goon_gear_bandolier_top",
+    "NN_chr_goon_gear_cigarette_cig",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "bruiser_00",
+   "archetype": "bruiser",
+   "look": {
+    "archetype": "bruiser",
+    "seed": 0,
+    "skin": "#f6d7c3",
+    "head": "standard",
+    "build": "heavy",
+    "hair": {
+     "id": "buzz",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "thin",
+     "mouth": "flat",
+     "facial_hair": "mustache",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tee",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#e76f51",
+      "B": "#5a7fa8"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#3b0d11",
+      "G": "#2b6f5e",
+      "B": "#2b4a7a"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#5a7fa8",
+      "G": "#8d2b45",
+      "B": "#e9b949"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#3a3a42"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#3a3a42",
+       "B": "#e6dfcd"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#3a3a42"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/bruiser_00.png",
+   "visible": [
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tee_collar",
+    "NN_chr_goon_top_tee_sleeve.L",
+    "NN_chr_goon_top_tee_sleeve.R",
+    "NN_chr_goon_top_tee_torso",
+    "NN_chr_goon_top_tee_upperarm.L",
+    "NN_chr_goon_top_tee_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "bruiser_01",
+   "archetype": "bruiser",
+   "look": {
+    "archetype": "bruiser",
+    "seed": 1,
+    "skin": "#7a4a2e",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "bald",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "beard",
+     "scar": "nose",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tank",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#5a7fa8",
+      "B": "#e6dfcd"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#3b0d11",
+      "G": "#e76f51",
+      "B": "#43465e"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#3e5a2b",
+      "B": "#3a3a42"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#1c1b20",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#3a3a42"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/bruiser_01.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tank_torso",
+    "NN_chr_goon_top_tank_upperarm.L",
+    "NN_chr_goon_top_tank_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "bruiser_02",
+   "archetype": "bruiser",
+   "look": {
+    "archetype": "bruiser",
+    "seed": 2,
+    "skin": "#553320",
+    "head": "standard",
+    "build": "heavy",
+    "hair": {
+     "id": "twists",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "thin",
+     "mouth": "full",
+     "facial_hair": "goatee",
+     "scar": "cheek",
+     "tattoo": "cheek_cross",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tee",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#5a7fa8",
+      "B": "#2b6f5e"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#3b0d11",
+      "G": "#e6dfcd",
+      "B": "#8d2b45"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#e6dfcd",
+      "B": "#e76f51"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#43465e"
+      }
+     },
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/bruiser_02.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_twist1",
+    "NN_chr_goon_hair_twist10",
+    "NN_chr_goon_hair_twist2",
+    "NN_chr_goon_hair_twist3",
+    "NN_chr_goon_hair_twist4",
+    "NN_chr_goon_hair_twist5",
+    "NN_chr_goon_hair_twist6",
+    "NN_chr_goon_hair_twist7",
+    "NN_chr_goon_hair_twist8",
+    "NN_chr_goon_hair_twist9",
+    "NN_chr_goon_hair_twists_cap",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tee_collar",
+    "NN_chr_goon_top_tee_sleeve.L",
+    "NN_chr_goon_top_tee_sleeve.R",
+    "NN_chr_goon_top_tee_torso",
+    "NN_chr_goon_top_tee_upperarm.L",
+    "NN_chr_goon_top_tee_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "bruiser_03",
+   "archetype": "bruiser",
+   "look": {
+    "archetype": "bruiser",
+    "seed": 3,
+    "skin": "#ecc0a1",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#9a9a9a"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "bushy",
+     "mouth": "full",
+     "facial_hair": "goatee",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tee",
+     "colors": {
+      "R": "#f2ead8",
+      "G": "#43465e",
+      "B": "#b8864e"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#2a0a0e",
+      "G": "#7a7a80",
+      "B": "#e6dfcd"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#43465e",
+      "G": "#43465e",
+      "B": "#43465e"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#1c1b20"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#3e5a2b",
+       "G": "#7a7a80",
+       "B": "#c1121f"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/bruiser_03.png",
+   "visible": [
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tee_collar",
+    "NN_chr_goon_top_tee_sleeve.L",
+    "NN_chr_goon_top_tee_sleeve.R",
+    "NN_chr_goon_top_tee_torso",
+    "NN_chr_goon_top_tee_upperarm.L",
+    "NN_chr_goon_top_tee_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "bruiser_04",
+   "archetype": "bruiser",
+   "look": {
+    "archetype": "bruiser",
+    "seed": 4,
+    "skin": "#ecc0a1",
+    "head": "jaw",
+    "build": "heavy",
+    "hair": {
+     "id": "bald",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "arched",
+     "mouth": "full",
+     "facial_hair": "goatee",
+     "scar": "nose",
+     "tattoo": "brow_text",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "tee",
+     "colors": {
+      "R": "#c8c0b0",
+      "G": "#b8864e",
+      "B": "#1c1b20"
+     }
+    },
+    "bottom": {
+     "id": "jeans",
+     "colors": {
+      "R": "#2a0a0e",
+      "G": "#5a7fa8",
+      "B": "#1c1b20"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#1c1b20",
+      "B": "#3a3a42"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#7b2cbf"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_junk",
+      "colors": {
+       "R": "#43465e",
+       "G": "#7a7a80"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#43465e"
+      }
+     },
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#43465e",
+       "G": "#7a7a80"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/bruiser_04.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_junk_vest",
+    "NN_chr_goon_bottom_jeans_pelvis",
+    "NN_chr_goon_bottom_jeans_shin.L",
+    "NN_chr_goon_bottom_jeans_shin.R",
+    "NN_chr_goon_bottom_jeans_thigh.L",
+    "NN_chr_goon_bottom_jeans_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_jaw_ear.L",
+    "NN_chr_goon_head_jaw_ear.R",
+    "NN_chr_goon_head_jaw_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_tee_collar",
+    "NN_chr_goon_top_tee_sleeve.L",
+    "NN_chr_goon_top_tee_sleeve.R",
+    "NN_chr_goon_top_tee_torso",
+    "NN_chr_goon_top_tee_upperarm.L",
+    "NN_chr_goon_top_tee_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_armored_00",
+   "archetype": "goon_armored",
+   "look": {
+    "archetype": "goon_armored",
+    "seed": 0,
+    "skin": "#f6d7c3",
+    "head": "narrow",
+    "build": "standard",
+    "hair": {
+     "id": "slicked",
+     "color": "#7a5230"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "thick",
+     "mouth": "small",
+     "facial_hair": "mustache",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#6b4f2c",
+      "B": "#e76f51"
+     }
+    },
+    "bottom": {
+     "id": "denim_shorts",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#3e5a2b",
+      "B": "#7a7a80"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#3a3a42",
+      "B": "#7a7a80"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "cap_back",
+      "colors": {
+       "R": "#6b4f2c",
+       "G": "#2b4a7a",
+       "B": "#1c1b20"
+      }
+     }
+    ],
+    "armor": [
+     {
+      "id": "vest_junk",
+      "colors": {
+       "R": "#3a3a42",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_armored_00.png",
+   "visible": [
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_vest_junk_vest",
+    "NN_chr_goon_bottom_denim_shorts_knee.L",
+    "NN_chr_goon_bottom_denim_shorts_knee.R",
+    "NN_chr_goon_bottom_denim_shorts_pelvis",
+    "NN_chr_goon_bottom_denim_shorts_shin.L",
+    "NN_chr_goon_bottom_denim_shorts_shin.R",
+    "NN_chr_goon_bottom_denim_shorts_thigh.L",
+    "NN_chr_goon_bottom_denim_shorts_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_cap_back_bill",
+    "NN_chr_goon_gear_cap_back_crown",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_armored_01",
+   "archetype": "goon_armored",
+   "look": {
+    "archetype": "goon_armored",
+    "seed": 1,
+    "skin": "#7a4a2e",
+    "head": "round",
+    "build": "heavy",
+    "hair": {
+     "id": "slicked",
+     "color": "#0d0b0a"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "mustache",
+     "scar": "cheek",
+     "tattoo": "tear",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "flannel",
+     "colors": {
+      "R": "#3a3a42",
+      "G": "#3e5a2b",
+      "B": "#5a7fa8"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#3e5a2b",
+      "B": "#3a3a42"
+     }
+    },
+    "shoes": {
+     "id": "runners",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#6b4f2c",
+      "B": "#8d2b45"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#e76f51"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_junk",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     },
+     {
+      "id": "hockey_mask",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_armored_01.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_armor_hockey_mask_plate",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_vest_junk_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_slicked_ridge",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_runners_shoe.L",
+    "NN_chr_goon_shoes_runners_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_flannel_collar",
+    "NN_chr_goon_top_flannel_cuff.L",
+    "NN_chr_goon_top_flannel_cuff.R",
+    "NN_chr_goon_top_flannel_torso",
+    "NN_chr_goon_top_flannel_upperarm.L",
+    "NN_chr_goon_top_flannel_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_armored_02",
+   "archetype": "goon_armored",
+   "look": {
+    "archetype": "goon_armored",
+    "seed": 2,
+    "skin": "#b07246",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "mohawk",
+     "color": "#9a9a9a"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "thick",
+     "mouth": "small",
+     "facial_hair": "stubble",
+     "scar": "nose",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "jersey",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#2b4a7a",
+      "B": "#e9b949"
+     }
+    },
+    "bottom": {
+     "id": "joggers",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#e6dfcd",
+      "B": "#b8864e"
+     }
+    },
+    "shoes": {
+     "id": "low_tops",
+     "colors": {
+      "R": "#2b4a7a",
+      "G": "#43465e",
+      "B": "#7b2cbf"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#7a7a80"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_junk",
+      "colors": {
+       "R": "#6b4f2c",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#6b4f2c",
+       "G": "#3a3a42"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_armored_02.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_vest_junk_vest",
+    "NN_chr_goon_bottom_joggers_cuff.L",
+    "NN_chr_goon_bottom_joggers_cuff.R",
+    "NN_chr_goon_bottom_joggers_pelvis",
+    "NN_chr_goon_bottom_joggers_shin.L",
+    "NN_chr_goon_bottom_joggers_shin.R",
+    "NN_chr_goon_bottom_joggers_thigh.L",
+    "NN_chr_goon_bottom_joggers_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_mohawk_back",
+    "NN_chr_goon_hair_mohawk_front",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_low_tops_shoe.L",
+    "NN_chr_goon_shoes_low_tops_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_jersey_torso",
+    "NN_chr_goon_top_jersey_upperarm.L",
+    "NN_chr_goon_top_jersey_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_armored_03",
+   "archetype": "goon_armored",
+   "look": {
+    "archetype": "goon_armored",
+    "seed": 3,
+    "skin": "#c68642",
+    "head": "jaw",
+    "build": "standard",
+    "hair": {
+     "id": "mohawk",
+     "color": "#9a9a9a"
+    },
+    "face": {
+     "eyes": "heavy",
+     "brows": "arched",
+     "mouth": "small",
+     "facial_hair": "none",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#c8c0b0",
+      "G": "#2b4a7a",
+      "B": "#43465e"
+     }
+    },
+    "bottom": {
+     "id": "joggers",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#e6dfcd",
+      "B": "#e9b949"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#5a7fa8",
+      "G": "#e76f51",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "wraps",
+     "colors": {
+      "R": "#6b4f2c"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20",
+       "B": "#c1121f"
+      }
+     },
+     {
+      "id": "bracers_tape",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_armored_03.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_tape_guard.L",
+    "NN_chr_goon_armor_bracers_tape_guard.R",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_joggers_cuff.L",
+    "NN_chr_goon_bottom_joggers_cuff.R",
+    "NN_chr_goon_bottom_joggers_pelvis",
+    "NN_chr_goon_bottom_joggers_shin.L",
+    "NN_chr_goon_bottom_joggers_shin.R",
+    "NN_chr_goon_bottom_joggers_thigh.L",
+    "NN_chr_goon_bottom_joggers_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_hair_mohawk_back",
+    "NN_chr_goon_hair_mohawk_front",
+    "NN_chr_goon_head_jaw_ear.L",
+    "NN_chr_goon_head_jaw_ear.R",
+    "NN_chr_goon_head_jaw_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "goon_armored_04",
+   "archetype": "goon_armored",
+   "look": {
+    "archetype": "goon_armored",
+    "seed": 4,
+    "skin": "#3e2517",
+    "head": "standard",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#d9b26f"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "bushy",
+     "mouth": "flat",
+     "facial_hair": "none",
+     "scar": "none",
+     "tattoo": "sleeves",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "leather_jacket",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#43465e",
+      "B": "#2b6f5e"
+     }
+    },
+    "bottom": {
+     "id": "basketball_shorts",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#b8864e",
+      "B": "#6b4f2c"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#7a7a80",
+      "B": "#2b4a7a"
+     }
+    },
+    "hands": {
+     "id": "bare",
+     "colors": {}
+    },
+    "gear": [
+     {
+      "id": "beanie",
+      "colors": {
+       "R": "#e9b949",
+       "G": "#1c1b20"
+      }
+     }
+    ],
+    "armor": [
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42",
+       "B": "#c1121f"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/goon_armored_04.png",
+   "visible": [
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_basketball_shorts_knee.L",
+    "NN_chr_goon_bottom_basketball_shorts_knee.R",
+    "NN_chr_goon_bottom_basketball_shorts_pelvis",
+    "NN_chr_goon_bottom_basketball_shorts_shin.L",
+    "NN_chr_goon_bottom_basketball_shorts_shin.R",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.L",
+    "NN_chr_goon_bottom_basketball_shorts_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_gear_beanie_hat",
+    "NN_chr_goon_head_standard_ear.L",
+    "NN_chr_goon_head_standard_ear.R",
+    "NN_chr_goon_head_standard_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_leather_jacket_collar",
+    "NN_chr_goon_top_leather_jacket_cuff.L",
+    "NN_chr_goon_top_leather_jacket_cuff.R",
+    "NN_chr_goon_top_leather_jacket_torso",
+    "NN_chr_goon_top_leather_jacket_upperarm.L",
+    "NN_chr_goon_top_leather_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "riot_00",
+   "archetype": "riot",
+   "look": {
+    "archetype": "riot",
+    "seed": 0,
+    "skin": "#c68642",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "twists",
+     "color": "#4a3020"
+    },
+    "face": {
+     "eyes": "default",
+     "brows": "bushy",
+     "mouth": "wide",
+     "facial_hair": "none",
+     "scar": "brow",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#3a3a42",
+      "G": "#6b4f2c",
+      "B": "#e9b949"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#e9b949",
+      "G": "#6b4f2c",
+      "B": "#e9b949"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#43465e",
+      "B": "#b8864e"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#6b4f2c"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "helmet",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "shin_guards",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/riot_00.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_helmet_shell",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shin_guards_guard.L",
+    "NN_chr_goon_armor_shin_guards_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "riot_01",
+   "archetype": "riot",
+   "look": {
+    "archetype": "riot",
+    "seed": 1,
+    "skin": "#d39a6a",
+    "head": "jaw",
+    "build": "heavy",
+    "hair": {
+     "id": "twists",
+     "color": "#7a5230"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "arched",
+     "mouth": "flat",
+     "facial_hair": "goatee",
+     "scar": "nose",
+     "tattoo": "sleeves",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#1c1b20",
+      "G": "#6b4f2c",
+      "B": "#3a3a42"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#8d2b45",
+      "G": "#43465e",
+      "B": "#b8864e"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#6b4f2c",
+      "B": "#c1121f"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#8d2b45"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "helmet",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "shin_guards",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/riot_01.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_helmet_shell",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shin_guards_guard.L",
+    "NN_chr_goon_armor_shin_guards_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_jaw_ear.L",
+    "NN_chr_goon_head_jaw_ear.R",
+    "NN_chr_goon_head_jaw_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "riot_02",
+   "archetype": "riot",
+   "look": {
+    "archetype": "riot",
+    "seed": 2,
+    "skin": "#e0ac69",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "fade",
+     "color": "#8a3a1f"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "arched",
+     "mouth": "small",
+     "facial_hair": "none",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#2b6f5e",
+      "G": "#e6dfcd",
+      "B": "#7b2cbf"
+     }
+    },
+    "bottom": {
+     "id": "cargo",
+     "colors": {
+      "R": "#c1121f",
+      "G": "#2b6f5e",
+      "B": "#1c1b20"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#3a3a42",
+      "G": "#8d2b45",
+      "B": "#b8864e"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#8d2b45"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "helmet",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42",
+       "B": "#e6dfcd"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#43465e"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "shin_guards",
+      "colors": {
+       "R": "#43465e",
+       "G": "#3a3a42"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#43465e"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/riot_02.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_helmet_shell",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shin_guards_guard.L",
+    "NN_chr_goon_armor_shin_guards_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_cargo_pelvis",
+    "NN_chr_goon_bottom_cargo_pocket.L",
+    "NN_chr_goon_bottom_cargo_pocket.R",
+    "NN_chr_goon_bottom_cargo_shin.L",
+    "NN_chr_goon_bottom_cargo_shin.R",
+    "NN_chr_goon_bottom_cargo_thigh.L",
+    "NN_chr_goon_bottom_cargo_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "riot_03",
+   "archetype": "riot",
+   "look": {
+    "archetype": "riot",
+    "seed": 3,
+    "skin": "#8a5a3c",
+    "head": "round",
+    "build": "standard",
+    "hair": {
+     "id": "twists",
+     "color": "#e9e4dc"
+    },
+    "face": {
+     "eyes": "narrow",
+     "brows": "thin",
+     "mouth": "wide",
+     "facial_hair": "mustache",
+     "scar": "cheek",
+     "tattoo": "tear",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "hoodie",
+     "colors": {
+      "R": "#e6dfcd",
+      "G": "#7a7a80",
+      "B": "#b8864e"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#7a7a80",
+      "G": "#8d2b45",
+      "B": "#e6dfcd"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#b8864e",
+      "G": "#5a7fa8",
+      "B": "#7b2cbf"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#c1121f"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "helmet",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "shin_guards",
+      "colors": {
+       "R": "#1c1b20",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#1c1b20"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/riot_03.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_helmet_shell",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shin_guards_guard.L",
+    "NN_chr_goon_armor_shin_guards_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_round_ear.L",
+    "NN_chr_goon_head_round_ear.R",
+    "NN_chr_goon_head_round_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_hoodie_cuff.L",
+    "NN_chr_goon_top_hoodie_cuff.R",
+    "NN_chr_goon_top_hoodie_hood",
+    "NN_chr_goon_top_hoodie_torso",
+    "NN_chr_goon_top_hoodie_upperarm.L",
+    "NN_chr_goon_top_hoodie_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  },
+  {
+   "id": "riot_04",
+   "archetype": "riot",
+   "look": {
+    "archetype": "riot",
+    "seed": 4,
+    "skin": "#b07246",
+    "head": "narrow",
+    "build": "heavy",
+    "hair": {
+     "id": "cornrows",
+     "color": "#9a9a9a"
+    },
+    "face": {
+     "eyes": "round",
+     "brows": "thin",
+     "mouth": "small",
+     "facial_hair": "none",
+     "scar": "none",
+     "tattoo": "none",
+     "bruise": "none",
+     "mood": "angry"
+    },
+    "top": {
+     "id": "track_jacket",
+     "colors": {
+      "R": "#3e5a2b",
+      "G": "#1c1b20",
+      "B": "#2b6f5e"
+     }
+    },
+    "bottom": {
+     "id": "track_pants",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#e6dfcd",
+      "B": "#b8864e"
+     }
+    },
+    "shoes": {
+     "id": "work_boots",
+     "colors": {
+      "R": "#e76f51",
+      "G": "#e6dfcd",
+      "B": "#5a7fa8"
+     }
+    },
+    "hands": {
+     "id": "gloves",
+     "colors": {
+      "R": "#6b4f2c"
+     }
+    },
+    "gear": [],
+    "armor": [
+     {
+      "id": "helmet",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "vest_plate",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20",
+       "B": "#e9b949"
+      }
+     },
+     {
+      "id": "shoulders",
+      "colors": {
+       "R": "#43465e"
+      }
+     },
+     {
+      "id": "bracers",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "shin_guards",
+      "colors": {
+       "R": "#43465e",
+       "G": "#1c1b20"
+      }
+     },
+     {
+      "id": "knee_pads",
+      "colors": {
+       "R": "#43465e"
+      }
+     }
+    ],
+    "gore": [],
+    "blood": "none"
+   },
+   "atlas": "goon_presets/riot_04.png",
+   "visible": [
+    "NN_chr_goon_armor_bracers_guard.L",
+    "NN_chr_goon_armor_bracers_guard.R",
+    "NN_chr_goon_armor_helmet_shell",
+    "NN_chr_goon_armor_knee_pads_pad.L",
+    "NN_chr_goon_armor_knee_pads_pad.R",
+    "NN_chr_goon_armor_shin_guards_guard.L",
+    "NN_chr_goon_armor_shin_guards_guard.R",
+    "NN_chr_goon_armor_shoulders_pad.L",
+    "NN_chr_goon_armor_shoulders_pad.R",
+    "NN_chr_goon_armor_vest_plate_vest",
+    "NN_chr_goon_bottom_track_pants_pelvis",
+    "NN_chr_goon_bottom_track_pants_shin.L",
+    "NN_chr_goon_bottom_track_pants_shin.R",
+    "NN_chr_goon_bottom_track_pants_thigh.L",
+    "NN_chr_goon_bottom_track_pants_thigh.R",
+    "NN_chr_goon_finger1.L",
+    "NN_chr_goon_finger1.R",
+    "NN_chr_goon_finger2.L",
+    "NN_chr_goon_finger2.R",
+    "NN_chr_goon_finger3.L",
+    "NN_chr_goon_finger3.R",
+    "NN_chr_goon_finger4.L",
+    "NN_chr_goon_finger4.R",
+    "NN_chr_goon_fist.L",
+    "NN_chr_goon_fist.R",
+    "NN_chr_goon_forearm.L",
+    "NN_chr_goon_forearm.R",
+    "NN_chr_goon_head_narrow_ear.L",
+    "NN_chr_goon_head_narrow_ear.R",
+    "NN_chr_goon_head_narrow_head",
+    "NN_chr_goon_neck",
+    "NN_chr_goon_shoes_work_boots_shoe.L",
+    "NN_chr_goon_shoes_work_boots_shoe.R",
+    "NN_chr_goon_thumb.L",
+    "NN_chr_goon_thumb.R",
+    "NN_chr_goon_top_track_jacket_collar",
+    "NN_chr_goon_top_track_jacket_cuff.L",
+    "NN_chr_goon_top_track_jacket_cuff.R",
+    "NN_chr_goon_top_track_jacket_torso",
+    "NN_chr_goon_top_track_jacket_upperarm.L",
+    "NN_chr_goon_top_track_jacket_upperarm.R",
+    "NN_chr_goon_wrap.L",
+    "NN_chr_goon_wrap.R"
+   ]
+  }
+ ],
+ "default_look": {
+  "archetype": "goon",
+  "seed": 0,
+  "skin": "#6b4226",
+  "head": "narrow",
+  "build": "lean",
+  "hair": {
+   "id": "mohawk",
+   "color": "#4a3020"
+  },
+  "face": {
+   "eyes": "heavy",
+   "brows": "thick",
+   "mouth": "full",
+   "facial_hair": "goatee",
+   "scar": "none",
+   "tattoo": "brow_text",
+   "bruise": "none",
+   "mood": "angry"
+  },
+  "top": {
+   "id": "hoodie",
+   "colors": {
+    "R": "#c1121f",
+    "G": "#c1121f",
+    "B": "#e6dfcd"
+   }
+  },
+  "bottom": {
+   "id": "cargo",
+   "colors": {
+    "R": "#8d2b45",
+    "G": "#c1121f",
+    "B": "#43465e"
+   }
+  },
+  "shoes": {
+   "id": "runners",
+   "colors": {
+    "R": "#b8864e",
+    "G": "#2b6f5e",
+    "B": "#7a7a80"
+   }
+  },
+  "hands": {
+   "id": "fingerless",
+   "colors": {
+    "R": "#2b4a7a"
+   }
+  },
+  "gear": [],
+  "armor": [],
+  "gore": [],
+  "blood": "none"
+ }
+}

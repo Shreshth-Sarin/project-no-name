@@ -421,6 +421,22 @@ func _on_parry(e, a: Dictionary, off: float) -> void:
 	if GameData.cfg_get("parry_kill") and not e.is_boss and not Fight.cinematic and is_instance_valid(player):
 		# Not in the prototype: parrying a goon kills it, in a third-person slow-motion shot.
 		# Bosses keep the prototype parry (posture damage + recoil), so their fights stay posture → break → finish.
+		# Armored goons: the parry knocks armor off instead (GameData "armor_parry") and they take the normal parry.
+		var off_names: Array = e.parry_armor(a.height) if e.has_method("parry_armor") else []
+		if off_names.size() > 0:
+			Fight.shake(0.35)
+			Fight.slowmo(0.4, 260.0)
+			Fight.callout("ARMOR OFF", "parry")
+			var how := ""
+			match String(GameData.cfg_get("armor_parry")):
+				"height":
+					how = "parry a %s attack to finish" % HN[a.height] if not e.armored_at(a.height) else ""
+				_:
+					var left: int = e.pieces_left()
+					how = "next parry finishes" if left == 0 else "%d piece%s left" % [left, "" if left == 1 else "s"]
+			Fight.readout("PARRY · %s OFF%s" % [" + ".join(off_names), (" · " + how) if how != "" else ""], "good")
+			e.on_parried(a)
+			return
 		var pk: Node = preload("res://scripts/combat/parry_kill.gd").new()
 		add_child(pk)
 		pk.start(self, e, &"L" if side_hand == &"R" else &"R")

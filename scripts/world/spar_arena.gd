@@ -32,9 +32,19 @@ const SURFACE := preload("res://shaders/ps2/ps2_surface.gdshader")
 
 ## Spawn an opponent when the level starts (off = empty arena for walking around).
 @export var spawn_partner := true
-## Who you spar with. "Goon": the prototype's basic goon (parry kills it, no guard). "Sparring partner": the
-## prototype's Spar opponent (boss rules: adaptive guard, combos, feints, posture break + finisher).
-@export_enum("Goon", "Sparring partner") var partner := "Goon"
+## Who you spar with. The goon types use the modelled goon kit (a new look every spawn; parry kills them).
+## "Sparring partner": the prototype's Spar opponent (box body, boss rules: adaptive guard, combos, feints,
+## posture break + finisher).
+## "Level mix": a random goon from that level's waves, with the level's armor upgrades and build odds (Mix level).
+@export_enum("Goon", "Blocker", "Gunner", "Shotgunner", "Bruiser", "Armored goon", "Riot goon", "Random goon", "Level mix", "Sparring partner")
+var partner := "Goon"
+## Body build for the goon types (lean = fragile and fast, heavy = soaks hits, slow, big hooks). "Any" = random from
+## what the type's kit allows (bruisers are always heavy, blockers never lean, gunners never heavy).
+@export_enum("Any", "Lean", "Standard", "Heavy") var build := "Any"
+## Level used by "Level mix" (1-5).
+@export_range(1, 5) var mix_level := 3
+## What a parry does to an armored goon, for comparing in Spar (not saved). "Setting" = use the saved game setting.
+@export_enum("Setting", "Height", "All", "Piece") var armor_parry := "Setting"
 
 ## Largest cell when surfaces are split (m). Smaller = less vertex wobble, more triangles.
 const CELL := 1.0
@@ -51,6 +61,8 @@ func _ready() -> void:
 		return
 	Fight.boxes = _rects.duplicate()
 	Fight.mode = "practice"
+	if armor_parry != "Setting":
+		GameData.cfg["armor_parry"] = armor_parry.to_lower()   # this session only (not saved)
 	Fight.new_stats()
 	var v := get_tree().get_first_node_in_group(&"ps2_view")
 	if v:
@@ -89,11 +101,26 @@ func _process(_delta: float) -> void:
 func _spawn_partner(at := Vector3.INF) -> void:
 	var e := Enemy.new()
 	e.name = "SparPartner"
-	if partner == "Goon":
-		e.setup(EnemyDefs.GOON, false)
-	else:
+	if partner == "Sparring partner":
 		e.setup(EnemyDefs.SPAR, true)
+	else:
+		var types := { "Goon": "goon", "Blocker": "blocker", "Gunner": "gunner", "Shotgunner": "shotgunner",
+				"Bruiser": "bruiser", "Armored goon": "goon_armored", "Riot goon": "riot" }
+		var t: String = types.get(partner, EnemyDefs.BY_TYPE.keys().pick_random())
+		if partner == "Level mix":
+			var r := EnemyDefs.level_roll(mix_level)
+			t = r[0]
+			e.build_override = r[1]
+		elif build != "Any":
+			e.build_override = build.to_lower()
+		e.setup(EnemyDefs.BY_TYPE[t], false)
 	add_child(e)
+	if not e.is_boss:                            # say who walked in: build, type, health, armor
+		var arm := []
+		for p in e.armor:
+			arm.append(Enemy._armor_name(p.id))
+		Fight.readout("%s %s · %d HP%s" % [String(e.def.build).to_upper(), String(e.def.name).to_upper(), roundi(e.hp_max),
+				(" · " + ", ".join(arm)) if arm.size() > 0 else ""], "warn")
 	var pos := Vector3(0, 0, 1.6) if at == Vector3.INF else at
 	var p := Fight.player as FPPlayer
 	if p and at == Vector3.INF:

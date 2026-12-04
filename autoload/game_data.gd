@@ -38,6 +38,8 @@ const DEFAULTS := {
 	"audio_tells": true,
 	"soft_lock": true,
 	"parry_kill": true,      # NOT in the prototype (added 2026-12-03): parrying a goon (not a boss) plays the kill cinematic
+	"armor_parry": "height", # NOT in the prototype (2026-12-04): what a parry does to an armored goon (see SCHEMA)
+	"gore": true,            # dismemberment + blood (the brief flags gore against the store age rating)
 }
 
 ## Prototype SCHEMA: drives the tuning panel. Ranges/steps/hints copied as-is.
@@ -60,6 +62,8 @@ const SCHEMA := [
 	{ k = "parry_cancel", label = "Guard cancels punch recovery", bool = true },
 	{ k = "soft_lock", label = "Duel soft-lock (camera drifts to boss)", bool = true },
 	{ k = "parry_kill", label = "Parry kills goons, cinematic (not in the prototype)", bool = true },
+	{ k = "armor_parry", label = "Parrying an armored goon", options = [["height", "Breaks the armor at the attack's height; a parry at a bare height kills"], ["all", "First parry knocks all armor off, the next one kills"], ["piece", "Each parry knocks one piece off; kills once no armor is left"]] },
+	{ k = "gore", label = "Gore (dismemberment, blood)", bool = true },
 	{ k = "timing", label = "Timing readout (ms early / late)", bool = true },
 	{ k = "stance_hud", label = "Stance / threat HUD under crosshair", bool = true },
 	{ k = "audio_tells", label = "Audio tell per attack height", bool = true },

@@ -1,10 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ccoryq15t7s48"]
 
-[ext_resource type="Script" path="res://scripts/world/spar_arena.gd" id="1_spar"]
+[ext_resource type="Script" uid="uid://dkgh0yh362ws5" path="res://scripts/world/spar_arena.gd" id="1_spar"]
 [ext_resource type="PackedScene" uid="uid://bpj3an6tkhrit" path="res://scenes/player/player.tscn" id="2_player"]
 
-[node name="Spar" type="Node3D"]
+[node name="Spar" type="Node3D" unique_id=841985070]
 script = ExtResource("1_spar")
+partner = "Riot goon"
+build = null
+mix_level = null
+armor_parry = null
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=2125760313 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
