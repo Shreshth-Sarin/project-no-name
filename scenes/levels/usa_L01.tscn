@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level_alley.gd" id="1_lvl"]
+
+[node name="usa_L01" type="Node3D"]
+script = ExtResource("1_lvl")
+level_json = "res://art/env/levels/usa_L01.json"
+country = "usa"
+level_number = 1
+title = "SKID ROW"
+subtitle = "LOS ANGELES · LEVEL 1"

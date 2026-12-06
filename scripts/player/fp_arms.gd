@@ -29,6 +29,7 @@ const FIST_OFFSET := 0.054
 
 var _cur := { -1: Vector3.ZERO, 1: Vector3.ZERO }    ## fist centres, camera space (prototype A.cur)
 var _roll := { -1: 0.35, 1: -0.35 }
+var _syringe: Node3D                                 ## stim held in the left hand while injecting (prototype arms.syringe)
 
 
 func _ready() -> void:
@@ -68,6 +69,9 @@ func _process(delta: float) -> void:
 		elif not a.is_empty():
 			target = base_pos(side, combat.stance, true)
 			roll = side * -1.1
+		if not combat.stim.is_empty():                # prototype stim pose: left hand brings the needle to the right forearm
+			target = Vector3(0.05, -0.2, -0.34) if side < 0 else Vector3(0.13, -0.27, -0.45)
+			roll = -0.9 if side < 0 else -1.4
 		if not combat.deflect.is_empty() and combat.deflect.hand == hk:
 			var k: float = (now - combat.deflect.t0) / 230.0
 			if k < 1.0:
@@ -89,6 +93,7 @@ func _process(delta: float) -> void:
 		_roll[side] = roll if snap else Fight.damp(_roll[side], roll, 25.0, dt)
 		snapped[side] = snap
 	_keep_fists_apart(snapped)
+	_show_syringe(not combat.stim.is_empty())
 	for side: int in [-1, 1]:
 		var marker := hand_l if side < 0 else hand_r
 		if marker:
@@ -101,6 +106,20 @@ func _process(delta: float) -> void:
 		arm_group.rotation.x = Fight.damp(arm_group.rotation.x, clampf(-player.look_vy * 0.0012, -0.05, 0.05), 14.0, rdt)
 		arm_group.position.y = Fight.damp(arm_group.position.y, -0.04 if not combat.dodge.is_empty() else 0.0, 12.0, rdt)
 		arm_group.position.z = Fight.fov_kick * -0.004
+
+
+func _show_syringe(on: bool) -> void:
+	if on and _syringe == null and hand_l:
+		var ps := load("res://art/itm/NN_itm_stim_%s.glb" % ("shot" if combat.stim.id == "patch" else combat.stim.id)) as PackedScene
+		if ps:
+			_syringe = ps.instantiate() as Node3D
+			_syringe.scale = Vector3.ONE * 0.8
+			_syringe.position = Vector3(0.02, 0.02, -0.09)
+			_syringe.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+			hand_l.add_child(_syringe)
+	elif not on and _syringe:
+		_syringe.queue_free()
+		_syringe = null
 
 
 ## Prototype trajectory(a, s, out) → [fist target, roll].

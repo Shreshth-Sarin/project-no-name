@@ -11,6 +11,8 @@ signal callout_shown(text: String, style: String)     ## big centre text: "PARRY
 signal readout_shown(text: String, style: String)     ## timing line under the crosshair: "PARRY · 32ms early"
 signal sfx(name: String, args: Array)                 ## sound hook: no audio yet (prototype SFX.* names)
 signal banner_shown(title: String, sub: String)       ## black band across the screen: "SPARRING", "LEVEL 1" ...
+signal enemy_killed(enemy, dir: Vector3)              ## an enemy went down for good (Loot drops cash / stims)
+signal picked_up(text: String, color: Color)          ## loot pickup pop for the HUD: "+$24", "+ PATCH"
 
 var now := 0.0                ## game time, ms
 var time_scale := 1.0         ## 0 during hitstop, < 1 during slow-mo
@@ -46,6 +48,8 @@ var cine_scale := 1.0
 ## Arena walls and props as XZ rectangles (Rect2: x→world x, y→world z), for enemies, which move without physics
 ## (prototype colliders + collide()). The level fills this; the player uses real StaticBody3D walls.
 var boxes: Array[Rect2] = []
+## Breakable props (Breakable nodes) that the player's punches hit like enemies.
+var breakables: Array = []
 
 
 func _ready() -> void:

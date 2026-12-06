@@ -81,6 +81,7 @@ const SAVE_DEFAULTS := {
 	"tapes": {},        # level index -> true
 	"hideout_track": 0,
 	"look": {},          # player look (NN_chr_player_kit.json default_look shape); empty = kit default. Added 2026-12-03
+	"world": {},         # country id -> levels beaten (0..7) on the world map (globe C2). Added 2026-12-05
 }
 
 var cfg: Dictionary = DEFAULTS.duplicate(true)
@@ -185,6 +186,20 @@ func load_save() -> void:
 		var v: Variant = f.get_value("save", k, SAVE_DEFAULTS[k])
 		if typeof(v) == typeof(SAVE_DEFAULTS[k]):
 			save[k] = v
+
+
+## World map progress (globe C2): levels beaten in a country, 0..7. L07 beaten = the country is yours.
+func beaten(country: String) -> int:
+	return int(save["world"].get(country, 0))
+
+
+## Records a win; never lowers progress. Returns the previous value (the map animates old -> new).
+func record_win(country: String, level: int) -> int:
+	var old := beaten(country)
+	if level > old:
+		save["world"][country] = level
+		save_soon()
+	return old
 
 
 func reset_progress() -> void:

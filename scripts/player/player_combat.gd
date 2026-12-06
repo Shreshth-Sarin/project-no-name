@@ -4,7 +4,9 @@ extends Node
 ## Straight port of game.js (player {}, stickMove, setStance, guardDown, isGuarding, tryAttack, beginAttack,
 ## actPhase, resolvePlayerHit, tryDodge, defenseCheck, impact, onParry / onBlock / onHit / onSlip, the posture
 ## and action parts of updatePlayer). Numbers are the prototype's; tune them here or in GameData's settings.
-## Not ported yet: weapons, guns, stims, grab / throw (they come with their own systems).
+## Stims (Dec 5): prototype useStim / updateStims. Z X C V inject Shot / Patch / Rush / Iron; injecting takes 650 ms,
+## blocks attacks and guard (you are open), and a slip cancels it and refunds the stim.
+## Not ported yet: weapons, guns, grab / throw (they come with their own systems).
 ##
 ## Godot notes: a plain Node under Player (like a Unity component). Time is Fight.now (ms, stops in hitstop).
 ## Signals = C# events / Unreal delegates: the arms, camera and HUD listen; this node never needs to know them.
@@ -13,6 +15,17 @@ signal stance_changed(stance: int)
 signal attack_started(action: Dictionary)
 signal parried(enemy, offset_ms: float)
 signal died
+signal stim_used(id: String)
+
+## Prototype STIMS (name, colour, key). Effects in _finish_stim().
+const STIMS := {
+	shot = { name = "SHOT", desc = "+35 HP now", color = Color("#ff4d6d"), key = "Z" },
+	patch = { name = "PATCH", desc = "+45 HP over 8s", color = Color("#7bd389"), key = "X" },
+	rush = { name = "RUSH", desc = "wider parry & dodge 6s", color = Color("#4cc9f0"), key = "C" },
+	iron = { name = "IRON", desc = "unbreakable guard 8s", color = Color("#ffd166"), key = "V" },
+}
+const STIM_IDS := ["shot", "patch", "rush", "iron"]
+const STIM_INJECT_MS := 650.0
 
 enum Stance { HIGH, MID, LOW }
 enum Phase { NONE, WINDUP, ACTIVE, RECOVERY }
@@ -49,8 +62,13 @@ var last_straight := &"R"
 var last_post_hit_t := -1e9
 var last_evade_t := -1e9
 var last_act_end := -1e9
-var rush_until := 0.0          ## stims later
+var rush_until := 0.0
 var iron_until := 0.0
+var patch_until := 0.0
+## Carried stims (the level sets the starting kit; prototype: 1 shot + 1 patch per level).
+var stims := { shot = 0, patch = 0, rush = 0, iron = 0 }
+## Injection in progress or {}: { id, t0 }
+var stim := {}
 var dead := false
 var lock: Node3D = null        ## Q lock-on target (prototype guard.lock)
 
@@ -89,6 +107,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		try_dodge()
 	elif event.is_action_pressed("lock_on"):
 		lock_toggle()
+	elif event.is_action_pressed("stim_shot"):
+		use_stim("shot")
+	elif event.is_action_pressed("stim_patch"):
+		use_stim("patch")
+	elif event.is_action_pressed("stim_rush"):
+		use_stim("rush")
+	elif event.is_action_pressed("stim_iron"):
+		use_stim("iron")
 
 
 # ───────────── stance (For Honor flick) ─────────────
@@ -163,15 +189,15 @@ func guard_down() -> void:
 
 ## Prototype isGuarding().
 func is_guarding() -> bool:
-	return guard_held and action.is_empty() and now() >= broken_until and dodge.is_empty() and not dead \
-			and now() >= flinch_until - 150.0
+	return guard_held and action.is_empty() and stim.is_empty() and now() >= broken_until and dodge.is_empty() \
+			and not dead and now() >= flinch_until - 150.0
 
 
 # ───────────── attacks ─────────────
 
 ## Prototype tryAttack(kind, hand).
 func try_attack(kind: StringName, hand: StringName) -> void:
-	if dead:
+	if dead or not stim.is_empty():
 		return
 	var t := now()
 	if t < flinch_until or t < broken_until or not dodge.is_empty():
@@ -242,6 +268,94 @@ func _resolve_hit(a: Dictionary) -> void:
 	c.sort_custom(func(x, y): return x[0] < y[0])
 	for i in mini(c.size(), data.max_targets):
 		c[i][1].take_hit(a, data)
+	# crates and other breakables take whatever targets are left
+	var left := data.max_targets - mini(c.size(), data.max_targets)
+	if left <= 0 or not player:
+		return
+	var b := []
+	var fwd := Vector3(-sin(player.yaw), 0.0, -cos(player.yaw))
+	for o in Fight.breakables:
+		if not is_instance_valid(o) or o.broken:
+			continue
+		var to: Vector3 = o.global_position - player.global_position
+		to.y = 0.0
+		var d := to.length()
+		if d <= data.range_m + o.radius and (d < 0.4 or fwd.angle_to(to) <= data.arc_rad):
+			b.append([d, o])
+	b.sort_custom(func(x, y): return x[0] < y[0])
+	for i in mini(b.size(), left):
+		b[i][1].take_hit(a, data)
+
+
+# ───────────── stims (prototype useStim / updateStims) ─────────────
+
+func use_stim(id: String) -> void:
+	if not STIMS.has(id):
+		id = "shot"
+	if dead or Fight.cinematic or not stim.is_empty():
+		return
+	if int(stims.get(id, 0)) <= 0:
+		Fight.readout("no %s stims" % STIMS[id].name, "warn")
+		return
+	if not action.is_empty():
+		if act_phase()[0] != Phase.RECOVERY:
+			return
+		action = {}
+	stims[id] -= 1
+	stim = { id = id, t0 = now() }
+	guard_held = false
+	Fight.play("stimPrep")
+
+
+func _finish_stim() -> void:
+	var id: String = stim.id
+	stim = {}
+	var t := now()
+	Fight.play("stimHit")
+	match id:
+		"shot":
+			hp = minf(100.0, hp + 35.0)
+			var v := get_tree().get_first_node_in_group(&"ps2_view")
+			if v:
+				v.fx_blur(1.0)
+			Fight.callout("SHOT", "parry")
+		"patch":
+			patch_until = t + 8000.0
+			Fight.callout("PATCH", "parry")
+		"rush":
+			rush_until = t + 6000.0
+			Fight.glitch(0.5)
+			Fight.callout("RUSH", "parry")
+		"iron":
+			iron_until = t + 8000.0
+			Fight.callout("IRON", "parry")
+	Fight.stats["stims"] = int(Fight.stats.get("stims", 0)) + 1
+	stim_used.emit(id)
+
+
+## Picks up a stim from the floor (Loot).
+func add_stim(id: String, n := 1) -> void:
+	stims[id] = int(stims.get(id, 0)) + n
+
+
+var _tint := Color.BLACK
+
+## Rush paints the screen blue, Iron amber (prototype post shader tint).
+func _update_tint(t: float) -> void:
+	var want := Color("#2a8cff") if t < rush_until else (Color("#ffb000") if t < iron_until else Color.BLACK)
+	if want == _tint:
+		return
+	_tint = want
+	var v := get_tree().get_first_node_in_group(&"ps2_view")
+	if v:
+		v.set_tint(want)
+
+
+func _exit_tree() -> void:
+	if _tint != Color.BLACK:
+		var v := get_tree().get_first_node_in_group(&"ps2_view")
+		if v:
+			v.set_tint(Color.BLACK)
 
 
 # ───────────── slip (dodge) ─────────────
@@ -269,6 +383,9 @@ func try_dodge() -> void:
 	iframes_until = t + 200.0 * (1.5 if t < rush_until else 1.0)
 	dodge_cd = t + 520.0
 	flinch_until = 0.0
+	if not stim.is_empty():                 # slipping cancels the injection and gives the stim back
+		stims[stim.id] += 1
+		stim = {}
 	last_evade_t = t
 	Fight.play("dodge")
 	Fight.roll -= mr * 0.06
@@ -290,6 +407,11 @@ func _process(_delta: float) -> void:
 	if t - last_post_hit_t > 1000.0 or t < iron_until:
 		posture = maxf(0.0, posture - dt * (10.0 if is_guarding() else 22.0) * (3.0 if t < iron_until else 1.0))
 	block_jolt = Fight.damp(block_jolt, 0.0, 12.0, dt)
+	if not stim.is_empty() and t - stim.t0 >= STIM_INJECT_MS:
+		_finish_stim()
+	if t < patch_until:
+		hp = minf(100.0, hp + 45.0 / 8.0 * dt)
+	_update_tint(t)
 	if not dodge.is_empty() and (t - dodge.t0) / dodge.dur >= 1.0:
 		dodge = {}
 	# action progress

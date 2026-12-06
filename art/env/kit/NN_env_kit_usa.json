@@ -1,0 +1,1586 @@
+{
+ "file": "NN_env_kit_usa.glb",
+ "region": "usa",
+ "atlas": "NN_env_kit_usa_atlas.png",
+ "emission": "NN_env_kit_usa_emit.png",
+ "tile_px": 32,
+ "atlas_px": 256,
+ "grid": {
+  "cell_size_godot": [
+   2.0,
+   3.0,
+   2.0
+  ],
+  "cell_center": {
+   "x": true,
+   "y": false,
+   "z": true
+  },
+  "facade_front": "modules face Godot +Z; the visible face sits on the cell's +Z edge (Blender y = -1); rotate in 90-degree steps",
+  "storey_m": 3.0,
+  "texel_density_px_per_m": 16.0,
+  "inner_corners": "no piece needed: two facades on neighbouring cells meet at the corner line",
+  "outer_corners": "corner_out_g / _u / _cap (faces Godot +Z and +X)"
+ },
+ "materials": {
+  "M_NN_env_kit_floor": "tinted per level (palette.floor)",
+  "M_NN_env_kit_wall": "tinted per level (palette.wall)",
+  "M_NN_env_kit_accent": "tinted per level (palette.accent): trim, doors, frames",
+  "M_NN_env_kit_prop": "fixed colours",
+  "M_NN_env_kit_neon": "emissive; emission tinted per level (palette.neon), default white",
+  "M_NN_env_kit_glow": "emissive, fixed warm (lit windows, lamps)",
+  "M_NN_env_kit_cutout": "alpha clip 0.5, double-sided",
+  "M_NN_env_kit_glass": "alpha blend 0.45"
+ },
+ "atlas_slots": {
+  "wall_main": [
+   0,
+   0
+  ],
+  "wall_main_dmg": [
+   1,
+   0
+  ],
+  "wall_upper": [
+   2,
+   0
+  ],
+  "wall_base": [
+   3,
+   0
+  ],
+  "trim": [
+   4,
+   0
+  ],
+  "cap_top": [
+   5,
+   0
+  ],
+  "wall_side": [
+   6,
+   0
+  ],
+  "concrete": [
+   7,
+   0
+  ],
+  "floor_main": [
+   0,
+   1
+  ],
+  "floor_alt": [
+   1,
+   1
+  ],
+  "floor_drain": [
+   2,
+   1
+  ],
+  "sidewalk": [
+   3,
+   1
+  ],
+  "curb": [
+   4,
+   1
+  ],
+  "floor_marking": [
+   5,
+   1
+  ],
+  "stair_tread": [
+   6,
+   1
+  ],
+  "stair_riser": [
+   7,
+   1
+  ],
+  "door": [
+   0,
+   2
+  ],
+  "door_frame": [
+   1,
+   2
+  ],
+  "shutter": [
+   2,
+   2
+  ],
+  "window_dark": [
+   3,
+   2
+  ],
+  "window_lit": [
+   4,
+   2
+  ],
+  "window_boarded": [
+   5,
+   2
+  ],
+  "vent_low": [
+   6,
+   2
+  ],
+  "plywood": [
+   7,
+   2
+  ],
+  "metal_dark": [
+   0,
+   3
+  ],
+  "metal_grate": [
+   1,
+   3
+  ],
+  "chainlink": [
+   2,
+   3
+  ],
+  "warning": [
+   3,
+   3
+  ],
+  "glass": [
+   4,
+   3
+  ],
+  "wall_hole": [
+   5,
+   3
+  ],
+  "dark": [
+   6,
+   3
+  ],
+  "dock_side": [
+   7,
+   3
+  ],
+  "fe_metal": [
+   0,
+   4
+  ],
+  "ac_front": [
+   1,
+   4
+  ],
+  "ac_side": [
+   2,
+   4
+  ],
+  "pipe": [
+   3,
+   4
+  ],
+  "sign_liquor": [
+   4,
+   4
+  ],
+  "sign_pawn": [
+   5,
+   4
+  ],
+  "sign_24h": [
+   6,
+   4
+  ],
+  "sign_bar": [
+   7,
+   4
+  ],
+  "sign_deli": [
+   0,
+   5
+  ],
+  "awning": [
+   1,
+   5
+  ],
+  "lamp": [
+   2,
+   5
+  ],
+  "billboard": [
+   3,
+   5
+  ],
+  "graffiti_a": [
+   4,
+   5
+  ],
+  "graffiti_b": [
+   5,
+   5
+  ],
+  "poster": [
+   6,
+   5
+  ],
+  "elec_box": [
+   7,
+   5
+  ],
+  "dumpster_side": [
+   0,
+   6
+  ],
+  "dumpster_lid": [
+   1,
+   6
+  ],
+  "trash_bag": [
+   2,
+   6
+  ],
+  "barrel": [
+   3,
+   6
+  ],
+  "crate": [
+   4,
+   6
+  ],
+  "hydrant": [
+   5,
+   6
+  ],
+  "newsbox": [
+   6,
+   6
+  ],
+  "mattress": [
+   7,
+   6
+  ],
+  "fan_housing": [
+   0,
+   7
+  ],
+  "fan_blade": [
+   1,
+   7
+  ],
+  "train_side": [
+   2,
+   7
+  ],
+  "train_window": [
+   3,
+   7
+  ],
+  "car_body": [
+   4,
+   7
+  ],
+  "car_glass": [
+   5,
+   7
+  ],
+  "tire": [
+   6,
+   7
+  ],
+  "crowd": [
+   7,
+   7
+  ]
+ },
+ "core_slots": [
+  "wall_main",
+  "wall_main_dmg",
+  "wall_upper",
+  "wall_base",
+  "trim",
+  "cap_top",
+  "wall_side",
+  "concrete",
+  "floor_main",
+  "floor_alt",
+  "floor_drain",
+  "sidewalk",
+  "curb",
+  "floor_marking",
+  "stair_tread",
+  "stair_riser",
+  "door",
+  "door_frame",
+  "shutter",
+  "window_dark",
+  "window_lit",
+  "window_boarded",
+  "vent_low",
+  "plywood",
+  "metal_dark",
+  "metal_grate",
+  "chainlink",
+  "warning",
+  "glass",
+  "wall_hole",
+  "dark",
+  "dock_side"
+ ],
+ "region_slots": [
+  "fe_metal",
+  "ac_front",
+  "ac_side",
+  "pipe",
+  "sign_liquor",
+  "sign_pawn",
+  "sign_24h",
+  "sign_bar",
+  "sign_deli",
+  "awning",
+  "lamp",
+  "billboard",
+  "graffiti_a",
+  "graffiti_b",
+  "poster",
+  "elec_box",
+  "dumpster_side",
+  "dumpster_lid",
+  "trash_bag",
+  "barrel",
+  "crate",
+  "hydrant",
+  "newsbox",
+  "mattress",
+  "fan_housing",
+  "fan_blade",
+  "train_side",
+  "train_window",
+  "car_body",
+  "car_glass",
+  "tire",
+  "crowd"
+ ],
+ "item_ids": "core 0-99 are identical in every region's kit (swap MeshLibrary = re-skin a layout); region items 100+",
+ "modules": {
+  "floor_a": {
+   "node": "NN_env_kit_floor_a",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "asphalt",
+   "tags": [],
+   "tris": 2,
+   "item_id": 0,
+   "attach": {},
+   "colliders": 1
+  },
+  "floor_b": {
+   "node": "NN_env_kit_floor_b",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "asphalt, patched + crack + puddle",
+   "tags": [],
+   "tris": 2,
+   "item_id": 1,
+   "attach": {},
+   "colliders": 1
+  },
+  "floor_drain": {
+   "node": "NN_env_kit_floor_drain",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "asphalt with storm drain",
+   "tags": [],
+   "tris": 2,
+   "item_id": 2,
+   "attach": {},
+   "colliders": 1
+  },
+  "floor_sidewalk": {
+   "node": "NN_env_kit_floor_sidewalk",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "concrete sidewalk slabs (flush)",
+   "tags": [],
+   "tris": 2,
+   "item_id": 3,
+   "attach": {},
+   "colliders": 1
+  },
+  "floor_line": {
+   "node": "NN_env_kit_floor_line",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "asphalt with painted line",
+   "tags": [],
+   "tris": 2,
+   "item_id": 4,
+   "attach": {},
+   "colliders": 1
+  },
+  "floor_concrete": {
+   "node": "NN_env_kit_floor_concrete",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "concrete slab: rooftops, yards, courts",
+   "tags": [],
+   "tris": 2,
+   "item_id": 5,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g": {
+   "node": "NN_env_kit_wall_g",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall, 3 m, with plinth",
+   "tags": [],
+   "tris": 26,
+   "item_id": 6,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_dmg": {
+   "node": "NN_env_kit_wall_g_dmg",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall, damaged plaster",
+   "tags": [],
+   "tris": 26,
+   "item_id": 7,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_door": {
+   "node": "NN_env_kit_wall_g_door",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall with a closed steel back door (decor)",
+   "tags": [],
+   "tris": 54,
+   "item_id": 8,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_doorway": {
+   "node": "NN_env_kit_wall_g_doorway",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall with an open doorway into darkness: SpawnDoor frame (door_leaf goes in front)",
+   "tags": [],
+   "tris": 56,
+   "item_id": 9,
+   "attach": {
+    "door_leaf": {
+     "info": "door_leaf pivot (hinge) at the doorway's left edge, flush with the facade; swings out into the alley",
+     "pos_godot": [
+      -0.6,
+      0,
+      1.0
+     ]
+    }
+   },
+   "colliders": 3
+  },
+  "wall_g_shutter": {
+   "node": "NN_env_kit_wall_g_shutter",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey shopfront with a rolled-down shutter",
+   "tags": [],
+   "tris": 68,
+   "item_id": 10,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_shopfront": {
+   "node": "NN_env_kit_wall_g_shopfront",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey shop window opening (put glass_shopfront in it; interior dark)",
+   "tags": [],
+   "tris": 54,
+   "item_id": 11,
+   "attach": {
+    "glass_shopfront": {
+     "info": "glass pane module at the cell origin",
+     "pos_godot": [
+      0,
+      0,
+      0.95
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "wall_g_window": {
+   "node": "NN_env_kit_wall_g_window",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall with a barred window",
+   "tags": [],
+   "tris": 44,
+   "item_id": 12,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_vent": {
+   "node": "NN_env_kit_wall_g_vent",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall with a basement vent",
+   "tags": [],
+   "tris": 46,
+   "item_id": 13,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_g_breach": {
+   "node": "NN_env_kit_wall_g_breach",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "ground storey wall with a smashed opening (put breach_boards in it: breakable shortcut / secret)",
+   "tags": [],
+   "tris": 54,
+   "item_id": 14,
+   "attach": {
+    "breach_boards": {
+     "info": "boards module at the cell origin",
+     "pos_godot": [
+      0,
+      0,
+      1.0
+     ]
+    }
+   },
+   "colliders": 3
+  },
+  "wall_u": {
+   "node": "NN_env_kit_wall_u",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "upper storey wall, 3 m",
+   "tags": [],
+   "tris": 18,
+   "item_id": 15,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_u_dmg": {
+   "node": "NN_env_kit_wall_u_dmg",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "upper storey wall, damaged",
+   "tags": [],
+   "tris": 18,
+   "item_id": 16,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_u_window": {
+   "node": "NN_env_kit_wall_u_window",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "upper storey, dark window",
+   "tags": [],
+   "tris": 46,
+   "item_id": 17,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_u_window_lit": {
+   "node": "NN_env_kit_wall_u_window_lit",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "upper storey, lit window (emissive)",
+   "tags": [],
+   "tris": 46,
+   "item_id": 18,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_u_boarded": {
+   "node": "NN_env_kit_wall_u_boarded",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "upper storey, boarded window",
+   "tags": [],
+   "tris": 46,
+   "item_id": 19,
+   "attach": {},
+   "colliders": 1
+  },
+  "wall_cap": {
+   "node": "NN_env_kit_wall_cap",
+   "layer": "structure",
+   "snap": "edge",
+   "region": "core",
+   "desc": "parapet + cornice on top of the last storey (0.7 m)",
+   "tags": [],
+   "tris": 20,
+   "item_id": 20,
+   "attach": {},
+   "colliders": 1
+  },
+  "corner_out_g": {
+   "node": "NN_env_kit_corner_out_g",
+   "layer": "structure",
+   "snap": "corner",
+   "region": "core",
+   "desc": "outer building corner, ground storey (faces -Y and +X)",
+   "tags": [],
+   "tris": 50,
+   "item_id": 21,
+   "attach": {},
+   "colliders": 2
+  },
+  "corner_out_u": {
+   "node": "NN_env_kit_corner_out_u",
+   "layer": "structure",
+   "snap": "corner",
+   "region": "core",
+   "desc": "outer building corner, upper storey",
+   "tags": [],
+   "tris": 32,
+   "item_id": 22,
+   "attach": {},
+   "colliders": 2
+  },
+  "corner_out_cap": {
+   "node": "NN_env_kit_corner_out_cap",
+   "layer": "structure",
+   "snap": "corner",
+   "region": "core",
+   "desc": "outer building corner, parapet",
+   "tags": [],
+   "tris": 40,
+   "item_id": 23,
+   "attach": {},
+   "colliders": 2
+  },
+  "platform_1m": {
+   "node": "NN_env_kit_platform_1m",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "1 m loading dock / raised block",
+   "tags": [],
+   "tris": 10,
+   "item_id": 24,
+   "attach": {},
+   "colliders": 1
+  },
+  "stairs_1m": {
+   "node": "NN_env_kit_stairs_1m",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "5 steps up 1 m toward +Y (onto platform_1m)",
+   "tags": [],
+   "tris": 42,
+   "item_id": 25,
+   "attach": {},
+   "colliders": 1
+  },
+  "ramp_1m": {
+   "node": "NN_env_kit_ramp_1m",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "ramp up 1 m toward +Y",
+   "tags": [],
+   "tris": 6,
+   "item_id": 26,
+   "attach": {},
+   "colliders": 1
+  },
+  "stairs_storey": {
+   "node": "NN_env_kit_stairs_storey",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "12 steps up one storey (3 m) over 2 cells toward +Y (rooftops, fire-escape decks)",
+   "tags": [],
+   "tris": 116,
+   "item_id": 27,
+   "attach": {},
+   "colliders": 1
+  },
+  "pillar": {
+   "node": "NN_env_kit_pillar",
+   "layer": "structure",
+   "snap": "floor",
+   "region": "core",
+   "desc": "0.5 m concrete column, one storey",
+   "tags": [],
+   "tris": 18,
+   "item_id": 28,
+   "attach": {},
+   "colliders": 1
+  },
+  "fence_chain": {
+   "node": "NN_env_kit_fence_chain",
+   "layer": "gameplay",
+   "snap": "edge",
+   "region": "core",
+   "desc": "2 m chain-link section on the cell's front edge (also the area GATE: Godot slides it up)",
+   "tags": [
+    "gate"
+   ],
+   "tris": 38,
+   "item_id": 29,
+   "attach": {},
+   "colliders": 1
+  },
+  "fence_post": {
+   "node": "NN_env_kit_fence_post",
+   "layer": "gameplay",
+   "snap": "edge",
+   "region": "core",
+   "desc": "end post for a run of fence_chain (at the cell's front-right corner)",
+   "tags": [],
+   "tris": 18,
+   "item_id": 30,
+   "attach": {},
+   "colliders": 1
+  },
+  "door_leaf": {
+   "node": "NN_env_kit_door_leaf",
+   "layer": "gameplay",
+   "snap": "attach",
+   "region": "core",
+   "desc": "SpawnDoor leaf: pivot = hinge (left edge, bottom), front faces -Y; swings out",
+   "tags": [
+    "door"
+   ],
+   "tris": 16,
+   "item_id": 31,
+   "attach": {},
+   "colliders": 1
+  },
+  "breach_boards": {
+   "node": "NN_env_kit_breach_boards",
+   "layer": "gameplay",
+   "snap": "edge",
+   "region": "core",
+   "desc": "boards nailed over wall_g_breach: breakable (punch / throw a goon through)",
+   "tags": [
+    "breakable"
+   ],
+   "tris": 48,
+   "item_id": 32,
+   "attach": {},
+   "colliders": 1
+  },
+  "glass_shopfront": {
+   "node": "NN_env_kit_glass_shopfront",
+   "layer": "gameplay",
+   "snap": "edge",
+   "region": "core",
+   "desc": "glass pane for wall_g_shopfront: breakable, throw goons through it",
+   "tags": [
+    "breakable",
+    "glass"
+   ],
+   "tris": 2,
+   "item_id": 33,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_fe_platform": {
+   "node": "NN_env_kit_usa_fe_platform",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "fire-escape landing: 1 m deep grate + railing, mount at a storey line (z = 3, 6, 9)",
+   "tags": [
+    "walkable",
+    "ambush"
+   ],
+   "tris": 140,
+   "item_id": 100,
+   "attach": {},
+   "colliders": 2
+  },
+  "usa_fe_ladder": {
+   "node": "NN_env_kit_usa_fe_ladder",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "fire-escape stair ladder: from a landing at z = 0 up to the next landing (3 m)",
+   "tags": [],
+   "tris": 108,
+   "item_id": 101,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_fe_drop": {
+   "node": "NN_env_kit_usa_fe_drop",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "drop ladder hanging from the first landing down to 1 m above the ground",
+   "tags": [],
+   "tris": 88,
+   "item_id": 102,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_ac_unit": {
+   "node": "NN_env_kit_usa_ac_unit",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "window AC unit; pivot at the facade, mount ~0.8 m above a window sill",
+   "tags": [],
+   "tris": 34,
+   "item_id": 103,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_pipe_v": {
+   "node": "NN_env_kit_usa_pipe_v",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "downspout, one storey (3 m)",
+   "tags": [],
+   "tris": 36,
+   "item_id": 104,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_pipe_h": {
+   "node": "NN_env_kit_usa_pipe_h",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "horizontal pipe run, 2 m",
+   "tags": [],
+   "tris": 24,
+   "item_id": 105,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_sign_liquor": {
+   "node": "NN_env_kit_usa_sign_liquor",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "neon blade sign 'LIQUOR' sticking out of the wall (emissive, tinted by the level neon colour)",
+   "tags": [
+    "neon"
+   ],
+   "tris": 36,
+   "item_id": 106,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_sign_pawn": {
+   "node": "NN_env_kit_usa_sign_pawn",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "neon blade sign 'PAWN' sticking out of the wall (emissive, tinted by the level neon colour)",
+   "tags": [
+    "neon"
+   ],
+   "tris": 36,
+   "item_id": 107,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_sign_24h": {
+   "node": "NN_env_kit_usa_sign_24h",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "neon blade sign '24H' sticking out of the wall (emissive, tinted by the level neon colour)",
+   "tags": [
+    "neon"
+   ],
+   "tris": 36,
+   "item_id": 108,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_sign_bar": {
+   "node": "NN_env_kit_usa_sign_bar",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "neon blade sign 'BAR' sticking out of the wall (emissive, tinted by the level neon colour)",
+   "tags": [
+    "neon"
+   ],
+   "tris": 36,
+   "item_id": 109,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_sign_deli": {
+   "node": "NN_env_kit_usa_sign_deli",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "neon blade sign 'DELI' sticking out of the wall (emissive, tinted by the level neon colour)",
+   "tags": [
+    "neon"
+   ],
+   "tris": 36,
+   "item_id": 110,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_awning": {
+   "node": "NN_env_kit_usa_awning",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "2 m striped shop awning; mount above a door / shopfront at z ~2.4",
+   "tags": [],
+   "tris": 10,
+   "item_id": 111,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_wall_lamp": {
+   "node": "NN_env_kit_usa_wall_lamp",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "caged wall lamp (glow); put a light at attach.light",
+   "tags": [
+    "light"
+   ],
+   "tris": 32,
+   "item_id": 112,
+   "attach": {
+    "light": {
+     "info": "OmniLight3D here, warm 2700 K, range ~6 m",
+     "pos_godot": [
+      0,
+      -0.05,
+      1.3
+     ]
+    }
+   },
+   "colliders": 0
+  },
+  "usa_graffiti_a": {
+   "node": "NN_env_kit_usa_graffiti_a",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "graffiti decal 'REP' (2 x 1 m), 1 cm off the facade",
+   "tags": [
+    "decal"
+   ],
+   "tris": 2,
+   "item_id": 113,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_graffiti_b": {
+   "node": "NN_env_kit_usa_graffiti_b",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "graffiti decal crown tag (1.4 x 1.4 m)",
+   "tags": [
+    "decal"
+   ],
+   "tris": 2,
+   "item_id": 114,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_poster": {
+   "node": "NN_env_kit_usa_poster",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "fight-night poster decal (0.6 x 0.6 m)",
+   "tags": [
+    "decal"
+   ],
+   "tris": 2,
+   "item_id": 115,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_elec_box": {
+   "node": "NN_env_kit_usa_elec_box",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "breaker box; with fence_chain it is the ELECTRIC FENCE hazard source",
+   "tags": [
+    "hazard_source"
+   ],
+   "tris": 18,
+   "item_id": 116,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_balcony": {
+   "node": "NN_env_kit_usa_balcony",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "desc": "crowd balcony (2 x 1 m slab + rail), mount at a storey line; crowd cards stand on it",
+   "tags": [
+    "crowd"
+   ],
+   "tris": 42,
+   "item_id": 117,
+   "attach": {},
+   "colliders": 2
+  },
+  "usa_crowd_card_a": {
+   "node": "NN_env_kit_usa_crowd_card_a",
+   "layer": "addon",
+   "snap": "free",
+   "region": "usa",
+   "desc": "cheering onlooker card (0.8 x 1.8 m cutout, double-sided); face it at the camera in Godot",
+   "tags": [
+    "crowd"
+   ],
+   "tris": 2,
+   "item_id": 118,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_crowd_card_b": {
+   "node": "NN_env_kit_usa_crowd_card_b",
+   "layer": "addon",
+   "snap": "free",
+   "region": "usa",
+   "desc": "cheering onlooker card (0.8 x 1.8 m cutout, double-sided); face it at the camera in Godot",
+   "tags": [
+    "crowd"
+   ],
+   "tris": 2,
+   "item_id": 119,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_streetlight": {
+   "node": "NN_env_kit_usa_streetlight",
+   "layer": "addon",
+   "snap": "free",
+   "region": "usa",
+   "desc": "street light, 5 m pole + arm toward -Y",
+   "tags": [
+    "light"
+   ],
+   "tris": 36,
+   "item_id": 120,
+   "attach": {
+    "light": {
+     "info": "OmniLight3D / SpotLight3D down, sodium orange",
+     "pos_godot": [
+      0,
+      4.8,
+      1.1
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_wires_8m": {
+   "node": "NN_env_kit_usa_wires_8m",
+   "layer": "addon",
+   "snap": "free",
+   "region": "usa",
+   "desc": "three sagging power lines across an 8 m alley (x -4..4), cutout double-sided; scale x to fit",
+   "tags": [],
+   "tris": 96,
+   "item_id": 121,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_string_lights_8m": {
+   "node": "NN_env_kit_usa_string_lights_8m",
+   "layer": "addon",
+   "snap": "free",
+   "region": "usa",
+   "desc": "string lights across an 8 m alley (glow bulbs); scale x to fit",
+   "tags": [
+    "light"
+   ],
+   "tris": 220,
+   "item_id": 122,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_billboard": {
+   "node": "NN_env_kit_usa_billboard",
+   "layer": "addon",
+   "snap": "roof",
+   "region": "usa",
+   "desc": "4 x 2 m rooftop billboard on two posts; pivot on the roof edge",
+   "tags": [],
+   "tris": 82,
+   "item_id": 123,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_dumpster": {
+   "node": "NN_env_kit_usa_dumpster",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "dumpster body 1.8 x 1.1 x 1.2 (lid is usa_dumpster_lid)",
+   "tags": [
+    "throw_target"
+   ],
+   "tris": 52,
+   "item_id": 124,
+   "attach": {
+    "lid": {
+     "info": "usa_dumpster_lid pivot (hinge at the back top edge)",
+     "pos_godot": [
+      0,
+      1.2,
+      -0.55
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_dumpster_lid": {
+   "node": "NN_env_kit_usa_dumpster_lid",
+   "layer": "prop",
+   "snap": "attach",
+   "region": "usa",
+   "desc": "dumpster lid; pivot = hinge (back top edge), opens about +X",
+   "tags": [
+    "animated"
+   ],
+   "tris": 12,
+   "item_id": 125,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_trash_bag": {
+   "node": "NN_env_kit_usa_trash_bag",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "single trash bag",
+   "tags": [
+    "light_physics"
+   ],
+   "tris": 28,
+   "item_id": 126,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_trash_bags": {
+   "node": "NN_env_kit_usa_trash_bags",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "pile of three trash bags against a wall",
+   "tags": [],
+   "tris": 84,
+   "item_id": 127,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_barrel": {
+   "node": "NN_env_kit_usa_barrel",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "steel drum (0.9 m)",
+   "tags": [
+    "throw_target"
+   ],
+   "tris": 28,
+   "item_id": 128,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_crate": {
+   "node": "NN_env_kit_usa_crate",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "wooden crate 1 m: BREAKABLE (may hide the level tape)",
+   "tags": [
+    "breakable"
+   ],
+   "tris": 12,
+   "item_id": 129,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_crate_stack": {
+   "node": "NN_env_kit_usa_crate_stack",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "three crates stacked (static)",
+   "tags": [],
+   "tris": 34,
+   "item_id": 130,
+   "attach": {},
+   "colliders": 2
+  },
+  "usa_pallet": {
+   "node": "NN_env_kit_usa_pallet",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "wooden pallet",
+   "tags": [],
+   "tris": 12,
+   "item_id": 131,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_hydrant": {
+   "node": "NN_env_kit_usa_hydrant",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "fire hydrant",
+   "tags": [],
+   "tris": 88,
+   "item_id": 132,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_newsbox": {
+   "node": "NN_env_kit_usa_newsbox",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "newspaper box",
+   "tags": [],
+   "tris": 36,
+   "item_id": 133,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_mattress": {
+   "node": "NN_env_kit_usa_mattress",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "old mattress leaning on a wall (lean toward +Y)",
+   "tags": [],
+   "tris": 12,
+   "item_id": 134,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_cart": {
+   "node": "NN_env_kit_usa_cart",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "shopping cart (cutout basket)",
+   "tags": [
+    "light_physics"
+   ],
+   "tris": 142,
+   "item_id": 135,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_tires": {
+   "node": "NN_env_kit_usa_tires",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "desc": "stack of three tyres",
+   "tags": [],
+   "tris": 84,
+   "item_id": 136,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_manhole": {
+   "node": "NN_env_kit_usa_manhole",
+   "layer": "prop",
+   "snap": "floor",
+   "region": "usa",
+   "desc": "manhole cover (sits on a floor tile)",
+   "tags": [],
+   "tris": 36,
+   "item_id": 137,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_steam_vent": {
+   "node": "NN_env_kit_usa_steam_vent",
+   "layer": "prop",
+   "snap": "floor",
+   "region": "usa",
+   "desc": "steam grate 1 x 1 (Godot adds the steam particles)",
+   "tags": [
+    "fx_steam"
+   ],
+   "tris": 10,
+   "item_id": 138,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_hazard_fan": {
+   "node": "NN_env_kit_usa_hazard_fan",
+   "layer": "setpiece",
+   "snap": "edge",
+   "region": "usa",
+   "desc": "ground-storey wall with a 1.6 m exhaust fan: throw a goon in = instant kill (Godot spins usa_hazard_fan_blades)",
+   "tags": [
+    "hazard",
+    "kill"
+   ],
+   "tris": 60,
+   "item_id": 139,
+   "attach": {
+    "blades": {
+     "info": "usa_hazard_fan_blades pivot (hub); spin about the wall normal",
+     "pos_godot": [
+      0,
+      1.2,
+      0.7
+     ]
+    },
+    "kill_volume": {
+     "info": "thrown enemy entering this box dies (gore)",
+     "lo_godot": [
+      -0.8,
+      0.5,
+      1.35
+     ],
+     "hi_godot": [
+      0.8,
+      1.9,
+      0.7
+     ]
+    }
+   },
+   "colliders": 5
+  },
+  "usa_hazard_fan_blades": {
+   "node": "NN_env_kit_usa_hazard_fan_blades",
+   "layer": "setpiece",
+   "snap": "attach",
+   "region": "usa",
+   "desc": "fan blades (cutout disc, double-sided); pivot = hub",
+   "tags": [
+    "hazard",
+    "animated"
+   ],
+   "tris": 2,
+   "item_id": 140,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_track": {
+   "node": "NN_env_kit_usa_track",
+   "layer": "setpiece",
+   "snap": "floor",
+   "region": "usa",
+   "desc": "at-grade rail track crossing the alley along X (ties + 2 rails on ballast); the EL TRAIN runs on it",
+   "tags": [
+    "hazard",
+    "train_path"
+   ],
+   "tris": 44,
+   "item_id": 141,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_el_girder": {
+   "node": "NN_env_kit_usa_el_girder",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "desc": "elevated-line steel deck, 2 m segment along X at z 6 (skyline / overhead)",
+   "tags": [],
+   "tris": 24,
+   "item_id": 142,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_el_pillar": {
+   "node": "NN_env_kit_usa_el_pillar",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "desc": "elevated-line steel column (to z 6)",
+   "tags": [],
+   "tris": 34,
+   "item_id": 143,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_train_car": {
+   "node": "NN_env_kit_usa_train_car",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "desc": "subway car 15 x 3 m on usa_track (runs along X); hits = instant kill / wall splat",
+   "tags": [
+    "hazard",
+    "kill",
+    "animated"
+   ],
+   "tris": 212,
+   "item_id": 144,
+   "attach": {
+    "kill_volume": {
+     "info": "moving hit box",
+     "lo_godot": [
+      -7.5,
+      0,
+      1.5
+     ],
+     "hi_godot": [
+      7.5,
+      3.6,
+      -1.5
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_car": {
+   "node": "NN_env_kit_usa_car",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "desc": "90s sedan 4.6 m (front = -Y): parked prop or the 'car through the alley' set piece",
+   "tags": [
+    "hazard",
+    "throw_target",
+    "animated"
+   ],
+   "tris": 146,
+   "item_id": 145,
+   "attach": {
+    "headlights": {
+     "info": "two SpotLight3D forward when it drives",
+     "pos_godot": [
+      0,
+      0.7,
+      2.3
+     ]
+    }
+   },
+   "colliders": 1
+  }
+ },
+ "gridmap": [
+  "floor_a",
+  "floor_b",
+  "floor_drain",
+  "floor_sidewalk",
+  "floor_line",
+  "floor_concrete",
+  "wall_g",
+  "wall_g_dmg",
+  "wall_g_door",
+  "wall_g_doorway",
+  "wall_g_shutter",
+  "wall_g_shopfront",
+  "wall_g_window",
+  "wall_g_vent",
+  "wall_g_breach",
+  "wall_u",
+  "wall_u_dmg",
+  "wall_u_window",
+  "wall_u_window_lit",
+  "wall_u_boarded",
+  "wall_cap",
+  "corner_out_g",
+  "corner_out_u",
+  "corner_out_cap",
+  "platform_1m",
+  "stairs_1m",
+  "ramp_1m",
+  "stairs_storey",
+  "pillar",
+  "fence_chain",
+  "fence_post",
+  "breach_boards",
+  "glass_shopfront",
+  "usa_manhole",
+  "usa_steam_vent",
+  "usa_hazard_fan",
+  "usa_track"
+ ],
+ "scenes": [
+  "door_leaf",
+  "usa_fe_platform",
+  "usa_fe_ladder",
+  "usa_fe_drop",
+  "usa_ac_unit",
+  "usa_pipe_v",
+  "usa_pipe_h",
+  "usa_sign_liquor",
+  "usa_sign_pawn",
+  "usa_sign_24h",
+  "usa_sign_bar",
+  "usa_sign_deli",
+  "usa_awning",
+  "usa_wall_lamp",
+  "usa_graffiti_a",
+  "usa_graffiti_b",
+  "usa_poster",
+  "usa_elec_box",
+  "usa_balcony",
+  "usa_crowd_card_a",
+  "usa_crowd_card_b",
+  "usa_streetlight",
+  "usa_wires_8m",
+  "usa_string_lights_8m",
+  "usa_billboard",
+  "usa_dumpster",
+  "usa_dumpster_lid",
+  "usa_trash_bag",
+  "usa_trash_bags",
+  "usa_barrel",
+  "usa_crate",
+  "usa_crate_stack",
+  "usa_pallet",
+  "usa_hydrant",
+  "usa_newsbox",
+  "usa_mattress",
+  "usa_cart",
+  "usa_tires",
+  "usa_hazard_fan_blades",
+  "usa_el_girder",
+  "usa_el_pillar",
+  "usa_train_car",
+  "usa_car"
+ ],
+ "notes": [
+  "GridMap items: snap floor / edge / corner. Everything else (wall add-ons, props, set pieces, gameplay leaves) is placed as a scene because it animates, breaks, carries lights or sits off-grid.",
+  "SpawnDoor = wall_g_doorway (GridMap) + door_leaf scene at attach.door_leaf.",
+  "Electric fence = fence_chain + usa_elec_box nearby (Godot owns the hazard logic).",
+  "Wall add-ons pivot on the facade plane (Godot z = +1 of the cell); mount at a storey line (y = 3, 6, 9) or sill height."
+ ]
+}

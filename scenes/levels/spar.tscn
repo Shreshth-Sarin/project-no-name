@@ -6,9 +6,6 @@
 [node name="Spar" type="Node3D" unique_id=841985070]
 script = ExtResource("1_spar")
 partner = "Riot goon"
-build = null
-mix_level = null
-armor_parry = null
 
 [node name="Player" parent="." unique_id=2125760313 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)

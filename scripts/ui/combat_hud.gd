@@ -4,6 +4,7 @@ extends Control
 ##   crosshair, stance rows with the threat marker, timing readout, callouts, banner, health / posture bars, boss bar,
 ##   practice stats, enemy attack markers (arrow = hook side, diamond = straight, red ring = unblockable),
 ##   enemy guard bar, off-screen attack arrows, lock-on mark, hit flash and hurt vignette.
+##   Dec 5: cash counter with pickup pops (top right), stim slots with counts and keys (bottom right), buff timers.
 ## Everything is drawn in _draw() — no child nodes — so the layout numbers below are the prototype's CSS pixels.
 ##
 ## Needs: a PS2View in the scene (group "ps2_view") for projecting 3D points to the screen.
@@ -24,6 +25,7 @@ var _banner := { title = "", sub = "", t0 = -1e9 }
 var _hurt_tex: GradientTexture2D
 var _view: PS2View
 var _bars := 0.0               ## letterbox amount during a cinematic (0..1)
+var _pops: Array = []          ## { text, color, t0 } pickup pops under the cash counter
 
 
 func _ready() -> void:
@@ -33,6 +35,7 @@ func _ready() -> void:
 	Fight.callout_shown.connect(func(t, s): _callout = { text = t, style = s, t0 = Fight.real_ms() })
 	Fight.readout_shown.connect(func(t, s): _readout = { text = t, style = s, t0 = Fight.real_ms() })
 	Fight.banner_shown.connect(func(t, s): _banner = { title = t, sub = s, t0 = Fight.real_ms() })
+	Fight.picked_up.connect(func(t, col): _pops.append({ text = t, color = col, t0 = Fight.real_ms() }))
 	var g := Gradient.new()
 	g.set_color(0, Color(0, 0, 0, 0))
 	g.set_color(1, Color(0.78, 0, 0.08, 0.75))
@@ -53,7 +56,7 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	var c := Fight.combat as PlayerCombat
-	if c == null or Fight.enemies.is_empty():     # walking around (hideout): no fight HUD
+	if c == null or (Fight.enemies.is_empty() and Fight.mode != "story"):   # hideout: no fight HUD; levels keep it between waves
 		return
 	var sz := size
 	var mid := sz * 0.5
@@ -110,6 +113,7 @@ func _draw() -> void:
 	_text_c("POSTURE", Vector2(mid.x, sz.y - 46), 11, Color(PAPER, 0.85))
 	var pc := HOT if now < c.broken_until else (Color("#ff7a1a") if c.posture > 70.0 else WARN)
 	_bar(Rect2(mid.x - 170, sz.y - 40, 340, 10), c.posture / 100.0, pc, true)
+	_draw_items(c, sz)
 	# boss bar
 	var b := _boss()
 	if b:
@@ -161,6 +165,56 @@ func _draw() -> void:
 	var hurt := maxf(Fight.hurt, (0.35 + 0.15 * sin(now * 0.008)) if c.hp < 35.0 else 0.0)
 	if hurt > 0.005:
 		draw_texture_rect(_hurt_tex, Rect2(Vector2.ZERO, sz), false, Color(1, 1, 1, hurt))
+
+
+## Cash (top right) with pickup pops, stim slots (bottom right), buff timers (prototype #cash, #stims, buffs).
+func _draw_items(c: PlayerCombat, sz: Vector2) -> void:
+	if Fight.mode == "practice":
+		return
+	var now := Fight.now
+	var cash := int(GameData.save.get("cash", 0))
+	_text_r("$" + _thousands(cash), Vector2(sz.x - 26, 40), 22, PAPER)
+	var rn := Fight.real_ms()
+	var y := 60.0
+	for p in _pops.duplicate():
+		var k: float = (rn - p.t0) / 1200.0
+		if k >= 1.0:
+			_pops.erase(p)
+			continue
+		_text_r(p.text, Vector2(sz.x - 26, y + 10.0 * k), 14, Color(p.color, 1.0 - k * k))
+		y += 16.0
+	# stims: four slots, count + name + key; empty ones dim
+	var w := 62.0
+	var x0 := sz.x - 26.0 - w * 4.0 - 6.0 * 3.0
+	var top := sz.y - 64.0
+	for i in 4:
+		var id: String = PlayerCombat.STIM_IDS[i]
+		var st: Dictionary = PlayerCombat.STIMS[id]
+		var n := int(c.stims.get(id, 0))
+		var r := Rect2(x0 + i * (w + 6.0), top, w, 40)
+		var a := 1.0 if n > 0 else 0.35
+		draw_rect(r, Color(0, 0, 0, 0.55 * a + 0.1))
+		draw_rect(Rect2(r.position, Vector2(4, r.size.y)), Color(st.color, a))
+		_text(str(n), r.position + Vector2(10, 18), 16, Color(PAPER, a))
+		_text(st.name, r.position + Vector2(10, 33), 10, Color(st.color, a))
+		_text_r(st.key, r.position + Vector2(w - 6, 15), 10, Color(PAPER, 0.6 * a))
+	var buffs := []
+	if not c.stim.is_empty():
+		buffs.append("INJECTING…")
+	if now < c.patch_until: buffs.append("PATCH %ds" % ceili((c.patch_until - now) / 1000.0))
+	if now < c.rush_until: buffs.append("RUSH %ds" % ceili((c.rush_until - now) / 1000.0))
+	if now < c.iron_until: buffs.append("IRON %ds" % ceili((c.iron_until - now) / 1000.0))
+	if buffs.size() > 0:
+		_text_r(" · ".join(buffs), Vector2(sz.x - 26, top - 8), 12, GOOD)
+
+
+static func _thousands(n: int) -> String:
+	var s := str(absi(n))
+	var out := ""
+	while s.length() > 3:
+		out = "," + s.substr(s.length() - 3) + out
+		s = s.substr(0, s.length() - 3)
+	return ("-" if n < 0 else "") + s + out
 
 
 ## Callout: pops in, holds, fades up (index.html @keyframes pop, 0.75 s).

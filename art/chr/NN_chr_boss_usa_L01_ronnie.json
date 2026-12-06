@@ -1,0 +1,318 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L01_ronnie",
+ "boss": "Lil' Ronnie",
+ "level": "usa_L01",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (shared animations, finisher cameras)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L01_ronnie_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    256
+   ],
+   "material": "M_NN_chr_boss_usa_L01_ronnie_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L01_ronnie_base_body",
+  "tris": 1412,
+  "note": "tank top, boxers and socks are painted on",
+  "meshes": {
+   "NN_chr_boss_usa_L01_ronnie_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L01_ronnie_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "hair/flattop": {
+   "name": "Bleached flat-top",
+   "category": "hair",
+   "id": "flattop",
+   "player_slot": "hair",
+   "detachable": false,
+   "hides_body_roles": [],
+   "tris": 72,
+   "collection": "NN_chr_boss_usa_L01_ronnie_hair_flattop",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_hair_flattop": {
+     "bone": "head",
+     "role": "hair"
+    }
+   }
+  },
+  "face/visor": {
+   "name": "Visor shades",
+   "category": "face",
+   "id": "visor",
+   "player_slot": "jewelry:face",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 56,
+   "collection": "NN_chr_boss_usa_L01_ronnie_face_visor",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_face_visor": {
+     "bone": "head",
+     "role": "jwl_face"
+    }
+   }
+  },
+  "teeth/grill": {
+   "name": "Gold grill",
+   "category": "teeth",
+   "id": "grill",
+   "player_slot": "jewelry:teeth (new slot)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 40,
+   "collection": "NN_chr_boss_usa_L01_ronnie_teeth_grill",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_teeth_grill": {
+     "bone": "head",
+     "role": "jwl_teeth"
+    }
+   }
+  },
+  "neck/r_chain": {
+   "name": "Rope chain + R medallion",
+   "category": "neck",
+   "id": "r_chain",
+   "player_slot": "jewelry:neck",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 104,
+   "collection": "NN_chr_boss_usa_L01_ronnie_neck_r_chain",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_neck_r_chain": {
+     "bone": "spine",
+     "role": "jwl_neck"
+    }
+   }
+  },
+  "rings/gold": {
+   "name": "Gold knuckle rings",
+   "category": "rings",
+   "id": "gold",
+   "player_slot": "jewelry:rings",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 96,
+   "collection": "NN_chr_boss_usa_L01_ronnie_rings_gold",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_rings_gold.L": {
+     "bone": "hand.L",
+     "role": "jwl_rings"
+    },
+    "NN_chr_boss_usa_L01_ronnie_rings_gold.R": {
+     "bone": "hand.R",
+     "role": "jwl_rings"
+    }
+   }
+  },
+  "top/puffer": {
+   "name": "Orange puffer jacket",
+   "category": "top",
+   "id": "puffer",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 664,
+   "collection": "NN_chr_boss_usa_L01_ronnie_top_puffer",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L01_ronnie_top_puffer_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/track": {
+   "name": "Navy track pants",
+   "category": "bottom",
+   "id": "track",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L01_ronnie_bottom_track",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_bottom_track_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L01_ronnie_bottom_track_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L01_ronnie_bottom_track_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L01_ronnie_bottom_track_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L01_ronnie_bottom_track_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "shoes/hightop": {
+   "name": "White / orange high-tops",
+   "category": "shoes",
+   "id": "hightop",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [
+    "foot"
+   ],
+   "tris": 192,
+   "collection": "NN_chr_boss_usa_L01_ronnie_shoes_hightop",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_shoes_hightop.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L01_ronnie_shoes_hightop.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    }
+   }
+  },
+  "prop/megaphone": {
+   "name": "Megaphone",
+   "category": "prop",
+   "id": "megaphone",
+   "player_slot": "prop (left hand)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 172,
+   "collection": "NN_chr_boss_usa_L01_ronnie_prop_megaphone",
+   "meshes": {
+    "NN_chr_boss_usa_L01_ronnie_prop_megaphone": {
+     "bone": "hand.L",
+     "role": "prop"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "hair/flattop",
+  "face/visor",
+  "teeth/grill",
+  "neck/r_chain",
+  "rings/gold",
+  "top/puffer",
+  "bottom/track",
+  "shoes/hightop",
+  "prop/megaphone"
+ ],
+ "tris": {
+  "file_total": 3188,
+  "dressed_visible": 2160
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (same as GoonBody.break_armor)",
+  "player": "top / bottom / shoes replace the player's item of that category; the puffer's forearm pieces go over the player's base forearms; the chain is shaped to the puffer and floats on thinner tops; these pieces keep this file's gear material (no recolour layers)"
+ }
+}

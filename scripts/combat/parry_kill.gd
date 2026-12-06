@@ -10,6 +10,11 @@ extends Node
 ## Timing runs on the real clock (Fight.real_ms), so the camera moves smoothly through hitstop and slow motion; the
 ## punch and the flying body run on game time, so they are what slows down.
 ## Every number that shapes the shot is a constant below.
+##
+## Walls (Dec 5): alleys are 4-8 m wide, so a fixed 3.4 m side offset put the camera inside the buildings and the
+## screen went dark. Now every camera position is sphere-cast out from the fighters and stops CAM_RADIUS short of
+## any wall, and the shot uses the side of the alley with more room. A fill light rides with the camera so the
+## fighters read in the dark alleys.
 
 const CINE_FOV := 55.0
 const IN_TIME := 0.45           ## s, FP → over-the-shoulder
@@ -26,6 +31,9 @@ const LAUNCH_FORCE := 13.0      ## prototype finisher kill uses 12
 const SHOULDER := Vector3(1.15, 1.75, 1.9)
 ## Side shot, relative to the midpoint between player and enemy at impact: right, up, toward the enemy.
 const SIDE := Vector3(3.4, 1.1, 0.6)
+const CAM_RADIUS := 0.3          ## m kept between the camera and any wall
+const FILL_ENERGY := 1.6         ## fill light that travels with the cinematic camera
+const FILL_RANGE := 6.0
 
 var combat: PlayerCombat
 var player: FPPlayer
@@ -42,6 +50,9 @@ var _impact_t := -1.0
 var _landed_t := -1.0
 var _side_origin := Vector3.ZERO
 var _look := Vector3.ZERO
+var _fill: OmniLight3D
+var _space: PhysicsDirectSpaceState3D
+var _probe: PhysicsShapeQueryParameters3D
 
 
 func start(c: PlayerCombat, e: Enemy, punch_hand: StringName) -> void:
@@ -68,6 +79,16 @@ func start(c: PlayerCombat, e: Enemy, punch_hand: StringName) -> void:
 	_d = _d.normalized() if _d.length() > 0.01 else -player.global_basis.z
 	_r = _d.cross(Vector3.UP).normalized()
 	player.set_facing(atan2(-_d.x, -_d.z))
+	_space = player.get_world_3d().direct_space_state
+	_probe = PhysicsShapeQueryParameters3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = CAM_RADIUS
+	_probe.shape = sphere
+	_probe.exclude = [player.get_rid()]
+	# shoot from the side of the alley with more room (the shoulder and the side shot both use _r)
+	var mid := (player.global_position + e.global_position) * 0.5 + Vector3.UP * 1.25
+	if _room(mid, mid - _r * SIDE.x) > _room(mid, mid + _r * SIDE.x):
+		_r = -_r
 	# show the whole body (third person)
 	var body := player.get_node_or_null("Body")
 	if body:
@@ -85,6 +106,14 @@ func start(c: PlayerCombat, e: Enemy, punch_hand: StringName) -> void:
 	cam.global_transform = player.camera.global_transform
 	cam.fov = player.camera.fov
 	cam.current = true
+	_fill = OmniLight3D.new()
+	_fill.name = "Fill"
+	_fill.light_color = Color(1.0, 0.92, 0.82)
+	_fill.light_energy = 0.0
+	_fill.omni_range = FILL_RANGE
+	_fill.omni_attenuation = 1.0
+	_fill.position = Vector3(0.4, 0.3, 0.0)
+	cam.add_child(_fill)
 	_from = cam.global_transform
 	_from_fov = cam.fov
 	_look = (player.global_position + e.global_position) * 0.5 + Vector3.UP * 1.25
@@ -113,6 +142,7 @@ func _process(_delta: float) -> void:
 		"in":
 			target = _shoulder_shot()
 			var k := _smooth((t - _phase_t0) / IN_TIME)
+			_fill.light_energy = FILL_ENERGY * k
 			_apply(_from.interpolate_with(target, k), lerpf(_from_fov, CINE_FOV, k))
 			if _impact_t >= 0.0:
 				_next("side", t)
@@ -124,6 +154,7 @@ func _process(_delta: float) -> void:
 				_next("out", t)
 		"out":
 			var k := _smooth((t - _phase_t0) / OUT_TIME)
+			_fill.light_energy = FILL_ENERGY * (1.0 - k)
 			target = player.camera.global_transform
 			fov = player.camera.fov
 			_apply(_from.interpolate_with(target, k), lerpf(_from_fov, fov, k))
@@ -158,6 +189,7 @@ func _shoulder_shot() -> Transform3D:
 	var pos := p - _d * SHOULDER.z + _r * SHOULDER.x + Vector3.UP * SHOULDER.y
 	var look := (p + (enemy.global_position if is_instance_valid(enemy) else p + _d * 2.0)) * 0.5 + Vector3.UP * 1.25
 	_look = look
+	pos = _clear(look, pos)
 	return Transform3D(Basis.looking_at(look - pos), pos)
 
 
@@ -166,10 +198,18 @@ func _side_shot() -> Transform3D:
 	if is_instance_valid(enemy):
 		var body := enemy.global_position + Vector3.UP * (enemy.y + 0.9)
 		_look = _look.lerp(body, 1.0 - exp(-Fight.rdt * 8.0))   # follow the flying body, slightly behind
+	pos = _clear(_side_origin + Vector3.UP * SIDE.y, pos)
+	if pos.distance_to(_look) < 1.2:                     # squeezed against a wall: back off along the alley
+		pos = _clear(_side_origin + Vector3.UP * SIDE.y, _side_origin - _d * 2.6 + Vector3.UP * 1.6)
 	return Transform3D(Basis.looking_at(_look - pos), pos)
 
 
 func _apply(xf: Transform3D, fov: float) -> void:
+	# the blend between two shots can still cut through a wall: keep the camera itself in the open
+	var focus := player.global_position + Vector3.UP * 1.5
+	if _impact_t >= 0.0:
+		focus = (player.global_position + _side_origin) * 0.5 + Vector3.UP * 1.3
+	xf.origin = _clear(focus, xf.origin)
 	cam.global_transform = xf
 	cam.fov = fov
 
@@ -199,3 +239,26 @@ func _exit_tree() -> void:
 static func _smooth(k: float) -> float:
 	k = clampf(k, 0.0, 1.0)
 	return k * k * (3.0 - 2.0 * k)
+
+
+## Slides a camera-sized sphere from `from` (a point in the open, between the fighters) toward `to` and returns
+## where it has to stop.
+func _clear(from: Vector3, to: Vector3) -> Vector3:
+	if _space == null or from.distance_to(to) < 0.01:
+		return to
+	_probe.transform = Transform3D(Basis.IDENTITY, from)
+	_probe.motion = to - from
+	var r := _space.cast_motion(_probe)
+	if r.is_empty() or r[0] >= 1.0:
+		return to
+	return from + (to - from) * r[0]
+
+
+## How far (0..1) a camera can travel from `from` toward `to` before it hits something.
+func _room(from: Vector3, to: Vector3) -> float:
+	if _space == null:
+		return 1.0
+	_probe.transform = Transform3D(Basis.IDENTITY, from)
+	_probe.motion = to - from
+	var r := _space.cast_motion(_probe)
+	return 1.0 if r.is_empty() else r[0]

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://e5hao3yrk500"]
 
 [ext_resource type="Script" uid="uid://cxvcrga0aiccb" path="res://scripts/render/ps2_view.gd" id="1_view"]
-[ext_resource type="PackedScene" path="res://scenes/levels/spar.tscn" id="2_spar"]
 [ext_resource type="Script" uid="uid://dkt8rbnpv8y0d" path="res://ui/debug/shader_tuner.gd" id="3_tuner"]
 [ext_resource type="Script" path="res://scripts/ui/combat_hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/app/app.gd" id="5_app"]
 
 [node name="Main" type="Node" unique_id=843036783]
+script = ExtResource("5_app")
 
 [node name="PS2View" type="Control" parent="." unique_id=1633974125]
 layout_mode = 3
@@ -18,10 +19,9 @@ mouse_filter = 2
 script = ExtResource("1_view")
 
 [node name="SubViewport" type="SubViewport" parent="PS2View" unique_id=779070753]
+own_world_3d = true
 size = Vector2i(793, 270)
 render_target_update_mode = 4
-
-[node name="Spar" parent="PS2View/SubViewport" instance=ExtResource("2_spar")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=311765408]
 

@@ -584,6 +584,11 @@ func do_finisher() -> void:
 	var practice: bool = def.get("practice", false)
 	if not practice:
 		marks -= 1
+		if marks <= 0:                       # prototype bossDefeated(): the last mark puts the boss down for good
+			kill(kd, 10.0)
+			Fight.slowmo(0.22, 1500.0)
+			Fight.callout("THE BLOCK KNOWS YOUR NAME", "big")
+			return
 	hp = hp_max
 	posture = 0.0
 	phase_mul *= 0.9
@@ -703,6 +708,7 @@ func kill(dir: Vector3, force: float, gore_part := "") -> void:
 	spin = randf_range(-5.0, 5.0)
 	flash_t = Fight.now
 	Fight.play("crash", [0.3])
+	Fight.enemy_killed.emit(self, Vector3(dir.x, 0.0, dir.z))      # Loot listens: cash and stim drops
 	_update_damage_look()
 	if gore_part != "" and body:
 		body.dismember(gore_part, Vector3(dir.x, 0.0, dir.z).normalized() * force * 0.5 + Vector3.UP * 3.0)
