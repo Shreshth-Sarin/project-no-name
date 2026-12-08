@@ -62,6 +62,8 @@ func start(c: PlayerCombat, e: Enemy, punch_hand: StringName) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 100                     # after the player and the enemy have moved this frame
 	Fight.cinematic = true
+	Fight.cine_target = e
+	Fight.pending.clear()                        # nobody else's hit lands while the camera is away (Dec 7)
 	Fight.cine_scale = WINDUP_SCALE
 	_t0 = Fight.real_ms() / 1000.0
 	_phase_t0 = 0.0
@@ -227,6 +229,7 @@ func _finish() -> void:
 	cam = null
 	Fight.cine_scale = 1.0
 	Fight.cinematic = false
+	Fight.cine_target = null
 	queue_free()
 
 
@@ -234,6 +237,7 @@ func _exit_tree() -> void:
 	if cam:                         # level unloaded mid-shot: never leave the game slowed or input locked
 		Fight.cine_scale = 1.0
 		Fight.cinematic = false
+	Fight.cine_target = null
 
 
 static func _smooth(k: float) -> float:

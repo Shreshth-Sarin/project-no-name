@@ -6,15 +6,17 @@ extends Node3D
 ## still use the prototype's box humanoid until they have models. The pose code is the same for both: arm targets in
 ## upper-body space, spine lean / twist, leg swing; on the kit it drives the skeleton (spine + thigh bones, TwoBoneIK3D
 ## arms).
-## Ported so far: the boss / sparring path (stalk, adaptive guard, combos, feints, unblockables, recoil, stagger,
-## broken, finisher, down / get up), goon death, blocker guards, armor. Not yet: horde approach + attack tokens, guns
-## (gunners hold their gun but punch), grab / throw.
+## Ported: the boss / sparring path (stalk, adaptive guard, combos, feints, unblockables, recoil, stagger,
+## broken, finisher, down / get up), goon death, blocker guards, armor, and (Dec 7) the horde: goons in a level walk
+## in from a door ("enter"), circle you at 2.8-4.3 m ("approach") and only close in to attack while they hold an
+## attack token from the HordeDirector (prototype director(): Sifu-style, 2 attackers at a time).
 ##
 ## Faces +Z (Vector3.MODEL_FRONT) like the prototype's humanoid. Movement is the prototype's own (no physics body):
 ## it slides along the arena's wall boxes (Fight.boxes).
 
 const EH := [0.70, 0.33, -0.03]          ## attack heights in upper-body space: high, mid, low
 const SURFACE := preload("res://shaders/ps2/ps2_surface.gdshader")
+const BOSS_BODY := preload("res://scripts/chr/boss_body.gd")   # preloaded by path: works before the class cache updates
 
 var def: Dictionary
 var is_boss := false
@@ -58,6 +60,33 @@ var seed := randf() * 10.0
 var vy := 0.0
 var spin := 0.0
 var landed := true
+## Horde (Dec 7, prototype director / approach): set by the level before adding. Goons with horde on use "approach"
+## instead of "stalk" and only attack while they hold a token (HordeDirector hands them out).
+var horde := false
+var token := false
+var token_t := 0.0
+var ring_dist := randf_range(2.8, 4.3)       ## where a goon without a token waits (prototype ringDist)
+var entry := Vector3.INF                     ## door "entry" point: walk here first (state "enter"), then fight
+var gun := ""                                ## "pistol" / "shotgun" while holding one (gunner AI); "" = none
+var gun_ammo := 0
+var next_shot_t := 0.0
+var aim := {}                                ## { h, sg, dur, lock_at, locked, origin, dir } while aiming
+var melee := ""                              ## set before adding: a melee weapon in hand ("knife" / "bat" / "katana")
+var bleed_until := 0.0                       ## knife bleed (prototype): 3 hp/s
+var decap_next := false                      ## the killing blow takes the head (katana, headshot, close shotgun)
+var forearm_next := ""                       ## ... or a forearm ("forearm.L")
+var grab_t := 0.0
+var last_hit_at := Vector3.ZERO      ## where the last hit landed (damage number spawn point)
+var _num_hp := -1.0
+var _num_acc := 0.0
+var _num_t := 0.0
+var thrown_hits := []
+## Cutscenes (state "cs"): cs_pose(enemy, seconds) -> { lean, twist, uy, L, R (upper-body arm targets), legs, snap, ks }.
+var cs_pose := Callable()
+var cs_t0 := 0.0
+var _cs_legs := -99.0
+var _cs_knees := 0.0
+var _splatted := false
 
 var _vis: Node3D
 var _upper: Node3D
@@ -67,6 +96,11 @@ var _arms := {}
 var _mats: Array[ShaderMaterial] = []
 ## Kit body (goons): the model, its arm IK, and the build's rest data the pose code works from.
 var body: GoonBody
+var boss_body                                ## BossBody (scripts/chr/boss_body.gd) when the def has a "model"
+var _sk: Skeleton3D                          ## the skeleton the pose drives (goon kit or boss model); null = box body
+var _fly_done := {}                          ## boss items already knocked off (def.fly_off)
+var _breaks := 0
+var _finishers := 0
 var look: Dictionary = {}                    ## set before adding to use a fixed look (else generated from a random seed)
 var armor := []                              ## worn armor pieces: { id, hp, hp_max, heights, guard } (EnemyDefs.ARMOR)
 var build_override := ""                     ## set before adding: force lean / standard / heavy (if the type's kit allows it)
@@ -88,8 +122,26 @@ func setup(d: Dictionary, boss: bool) -> void:
 func _ready() -> void:
 	_build()
 	Fight.enemies.append(self)
-	set_state("stalk")
-	next_atk_t = Fight.now + 1500.0
+	if horde and not is_boss:
+		set_state("enter" if entry != Vector3.INF else "approach")
+		next_atk_t = Fight.now + randf_range(300.0, 1000.0)
+	else:
+		set_state("stalk")
+		next_atk_t = Fight.now + 1500.0
+
+
+## The state an enemy goes back to between attacks: bosses / the sparring partner stalk, horde goons approach.
+func idle_state() -> String:
+	return "approach" if horde and not is_boss else "stalk"
+
+
+func has_gun() -> bool:
+	return gun != ""
+
+
+## Hand the attack token back (prototype release(e)).
+func release() -> void:
+	token = false
 
 
 func _exit_tree() -> void:
@@ -128,6 +180,9 @@ func _box(size: Vector3, m: Material, parent: Node3D, pos := Vector3.ZERO) -> Me
 
 
 func _build() -> void:
+	if def.has("model"):
+		_build_model()
+		return
 	if def.has("archetype") and not is_boss:
 		_build_kit()
 		return
@@ -195,10 +250,45 @@ func _build_kit() -> void:
 			armor.append({ id = w.id, hp = ad.hp, hp_max = ad.hp, heights = ad.heights, guard = ad.get("guard", false) })
 	body.apply_look(look)
 	_mats.append(body.material)
-	var sk := body.skeleton
+	_setup_kit_rig(body.skeleton)
+	gun = String(def.get("gun", ""))
+	if gun != "":
+		gun_ammo = randi_range(WeaponDefs.GUNS[gun].ammo[0], WeaponDefs.GUNS[gun].ammo[1])
+		next_shot_t = Fight.now + randf_range(900.0, 1800.0)
+	elif melee != "" and WeaponDefs.ENEMY_MELEE.has(melee):
+		var m: Dictionary = WeaponDefs.ENEMY_MELEE[melee]
+		def = def.duplicate(true)
+		def.dmg = float(def.dmg) * m.dmg
+		def.windup = [float(def.windup[0]) * m.windup, float(def.windup[1]) * m.windup]
+		if m.combo_add > 0:
+			def.combo = (def.combo as Array).map(func(c): return mini(4, int(c) + m.combo_add))
+		body.set_weapon(melee)
+
+
+## Boss with its own model (def.model = res path without extension: <model>.glb + <model>.json, see BossBody).
+## Same skeleton as the goon kit, so it is posed by the same code.
+func _build_model() -> void:
+	_vis = Node3D.new()
+	_vis.rotation_order = EULER_ORDER_YXZ
+	_vis.scale = Vector3.ONE * scale_f
+	add_child(_vis)
+	_upper = Node3D.new()
+	_upper.position.y = 0.92
+	_vis.add_child(_upper)
+	boss_body = BOSS_BODY.new()
+	_vis.add_child(boss_body)
+	boss_body.setup(def.model)
+	for m in boss_body.materials:
+		_mats.append(m)
+	_setup_kit_rig(boss_body.skeleton)
+
+
+## Arm IK and the bone table for a model on the shared 17-bone rig (goon kit or boss model).
+func _setup_kit_rig(sk: Skeleton3D) -> void:
+	_sk = sk
 	var kscale := GoonBody.BASE_SCALE
 	var bi := {}
-	for n in ["hips", "spine", "upperarm.L", "upperarm.R", "forearm.L", "hand.L", "thigh.L", "thigh.R"]:
+	for n in ["hips", "spine", "upperarm.L", "upperarm.R", "forearm.L", "hand.L", "thigh.L", "thigh.R", "shin.L", "shin.R"]:
 		bi[n] = sk.find_bone(n)
 	var g := {}
 	for n in bi:
@@ -233,8 +323,8 @@ func _build_kit() -> void:
 		i += 1
 
 ## Drive the kit skeleton from the prototype pose values (called by _pose).
-func _pose_kit(lean: float, twist: float, uy: float, sw: float) -> void:
-	var sk := body.skeleton
+func _pose_kit(lean: float, twist: float, uy: float, sw: float, legs := -99.0, knees := 0.0) -> void:
+	var sk := _sk
 	var bi: Dictionary = _kit.bones
 	var g: Dictionary = _kit.rest
 	var dy := (uy - 0.92) / GoonBody.BASE_SCALE
@@ -247,9 +337,17 @@ func _pose_kit(lean: float, twist: float, uy: float, sw: float) -> void:
 	for key in ["L", "R"]:
 		var side := 1.0 if key == "L" else -1.0
 		var th: Transform3D = g["thigh." + key]
-		var leg_g := Transform3D(Basis.IDENTITY, th.origin) * Transform3D(Basis(Vector3.RIGHT, sw * side), Vector3.ZERO) \
+		var swing := sw * side if legs < -98.0 else legs    # legs: both thighs forward (sitting)
+		var leg_g := Transform3D(Basis.IDENTITY, th.origin) * Transform3D(Basis(Vector3.RIGHT, swing), Vector3.ZERO) \
 				* Transform3D(Basis.IDENTITY, -th.origin) * th
 		_set_pose(sk, bi["thigh." + key], hips_g.affine_inverse() * leg_g)
+		var shin_b: int = bi.get("shin." + key, -1)
+		if shin_b >= 0:                               # knees: bend the shin back down (sitting); 0 = rest
+			var shin_rest: Transform3D = th.affine_inverse() * (g["shin." + key] as Transform3D)
+			if absf(knees) > 0.001:
+				var ax := (th.basis.inverse() * Vector3.RIGHT).normalized()
+				shin_rest = Transform3D(Basis(ax, knees) * shin_rest.basis, shin_rest.origin)
+			_set_pose(sk, shin_b, shin_rest)
 		var A: Dictionary = _arms[key]
 		var kit_sh: Vector3 = A.sh_kit
 		(A.target as Marker3D).position = kit_sh + ((A.cur as Vector3) - (A.sh as Vector3)) * float(_kit.k)
@@ -319,8 +417,9 @@ func next_combo() -> void:
 		return
 	atk = {}
 	combo = []
+	release()
 	next_atk_t = Fight.now + (randf_range(450.0, 1300.0) if is_boss else randf_range(900.0, 1800.0))
-	set_state("stalk")
+	set_state(idle_state())
 
 
 # ───────────── per frame (prototype updateEnemy, boss / spar path) ─────────────
@@ -340,14 +439,73 @@ func _process(delta: float) -> void:
 	var turn := 8.0
 	var sp: float = def.speed
 	var k := now - st
+	_damage_numbers(now)
 	if state == "dead":
 		_update_dead(dt)
 		_pose(dt)
 		return
+	if state == "cs":                                # a cutscene poses us (cs_pose)
+		_pose(dt)
+		return
+	if Fight.cinematic and Fight.cine_target != null and Fight.cine_target != self and not (state in ["grabbed", "thrown"]):
+		# a cutaway (parry kill / finisher) is playing: hold still, and push every timer on by the time that passes,
+		# so no wind-up lands the instant the camera comes back (Dec 7, stun-lock fix)
+		var ms := dt * 1000.0
+		st += ms
+		next_atk_t += ms
+		next_shot_t += ms
+		token_t += ms
+		_pose(dt)
+		return
+	if state == "grabbed":
+		_update_grabbed()
+		_pose(dt)
+		return
+	if state == "thrown":
+		_update_thrown(dt)
+		_pose(dt)
+		return
+	if bleed_until > now:                            # knife bleed (prototype updateGore)
+		hp -= 3.0 * dt
+		if randf() < 0.15:
+			Fight.burst(global_position + Vector3.UP * 1.1, Vector3.ZERO, 1, 0.3)
+		if hp <= 0.0 and not is_boss:
+			kill(Vector3(sin(yaw + PI), 0.0, cos(yaw + PI)), 2.0)
+			return
 	if not (state in ["broken", "dead"]) and now - last_post_t > 1500.0:
 		var rate: float = def.regen * (0.35 + 0.65 * hp / hp_max) if is_boss else def.regen
 		posture = maxf(0.0, posture - rate * dt * (1.3 if guarding else 1.0))
-	match state:
+	inside = state != "enter"
+	var gh := _gunner_handles()
+	if gh:                                           # prototype gunnerThink: keeps its distance, aims, fires
+		var r := _gunner_think(dist, u, dt)
+		mv = r[0]
+		turn = r[1]
+	match "" if gh else state:
+		"enter":
+			var to_e := entry - global_position
+			to_e.y = 0.0
+			if to_e.length() < 0.7 or entry == Vector3.INF:
+				set_state(idle_state())
+			else:
+				mv = to_e.normalized() * sp
+		"approach":                                          # prototype updateEnemy 'approach' (horde goons)
+			if def.get("guards", false):
+				guarding = true
+				if now > guard_swap_t:
+					guard_h = Fight.combat.stance if (randf() < 0.5 and Fight.combat) else randi_range(0, 2)
+					guard_swap_t = now + randf_range(1100.0, 2400.0)
+			var want := 1.45 if token else ring_dist
+			mv = u * clampf((dist - want) * 2.2, -1.0, 1.0) * sp
+			if not token:
+				if now > strafe_swap:
+					strafe_dir = [-1, 1, 0].pick_random()
+					strafe_swap = now + randf_range(900.0, 2200.0)
+				mv += Vector3(-u.z, 0.0, u.x) * strafe_dir * sp * 0.4
+			if token and dist < 1.95 and now > next_atk_t:
+				plan_attack()
+			elif token and now - token_t > 4500.0:
+				release()
 		"stalk":
 			guarding = is_boss or def.get("guards", false)    # prototype: goons only guard if their type does
 			if not is_boss and guarding and now > guard_swap_t:   # prototype blocker: half the time your stance
@@ -407,17 +565,18 @@ func _process(delta: float) -> void:
 			turn = 1.0
 			if k > recoil_dur:
 				atk = {}
+				release()
 				next_atk_t = now + randf_range(300.0, 800.0)
-				set_state("stalk")
+				set_state(idle_state())
 		"stagger":
 			turn = 2.0
 			if k > stagger_dur:
-				set_state("stalk")
+				set_state(idle_state())
 		"broken":
 			turn = 0.0
 			if k > (3200.0 if is_boss else 2400.0):
 				posture = posture_max * 0.5
-				set_state("stalk")
+				set_state(idle_state())
 		"down":
 			turn = 0.0
 			if k > 1300.0:
@@ -425,8 +584,8 @@ func _process(delta: float) -> void:
 		"getup":
 			turn = 0.0
 			if k > 450.0:
-				set_state("stalk")
-	if state != "stalk":
+				set_state(idle_state())
+	if not (state in ["stalk", "approach"]) or has_gun():
 		guarding = false
 	var dy := Fight.wrap_angle(want_yaw - yaw)
 	yaw += clampf(dy, -turn * dt, turn * dt)
@@ -447,16 +606,44 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		do_finisher()
 		return
 	var busy := state in ["windup", "strike", "recoil", "stagger", "down", "getup", "recover"]
-	if guarding and not busy and guard_h == a.height:
+	var M: Dictionary = a.get("move", {})
+	var wid: String = a.get("weapon", "")
+	var W: Dictionary = WeaponDefs.WEAPONS.get(wid, {})
+	var hp_at := marker_world(Vector3(0.0, EH[a.height] + 0.92, 0.0))
+	last_hit_at = hp_at
+	if guarding and not busy and guard_h == a.height and M.get("gbreak", false):      # bat SLAM smashes a guard
+		add_posture(data.posture)
+		guarding = false
+		flash_t = now
+		Fight.play("weapon_hit", ["bat", Fight.pan_for(self)])
+		Fight.hitstop(80.0)
+		Fight.shake(0.35)
+		Fight.sparks(hp_at, Color("#d8cdb3"), 10, 3.0)
+		Fight.impact(hp_at, (global_position - Fight.player.global_position).normalized(), "blunt")
+		Fight.combo_add("GUARD SMASH")
+		Fight.callout("GUARD SMASHED", "parry")
+		if not is_boss:
+			Fight.drop_pending(self)
+			combo = []
+			atk = {}
+			release()
+			set_state("stagger")
+			stagger_dur = 650.0
+		if posture >= posture_max:
+			break_enemy()
+		return
+	if guarding and not busy and guard_h == a.height and not M.get("unblock", false):
 		var br: Variant = _armor_piece(-1)               # bracers: soak the blocked posture until they break
 		add_posture(data.posture * 0.6 * (0.5 if br != null else 1.0))
 		if br != null:
 			br.hp -= data.damage
 			if br.hp <= 0.0:
 				_break_armor(br)
-		Fight.play("block", [Fight.pan_for(self)])
+		Fight.play("clang" if wid in ["knife", "katana"] else "block", [Fight.pan_for(self)])
 		Fight.hitstop(35.0)
 		Fight.shake(0.1)
+		Fight.sparks(hp_at, Color("#d8cdb3"), 5, 2.0)
+		Fight.impact(hp_at, (Fight.player.global_position - global_position).normalized(), "block")
 		if not Fight.combat.action.is_empty():
 			Fight.combat.action.rec += 110.0
 		Fight.readout("BLOCKED · their guard is %s — hit another height" % PlayerCombat.HN[guard_h], "warn")
@@ -470,7 +657,13 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 		return
 	block_streak = 0
 	var rec := state == "recoil"
-	var dmg := data.damage * (1.5 if rec else 1.0) * (0.6 if state == "down" else 1.0)
+	var bleed: bool = W.get("bleed", false)
+	var punish := rec or (bleed and state in ["stagger", "down"])
+	var dmg := data.damage * ((2.0 if bleed else 1.5) if punish else 1.0) * (0.6 if state == "down" and not bleed else 1.0)
+	if punish and bleed and not is_boss:
+		Fight.callout("SHANKED", "parry")
+	if bleed:
+		bleed_until = now + 4000.0
 	# armor pieces at the hit height take the hit first; the goon only gets hurt once that height is bare
 	var piece: Variant = _armor_piece(a.height)
 	var armored := false
@@ -492,25 +685,42 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 	var kd := global_position - Fight.player.global_position
 	kd.y = 0.0
 	kv += kd.normalized() * (2.2 if a.kind == &"hook" else 1.3) * float(def.get("knock", 1.0))
+	if M.has("knock") or W.has("knock"):
+		kv += kd.normalized() * float(M.get("knock", W.get("knock", 0.0))) * float(def.get("knock", 1.0))
+	Fight.burst(hp_at, kd.normalized(), 10 if wid != "" else 4, 3.0 if wid != "" else 2.0)
+	Fight.sparks(hp_at, Color("#f2ead8"), 6, 3.0)
+	var fx := "block" if armored else ("blade" if wid in ["knife", "katana"] else ("blunt" if wid == "bat" else ("heavy" if a.kind == &"hook" or rec else "light")))
+	Fight.impact(hp_at, kd.normalized(), fx)
+	Fight.combo_add("KILL" if hp <= 0.0 else "HIT")
 	var shrug: bool = def.get("shrug", false) and a.kind == &"straight" and not rec
-	if not (def.get("armor", false) or is_boss or armored or shrug) and state in ["windup", "stalk", "recover"]:
+	if not (def.get("armor", false) or is_boss or armored or shrug) and state in ["windup", "stalk", "approach", "recover", "aim", "gun_recover"]:
 		if state == "windup":
 			Fight.readout("INTERRUPTED", "good")
 		combo = []
 		atk = {}
+		aim = {}
+		release()
 		Fight.drop_pending(self)
 		set_state("stagger")
 		stagger_dur = 380.0 if a.kind == &"hook" else 260.0
-	Fight.play("hit", [a.kind == &"hook", Fight.pan_for(self)])
-	Fight.hitstop(62.0 if a.kind == &"hook" else 42.0)
+	if wid != "":
+		Fight.play("weapon_hit", [M.get("sfx", wid), Fight.pan_for(self)])
+	else:
+		Fight.play("hit", [a.kind == &"hook", Fight.pan_for(self)])
+	Fight.hitstop(110.0 if M.get("unblock", false) else (62.0 if a.kind == &"hook" else 42.0))
 	Fight.shake(0.2 if a.kind == &"hook" else 0.12)
 	Fight.fov_kick += 1.2 if a.kind == &"hook" else 0.6
+	_fly_off_check("hp")
 	if hp <= 0.0:
 		hp = 0.0
 		if is_boss:
 			break_enemy()
 		else:
-			kill(kd.normalized(), 7.0 if a.kind == &"hook" else 5.0)   # prototype killEnemy
+			if M.get("unblock", false) and W.get("decap", false):
+				decap_next = true                    # katana IAI takes the head
+			elif bleed and randf() < 0.35:
+				forearm_next = "forearm.L" if randf() < 0.5 else "forearm.R"
+			kill(kd.normalized(), 9.0 if M.has("knock") else (7.0 if a.kind == &"hook" else 5.0))   # prototype killEnemy
 		return
 	_update_damage_look()
 	if posture >= posture_max:
@@ -525,8 +735,10 @@ func _counter_parry() -> void:
 	start_attack({ height = randi_range(0, 2), dir = ["L", "R", "S"].pick_random(), unblockable = false, feint = false }, 0.6)
 
 
-## The player parried our attack (prototype onParry, enemy half).
+## The player parried our attack (prototype onParry, enemy half). A parried gunner / armed goon loses the weapon.
 func on_parried(a: Dictionary) -> void:
+	if has_gun() or melee != "":
+		disarm(true)
 	if posture >= posture_max:
 		break_enemy()
 		return
@@ -536,6 +748,7 @@ func on_parried(a: Dictionary) -> void:
 		recover_dur = 230.0
 	else:
 		combo = []
+		release()
 		set_state("recoil")
 		recoil_dur = 420.0 if is_boss else 560.0
 
@@ -544,6 +757,7 @@ func on_parried(a: Dictionary) -> void:
 func on_slipped() -> void:
 	add_posture(20.0)
 	combo = []
+	release()
 	set_state("recoil")
 	recoil_dur = 600.0
 	if posture >= posture_max:
@@ -552,11 +766,14 @@ func on_slipped() -> void:
 
 func break_enemy() -> void:
 	Fight.drop_pending(self)
+	release()
 	combo = []
 	atk = {}
 	guarding = false
 	posture = posture_max
 	set_state("broken")
+	_breaks += 1
+	_fly_off_check("break")
 	Fight.play("broken", [Fight.pan_for(self)])
 	Fight.hitstop(90.0)
 	Fight.shake(0.25)
@@ -566,6 +783,7 @@ func break_enemy() -> void:
 
 
 func do_finisher() -> void:
+	Fight.combo_add("FINISHER")
 	var kd := global_position - Fight.player.global_position
 	kd.y = 0.0
 	kd = kd.normalized()
@@ -577,6 +795,16 @@ func do_finisher() -> void:
 	Fight.glitch(0.9)
 	Fight.play("finisher")
 	Fight.stats.finishers += 1
+	_finishers += 1
+	_fly_off_check("finisher")
+	Fight.burst(global_position + Vector3.UP * 1.5, kd, 26, 5.0)
+	if Fight.gore:
+		Fight.gore.floor_splat(global_position.x + kd.x * 0.8, global_position.z + kd.z * 0.8, 1.1)
+	if Fight.dist_to(self) < 2.6:
+		Fight.screen_splat.emit(0.45)
+	var pw: Dictionary = Fight.combat.weapon if Fight.combat else {}
+	if not is_boss and WeaponDefs.WEAPONS.get(pw.get("id", ""), {}).get("decap", false):
+		decap_next = true                            # katana finisher takes the head
 	if not is_boss:
 		kill(kd, 12.0)
 		Fight.callout("LIGHTS OUT", "big")
@@ -595,6 +823,32 @@ func do_finisher() -> void:
 	kv += kd * 5.0
 	set_state("down")
 	Fight.callout("LIGHTS OUT" if practice else "REMEMBER THE NAME", "big")
+
+
+## Boss items that get knocked off during the fight (def.fly_off, EnemyDefs.BOSSES). Each entry:
+##   { item = "face/visor", on = "hp" | "break" | "finisher", at = health share of the current mark (hp) or a count }
+## "hp" fires on the hit that takes him to that share or lower, "break" on the nth posture break, "finisher" on the
+## nth finisher. The piece flies off as a RigidBody3D (BossBody.knock_off) and the body under it shows.
+func _fly_off_check(kind: String) -> void:
+	if boss_body == null:
+		return
+	for ev: Dictionary in def.get("fly_off", []):
+		if ev.on != kind or _fly_done.has(ev.item) or not boss_body.wears(ev.item):
+			continue
+		var due := false
+		match kind:
+			"hp": due = hp / hp_max <= float(ev.at)
+			"break": due = _breaks >= int(ev.at)
+			"finisher": due = _finishers >= int(ev.at)
+		if not due:
+			continue
+		_fly_done[ev.item] = true
+		var away := global_position - (Fight.player.global_position if Fight.player else global_position + Vector3.BACK)
+		away.y = 0.0
+		away = away.normalized()
+		var side := away.cross(Vector3.UP) * (hit_dir if hit_dir != 0.0 else randf_range(-1.0, 1.0))
+		boss_body.knock_off(ev.item, away * randf_range(2.5, 4.0) + side * 2.0 + Vector3.UP * randf_range(2.5, 4.0))
+		Fight.readout("%s · KNOCKED OFF" % boss_body.item_name(ev.item).to_upper(), "good")
 
 
 ## Prototype killEnemy(e, dir, force): the enemy is knocked out and flies (force 12 = finisher). It stays down.
@@ -695,6 +949,7 @@ func kill(dir: Vector3, force: float, gore_part := "") -> void:
 	if state == "dead":
 		return
 	Fight.drop_pending(self)
+	release()
 	combo = []
 	atk = {}
 	guarding = false
@@ -708,10 +963,25 @@ func kill(dir: Vector3, force: float, gore_part := "") -> void:
 	spin = randf_range(-5.0, 5.0)
 	flash_t = Fight.now
 	Fight.play("crash", [0.3])
-	Fight.enemy_killed.emit(self, Vector3(dir.x, 0.0, dir.z))      # Loot listens: cash and stim drops
+	aim = {}
+	if Fight.combat and Fight.combat.grabbed == self:
+		Fight.combat.grabbed = null
+	if not is_boss:
+		Fight.stats["kills"] = int(Fight.stats.get("kills", 0)) + 1
+	Fight.enemy_killed.emit(self, Vector3(dir.x, 0.0, dir.z))      # Loot listens: cash, stims and dropped weapons
 	_update_damage_look()
-	if gore_part != "" and body:
+	if gore_part == "" and decap_next:
+		gore_part = "head"
+	elif gore_part == "" and forearm_next != "":
+		gore_part = forearm_next
+	if gore_part != "" and body and GameData.cfg_get("gore"):
 		body.dismember(gore_part, Vector3(dir.x, 0.0, dir.z).normalized() * force * 0.5 + Vector3.UP * 3.0)
+		Fight.play("gore", [Fight.pan_for(self)])
+		if gore_part == "head":
+			Fight.play("gore", [Fight.pan_for(self)])
+			Fight.callout("HEAD OFF", "big")
+			if Fight.dist_to(self) < 3.0:
+				Fight.screen_splat.emit(0.6)
 
 
 ## Prototype updateDead(): fly, spin, land, slide; a fast body hitting a wall stops dead.
@@ -726,10 +996,17 @@ func _update_dead(dt: float) -> void:
 			vy = 0.0
 			landed = true
 			Fight.play("hit", [true, Fight.pan_for(self)])
+			if Fight.gore:
+				Fight.gore.floor_splat(global_position.x, global_position.z, 1.3 if is_boss else 0.9)
+				Fight.gore.pool(global_position.x, global_position.z, 1.6 if is_boss else 1.1)
 	else:
 		kv *= exp(-dt * 5.0)
 	var pushed := Fight.collide(pos, 0.4)
 	if pushed.distance_to(pos) > 0.0001 and kv.length() > 4.0:
+		var n := pushed - pos
+		n.y = 0.0
+		if Fight.gore and n.length() > 0.0001:
+			Fight.gore.wall_splat(Vector3(pushed.x, 0.9, pushed.z) - n.normalized() * 0.42, n.normalized(), 0.8)
 		kv *= 0.2
 	global_position = Vector3(pushed.x, 0.0, pushed.z)
 
@@ -753,6 +1030,8 @@ func _pose(dt: float) -> void:
 		var gy: float = EH[guard_h] + 0.03
 		L.t = Vector3(0.1, gy, 0.36)
 		R.t = Vector3(-0.1, gy, 0.36)
+	if _pose_gunner(L, R):
+		ks = 12.0
 	var a := atk
 	if not a.is_empty() and state in ["windup", "strike"]:
 		var s := 1.0 if a.hand == "L" else -1.0
@@ -818,9 +1097,26 @@ func _pose(dt: float) -> void:
 			L.t = Vector3(0.22, 0.08, 0.14)
 			R.t = Vector3(-0.22, 0.08, 0.14)
 			ks = 6.0
-		"down", "getup", "dead":
+		"down", "getup", "dead", "thrown":
 			L.t = Vector3(0.45, 0.3, 0.05)
 			R.t = Vector3(-0.45, 0.3, 0.05)
+		"grabbed":
+			L.t = Vector3(0.4, 0.5 + sin(now * 0.03) * 0.15, 0.15)
+			R.t = Vector3(-0.4, 0.5 + sin(now * 0.03 + 2.0) * 0.15, 0.15)
+			lean = -0.12
+			ks = 20.0
+		"cs":
+			if cs_pose.is_valid():
+				var o: Dictionary = cs_pose.call(self, (now - cs_t0) / 1000.0)
+				lean = o.get("lean", lean)
+				twist = o.get("twist", twist)
+				uy = o.get("uy", uy)
+				ks = o.get("ks", ks)
+				snap_h = o.get("snap", snap_h)
+				if o.has("L"): L.t = o.L
+				if o.has("R"): R.t = o.R
+				_cs_legs = o.get("legs", -99.0)
+				_cs_knees = o.get("knees", 0.0)
 	if now - hit_t < 220.0:
 		var q := 1.0 - (now - hit_t) / 220.0
 		lean -= 0.25 * q
@@ -834,7 +1130,7 @@ func _pose(dt: float) -> void:
 			A.cur = A.t
 		else:
 			A.cur = (A.cur as Vector3).lerp(A.t, 1.0 - exp(-dt * ks))
-		if body:
+		if _sk:
 			continue                             # kit: _pose_kit places the IK targets
 		_solve_ik(A)
 		_set_seg(A.u, A.sh, A.elbow)
@@ -844,13 +1140,14 @@ func _pose(dt: float) -> void:
 	var spd := Vector2(vel.x, vel.z).length()
 	walk += dt * spd * 3.2
 	var sw := sin(walk) * 0.55 * minf(1.0, spd / 2.0)
-	if body:
-		_pose_kit(_upper.rotation.x, _upper.rotation.y, _upper.position.y, sw)
+	if _sk:
+		_pose_kit(_upper.rotation.x, _upper.rotation.y, _upper.position.y, sw, _cs_legs if state == "cs" else -99.0,
+				_cs_knees if state == "cs" else 0.0)
 	else:
 		_leg_l.rotation.x = sw
 		_leg_r.rotation.x = -sw
-	var fall_t := 1.0 if state in ["down", "dead"] else (1.0 - clampf(k / 450.0, 0.0, 1.0) if state == "getup" else 0.0)
-	fall = Fight.damp(fall, fall_t, 9.0, dt)
+	var fall_t := 1.0 if state in ["down", "dead", "thrown"] else (1.0 - clampf(k / 450.0, 0.0, 1.0) if state == "getup" else 0.0)
+	fall = Fight.damp(fall, fall_t, 20.0 if state == "thrown" else 9.0, dt)
 	_vis.rotation = Vector3(-fall * PI / 2.0, yaw, 0.0)
 	_vis.position.y = y + fall * 0.15
 	var fl := 0.9 if now - flash_t < 70.0 else (0.25 + 0.2 * sin(now * 0.02) if state == "broken" else 0.0)
@@ -896,3 +1193,427 @@ static func _ease_out_cubic(t: float) -> float:
 static func _bezier(p0: Vector3, p1: Vector3, p2: Vector3, t: float) -> Vector3:
 	var u := 1.0 - t
 	return p0 * (u * u) + p1 * (2.0 * u * t) + p2 * (t * t)
+
+
+
+# ───────────── guns (prototype gunnerThink / startAim / fireAt / disarm) ─────────────
+
+func _gunner_handles() -> bool:
+	return has_gun() and state in ["approach", "stalk", "aim", "gun_recover"]
+
+
+## Returns [move vector, turn rate].
+func _gunner_think(d: float, u: Vector3, _dt: float) -> Array:
+	var g: Dictionary = WeaponDefs.GUNS[gun]
+	var now := Fight.now
+	var k := now - st
+	var mv := Vector3.ZERO
+	var turn := 6.0
+	match state:
+		"approach", "stalk":
+			var sp: float = float(def.speed) * 0.8
+			var s := -1.0 if d < g.band[0] else (1.0 if d > g.band[1] else 0.0)
+			mv = u * s * sp
+			if now > strafe_swap:
+				strafe_dir = [-1, 1, 0].pick_random()
+				strafe_swap = now + randf_range(900.0, 2000.0)
+			mv += Vector3(-u.z, 0.0, u.x) * strafe_dir * 1.1
+			if d < 1.9 and now > next_atk_t and not def.get("practice", false):
+				plan_attack()                        # too close: punches like a goon
+				return [Vector3.ZERO, 8.0]
+			if now > next_shot_t and d < g.max_range and Fight.aimers() < Fight.max_guns and Fight.combat and not Fight.combat.dead:
+				_start_aim()
+		"aim":
+			var p: float = k / aim.dur
+			turn = 7.0 if p < aim.lock_at else 0.0
+			if p >= aim.lock_at and not aim.locked:
+				aim.locked = true
+				aim.origin = muzzle_world()
+				var tgt: Vector3 = Fight.player.global_position + Vector3.UP * float(WeaponDefs.SHOT_H[aim.h])
+				aim.dir = (tgt - aim.origin).normalized()
+				Fight.play("lock", [Fight.pan_for(self)])
+			if k >= aim.dur:
+				_fire_at()
+		"gun_recover":
+			if k > 520.0:
+				set_state(idle_state())
+				next_shot_t = now + randf_range(1500.0, 2700.0) / float(GameData.cfg_get("enemy_speed"))
+	return [mv, turn]
+
+
+## Picks the shot's height (you are more likely to be shot where you are not guarding: a low stance draws head shots
+## you can duck by staying low) and starts the laser.
+func _start_aim() -> void:
+	var g: Dictionary = WeaponDefs.GUNS[gun]
+	var sg := gun == "shotgun"
+	var stc: int = Fight.combat.stance if Fight.combat else 1
+	var w: Array = [0.15, 0.45, 0.4] if stc == 2 else ([0.4, 0.45, 0.15] if stc == 0 else [0.34, 0.33, 0.33])
+	var r := randf()
+	var h := 0
+	while h < 2 and r > float(w[h]):
+		r -= float(w[h])
+		h += 1
+	if sg:
+		h = 1
+	aim = { h = h, sg = sg, dur = randf_range(g.aim[0], g.aim[1]) / float(GameData.cfg_get("enemy_speed")), lock_at = g.lock_at,
+			locked = false, origin = Vector3.ZERO, dir = Vector3.ZERO }
+	set_state("aim")
+	guarding = false
+	Fight.play("tell", [h, Fight.pan_for(self)])
+	Fight.play("laser", [aim.dur / 1000.0, Fight.pan_for(self)])
+
+
+## Prototype fireAt(e): the shot either misses (out of range, you stepped out of the laser, slipped, ducked a head
+## shot, hopped a leg shot) or hits. A dodge within 330 ms of the shot is a slow-mo "perfect" dodge.
+func _fire_at() -> void:
+	var g: Dictionary = WeaponDefs.GUNS[gun]
+	var pc = Fight.combat
+	var o: Vector3 = aim.origin if aim.locked else muzzle_world()
+	var P: Vector3 = Fight.player.global_position + Vector3.UP * float(WeaponDefs.SHOT_H[aim.h])
+	var dir: Vector3 = aim.dir if aim.locked else (P - o).normalized()
+	var t: float = maxf(0.0, (P - o).dot(dir))
+	var off: float = P.distance_to(o + dir * t)
+	var dist: float = o.distance_to(P)
+	var tol: float = g.tol * (0.7 if Fight.now < pc.rush_until else 1.0)
+	var how := ""
+	if pc.dead: how = "dead"
+	elif dist > g.max_range + 2.0: how = "range"
+	elif off > tol: how = "stepped out"
+	elif Fight.now < pc.iframes_until: how = "slip"
+	elif not aim.sg and aim.h == 0 and pc.stance == 2: how = "duck"
+	elif not aim.sg and aim.h == 2 and pc.stance == 0: how = "hop"
+	var perfect: bool = how != "" and how != "dead" and how != "range" and Fight.now - pc.last_evade_t < 330.0
+	var sg: bool = aim.sg
+	var h: int = aim.h
+	set_state("gun_recover")
+	aim = {}
+	gun_ammo -= 1
+	Fight.play("gun", [sg, Fight.pan_for(self)])
+	Fight.glitch(0.15)
+	Fight.sparks(o, Color("#ffe08a"), 6, 3.0, 2.0)
+	var end := o + dir * 22.0 if how != "" else P
+	Fight.tracer.emit(o, end)
+	if sg:
+		for i in 5:
+			Fight.tracer.emit(o, end + Vector3(randf_range(-1.2, 1.2), randf_range(-0.6, 0.6), randf_range(-1.2, 1.2)))
+	if how == "dead" or how == "range":
+		return
+	if how != "":
+		Fight.stats["dodges"] = int(Fight.stats.get("dodges", 0)) + 1
+		Fight.play("whiz", [Fight.pan_for(self)])
+		if perfect:
+			Fight.slowmo(0.35, 450.0)
+			Fight.callout("PERFECT DODGE", "parry")
+		Fight.readout("DODGED · %s%s" % [how, " · perfect timing" if perfect else ""], "good")
+		return
+	var why: String = "shotgun · SLIP (Shift) or get out of the spread" if sg else ["head shot · flick LOW to duck it",
+			"body shot · SLIP (Shift) or step out of the laser", "leg shot · flick HIGH to hop it"][h]
+	var dmg: float = 0.0 if def.get("practice", false) else float(g.dmg) * (clampf(1.4 - dist / 8.0, 0.3, 1.2) if sg else 1.0)
+	pc.take_bullet(dmg, why, sg)
+	if gun_ammo <= 0:                                # out of rounds: drops the gun and fights with fists
+		gun = ""
+		if body:
+			body.set_weapon("")
+
+
+## World position of the held gun's muzzle (falls back to the right hand).
+func muzzle_world() -> Vector3:
+	if body and body.weapon:
+		var m := body.weapon.find_child("*muzzle*", true, false) as Node3D
+		if m:
+			return m.global_position
+		return body.weapon.global_position
+	return marker_world(Vector3(-0.2, 0.62, 0.5))
+
+
+## Lose the weapon in hand (parry, grab). to_player: a parry hands a dropped gun straight to empty hands.
+func disarm(to_player: bool) -> void:
+	var id := gun if has_gun() else melee
+	if id == "":
+		return
+	var ammo := gun_ammo
+	gun = ""
+	melee = ""
+	aim = {}
+	if body:
+		body.set_weapon("")
+	var pc = Fight.combat
+	if to_player and pc and pc.weapon.is_empty():
+		pc.equip_weapon(id, ammo if WeaponDefs.is_gun(id) else -1, -1)
+	else:
+		Fight.weapon_dropped.emit(id, global_position + Vector3.UP * 1.0, ammo)
+	Fight.callout("DISARMED", "parry")
+
+
+## A bullet from the player (prototype gunHitEnemy): h = stance height (head ×3, body ×1, legs ×0.7, bosses ×0.45).
+func take_gunshot(dmg: float, h: int, shotgun: bool, d: float) -> void:
+	if state == "broken":
+		do_finisher()
+		return
+	var kd := global_position - Fight.player.global_position
+	kd.y = 0.0
+	kd = kd.normalized()
+	var m: float = [3.0, 1.0, 0.7][h] * (0.45 if is_boss else 1.0)
+	hp -= dmg * m
+	add_posture(dmg * (0.5 if is_boss else 0.8))
+	flash_t = Fight.now
+	hit_t = Fight.now
+	Fight.burst(Vector3(global_position.x, WeaponDefs.SHOT_H[h] * scale_f, global_position.z), kd, 20 if h == 0 else 12, 5.5 if shotgun else 3.5)
+	Fight.impact(Vector3(global_position.x, float(WeaponDefs.SHOT_H[h]) * scale_f, global_position.z), kd, "heavy" if shotgun else "light")
+	Fight.combo_add("SHOT")
+	kv += kd * (6.0 if shotgun else 2.0)
+	Fight.play("hit", [true, Fight.pan_for(self)])
+	Fight.play("gore", [Fight.pan_for(self)])
+	_fly_off_check("hp")
+	if not is_boss and not (def.get("armor", false) and not shotgun) and Fight.hittable(self):
+		Fight.drop_pending(self)
+		combo = []
+		atk = {}
+		aim = {}
+		release()
+		set_state("down" if (h == 2 or shotgun) else "stagger")
+		stagger_dur = 380.0
+	if h == 0 and not is_boss:
+		Fight.callout("HEADSHOT")
+	if hp <= 0.0:
+		if is_boss:
+			hp = 0.0
+			break_enemy()
+		else:
+			decap_next = (h == 0 and randf() < 0.5) or (shotgun and d < 3.4 and randf() < 0.65)
+			kill(kd, 11.0 if shotgun else 6.0)
+			if shotgun and d < 3.0:
+				Fight.screen_splat.emit(0.6)
+		return
+	_update_damage_look()
+	if posture >= posture_max:
+		break_enemy()
+
+
+# ───────────── grab / throw (prototype tryGrab / updateGrabbed / throwGrabbed / updateThrown / wallSplatHit) ─────────────
+
+func can_be_grabbed() -> bool:
+	return not is_boss and (def.get("grabbable", true) or state == "broken") and Fight.hittable(self)
+
+
+func grab_by_player() -> void:
+	Fight.drop_pending(self)
+	combo = []
+	atk = {}
+	aim = {}
+	release()
+	guarding = false
+	if has_gun() or melee != "":
+		disarm(false)
+	set_state("grabbed")
+	grab_t = Fight.now
+
+
+## Held in front of the player, low enough to see over (prototype: 1.05 m ahead, 0.32 m down). Breaks free after 3.5 s.
+func _update_grabbed() -> void:
+	var p := Fight.player
+	var f := Vector3(-sin(p.yaw), 0.0, -cos(p.yaw))
+	global_position = Vector3(p.global_position.x + f.x * 1.05, 0.0, p.global_position.z + f.z * 1.05)
+	yaw = atan2(f.x, f.z)
+	y = -0.32
+	inside = true
+	if Fight.now - grab_t > 3500.0:
+		y = 0.0
+		set_state("stagger")
+		stagger_dur = 250.0
+		kv = f * 3.0
+		if Fight.combat:
+			Fight.combat.grabbed = null
+			Fight.combat.flinch_until = Fight.now + 250.0
+		Fight.callout("BROKE FREE", "bad")
+
+
+## The player's human shield takes a hit meant for the player (prototype onShield).
+func shield_hit(dmg: float, from: Node3D) -> void:
+	hp -= dmg * 2.0
+	flash_t = Fight.now
+	Fight.play("hit", [true, 0.0])
+	Fight.hitstop(55.0)
+	Fight.shake(0.25)
+	Fight.callout("HUMAN SHIELD")
+	Fight.burst(global_position + Vector3.UP * 1.2, (global_position - from.global_position).normalized(), 8, 3.0)
+	if hp <= 0.0:
+		if Fight.combat:
+			Fight.combat.grabbed = null
+		y = 0.0
+		var f := Vector3(-sin(Fight.player.yaw), 0.0, -cos(Fight.player.yaw))
+		kill(f, 3.0)
+
+
+func throw_by_player(dir: Vector3) -> void:
+	set_state("thrown")
+	vel = Vector3.ZERO
+	kv = dir * 15.0
+	vy = 3.4
+	y = 0.3
+	spin = randf_range(4.0, 8.0) * [-1.0, 1.0].pick_random()
+	thrown_hits = []
+	_splatted = false
+
+
+func _update_thrown(dt: float) -> void:
+	var pos := global_position + kv * dt
+	y += vy * dt
+	vy -= 18.0 * dt
+	yaw += spin * dt
+	var speed := Vector2(kv.x, kv.z).length()
+	# bowling: a thrown goon knocks down the goons it hits (prototype "STRIKE!")
+	for o in Fight.enemies:
+		if o == self or not is_instance_valid(o) or o in thrown_hits or not Fight.hittable(o) or o.state == "down":
+			continue
+		var dd := Vector2(o.global_position.x - pos.x, o.global_position.z - pos.z).length()
+		if dd < 0.95 * o.scale_f:
+			thrown_hits.append(o)
+			o.hp -= 14.0
+			o.add_posture(28.0)
+			o.flash_t = Fight.now
+			o.kv += Vector3(kv.x, 0.0, kv.z) * 0.4
+			if not o.is_boss and not o.def.get("armor", false):
+				o.combo = []
+				o.atk = {}
+				o.aim = {}
+				o.release()
+				Fight.drop_pending(o)
+				o.set_state("down")
+			Fight.play("hit", [true, Fight.pan_for(o)])
+			Fight.hitstop(50.0)
+			Fight.shake(0.25)
+			Fight.callout("STRIKE!")
+			Fight.sparks(o.global_position + Vector3.UP * 1.1, Color("#f2ead8"), 8, 4.0)
+			Fight.impact(o.global_position + Vector3.UP * 1.2, Vector3(kv.x, 0.0, kv.z).normalized(), "heavy")
+			Fight.combo_add("STRIKE")
+			if o.hp <= 0.0 and not o.is_boss:
+				o.kill(Vector3(kv.x, 0.0, kv.z).normalized(), 6.0)
+			elif o.posture >= o.posture_max:
+				o.break_enemy()
+			kv *= 0.6
+	# environment kills (the fan): checked before walls, the fan sits in one
+	for hz in Fight.hazards:
+		if (hz.aabb as AABB).grow(0.35).has_point(Vector3(pos.x, 1.2, pos.z)):
+			_hazard_kill(hz, pos)
+			return
+	# crates / glass / boards break when a body goes through them
+	for b in Fight.breakables:
+		if is_instance_valid(b) and not b.broken and Vector2(b.global_position.x - pos.x, b.global_position.z - pos.z).length() < b.radius + 0.35:
+			b.smash(Vector3(kv.x, 0.0, kv.z).normalized())
+			kv *= 0.7
+	var pushed := Fight.collide(pos, 0.45)
+	if pushed.distance_to(pos) > 0.0001 and speed > 5.0 and not _splatted:
+		var n := pushed - pos
+		n.y = 0.0
+		global_position = Vector3(pushed.x, 0.0, pushed.z)
+		_wall_splat(n.normalized() if n.length() > 0.0001 else -Vector3(kv.x, 0.0, kv.z).normalized())
+		return
+	global_position = Vector3(pushed.x, 0.0, pushed.z)
+	if y <= 0.0:
+		y = 0.0
+		vy = 0.0
+		kv *= exp(-dt * 6.0)
+		if speed < 1.2:
+			if hp <= 0.0:
+				kill(Vector3.ZERO, 0.0)
+			else:
+				set_state("down")
+	inside = true
+
+
+## Prototype wallSplatHit(e, n): 45 damage, splat on the wall, the body drops.
+func _wall_splat(n: Vector3) -> void:
+	_splatted = true
+	hp -= 45.0
+	Fight.hitstop(110.0)
+	Fight.shake(0.6)
+	Fight.fov_kick += 2.0
+	Fight.play("splat", [Fight.pan_for(self)])
+	Fight.play("crash", [0.33])
+	if Fight.gore:
+		Fight.gore.wall_splat(global_position - n * 0.45 + Vector3.UP * randf_range(1.1, 1.6), n, 1.0)
+		Fight.gore.floor_splat(global_position.x, global_position.z, 0.7)
+	Fight.burst(global_position + Vector3.UP * 1.2, n, 14, 5.0)
+	Fight.impact(global_position - n * 0.35 + Vector3.UP * 1.3, n, "heavy")
+	Fight.combo_add("WALL SPLAT")
+	Fight.callout("WALL SPLAT")
+	Fight.stats["splats"] = int(Fight.stats.get("splats", 0)) + 1
+	kv = n * 1.5
+	vy = 0.0
+	y = maxf(y, 0.0)
+	if hp <= 0.0:
+		kill(n, 1.5)
+	else:
+		set_state("down")
+
+
+## Thrown into a hazard (L01: the exhaust fan). Instant kill, the head goes.
+func _hazard_kill(hz: Dictionary, at: Vector3) -> void:
+	global_position = Vector3(at.x, 0.0, at.z)
+	Fight.hitstop(140.0)
+	Fight.shake(0.9)
+	Fight.flash = 0.35
+	Fight.play("metal")
+	Fight.play("splat", [Fight.pan_for(self)])
+	Fight.play("gore", [Fight.pan_for(self)])
+	var c: Vector3 = (hz.aabb as AABB).get_center()
+	var out := Vector3(global_position.x - c.x, 0.0, global_position.z - c.z).normalized()
+	if out.length() < 0.5:
+		out = -Vector3(kv.x, 0.0, kv.z).normalized()
+	Fight.burst(Vector3(c.x, 1.3, c.z), out, 40, 6.0)
+	if Fight.gore:
+		Fight.gore.wall_splat(Vector3(c.x, 1.4, c.z), out, 1.4)
+		Fight.gore.floor_splat(global_position.x, global_position.z, 1.2)
+	Fight.callout(String(hz.get("callout", "FAN'D")), "big")
+	Fight.stats["env_kills"] = int(Fight.stats.get("env_kills", 0)) + 1
+	decap_next = true
+	hp = 0.0
+	kill(out, 3.0)
+
+
+
+## Gunner arms: the gun hand points at you (prototype poseGunner). Returns true when it drives the arms.
+func _pose_gunner(L: Dictionary, R: Dictionary) -> bool:
+	if not has_gun() or not (state in ["approach", "stalk", "aim", "gun_recover", "stagger"]):
+		return false
+	var A: Dictionary = _arms.R
+	if state in ["aim", "gun_recover"]:
+		var h: int = aim.get("h", 1)
+		var tyl: float = [0.70, 0.33, -0.32][h]
+		var gt := Vector3(0.0, tyl, maxf(2.0, dist / scale_f))
+		var gd := (gt - (A.sh as Vector3)).normalized()
+		R.t = (A.sh as Vector3) + gd * 0.78
+		if state == "gun_recover" and Fight.now - st < 160.0:
+			var q := 1.0 - (Fight.now - st) / 160.0
+			R.t += Vector3(0.0, 0.12 * q, -0.05 * q)
+		if gun == "shotgun":
+			L.t = (R.t as Vector3) + gd * 0.2 + Vector3(0.12, -0.04, 0.0)
+		else:
+			L.t = Vector3(0.2, 0.42, 0.25)
+	else:
+		R.t = Vector3(-0.22, 0.2, 0.28)
+		L.t = Vector3(0.18, 0.5, 0.25)
+	return true
+
+
+## Floating damage numbers (Dec 7): watches our health, so every source (punches, weapons, bullets, throws, bleed)
+## shows. Instant hits pop at once; bleed ticks add up and pop every 0.5 s.
+func _damage_numbers(now: float) -> void:
+	if _num_hp < 0.0:
+		_num_hp = hp
+		return
+	var d := _num_hp - hp
+	_num_hp = hp
+	if d > 0.0:
+		_num_acc += d
+	if _num_acc <= 0.0:
+		return
+	var instant := d >= 1.0
+	if instant or now - _num_t > 500.0 or state == "dead":
+		var at := last_hit_at if last_hit_at != Vector3.ZERO and now - hit_t < 200.0 else global_position + Vector3.UP * 1.5 * scale_f
+		var style := "kill" if hp <= 0.0 else ("big" if _num_acc >= 20.0 else "")
+		if _num_acc >= 0.5:
+			Fight.damage_shown.emit(at, _num_acc, style)
+		_num_acc = 0.0
+		_num_t = now

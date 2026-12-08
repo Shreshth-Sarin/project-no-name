@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SfxEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_event.gd" id="0"]
+[ext_resource type="AudioStream" path="res://audio/sfx/splat_1.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/splat_2.wav" id="2"]
+[ext_resource type="AudioStream" path="res://audio/sfx/splat_3.wav" id="3"]
+
+[resource]
+script = ExtResource("0")
+streams = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])
+pan_arg = 0
+music_duck = 0.40
+music_duck_ms = 300.0
+heat = 1.20

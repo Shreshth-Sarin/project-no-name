@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SfxEvent" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_event.gd" id="0"]
+[ext_resource type="AudioStream" path="res://audio/sfx/step_1.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/step_2.wav" id="2"]
+[ext_resource type="AudioStream" path="res://audio/sfx/step_3.wav" id="3"]
+[ext_resource type="AudioStream" path="res://audio/sfx/step_4.wav" id="4"]
+
+[resource]
+script = ExtResource("0")
+streams = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")])
+volume_db = -4.0
+pitch_spread = 0.120
+max_voices = 2
+cooldown_ms = 90.0

@@ -14,6 +14,7 @@ var fails := 0
 func _ready() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
+	main.go_spar()                # main opens on the title map; the arena is one call away
 	await _frames(20)
 	pc = Fight.combat
 	GameData.cfg["parry_kill"] = false

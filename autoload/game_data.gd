@@ -25,6 +25,7 @@ const DEFAULTS := {
 	"shake": 1.0,            # ×
 	"sens": 2.2,             # prototype: yaw rad per px = sens * 0.0011
 	"fov": 80.0,             # degrees, vertical (Three.js and Godot both use vertical FOV)
+	"master": 0.9,           # NOT in the prototype (Dec 7): master volume
 	"music": 0.7,
 	"sfx": 0.9,
 	"stance_mode": "flick",  # flick | wheel | pitch. No number keys (1/2/3 dropped 2026-12-01): stance comes from the mouse
@@ -40,6 +41,7 @@ const DEFAULTS := {
 	"parry_kill": true,      # NOT in the prototype (added 2026-12-03): parrying a goon (not a boss) plays the kill cinematic
 	"armor_parry": "height", # NOT in the prototype (2026-12-04): what a parry does to an armored goon (see SCHEMA)
 	"gore": true,            # dismemberment + blood (the brief flags gore against the store age rating)
+	"fullscreen": false,     # PC window (Dec 7)
 }
 
 ## Prototype SCHEMA: drives the tuning panel. Ranges/steps/hints copied as-is.
@@ -52,6 +54,7 @@ const SCHEMA := [
 	{ k = "shake", label = "Screen shake", min = 0, max = 2, step = 0.1, unit = "×", hint = "" },
 	{ k = "sens", label = "Mouse sensitivity", min = 0.4, max = 6, step = 0.1, unit = "", hint = "" },
 	{ k = "fov", label = "Field of view", min = 65, max = 105, step = 1, unit = "°", hint = "" },
+	{ k = "master", label = "Master volume", min = 0, max = 1, step = 0.05, unit = "", hint = "" },
 	{ k = "music", label = "Music", min = 0, max = 1, step = 0.05, unit = "", hint = "" },
 	{ k = "sfx", label = "SFX", min = 0, max = 1, step = 0.05, unit = "", hint = "" },
 	{ k = "stance_mode", label = "Stance input", options = [["flick", "Mouse flick up/down (For Honor style)"], ["wheel", "Scroll wheel, free look"], ["pitch", "Look height: aim at head / body / legs"]] },
@@ -61,9 +64,10 @@ const SCHEMA := [
 	{ k = "touch_sens", label = "Touch turn speed", min = 0.5, max = 4, step = 0.1, unit = "×", hint = "" },
 	{ k = "parry_cancel", label = "Guard cancels punch recovery", bool = true },
 	{ k = "soft_lock", label = "Duel soft-lock (camera drifts to boss)", bool = true },
-	{ k = "parry_kill", label = "Parry kills goons, cinematic (not in the prototype)", bool = true },
+	{ k = "parry_kill", label = "Third-person kill on goon finishers and the last goon's parry (not in the prototype)", bool = true },
 	{ k = "armor_parry", label = "Parrying an armored goon", options = [["height", "Breaks the armor at the attack's height; a parry at a bare height kills"], ["all", "First parry knocks all armor off, the next one kills"], ["piece", "Each parry knocks one piece off; kills once no armor is left"]] },
 	{ k = "gore", label = "Gore (dismemberment, blood)", bool = true },
+	{ k = "fullscreen", label = "Fullscreen (PC)", bool = true },
 	{ k = "timing", label = "Timing readout (ms early / late)", bool = true },
 	{ k = "stance_hud", label = "Stance / threat HUD under crosshair", bool = true },
 	{ k = "audio_tells", label = "Audio tell per attack height", bool = true },

@@ -19,7 +19,9 @@ const GRAVITY := 16.0
 const STIM_CHANCE := 0.22
 const STIM_POOL := ["shot", "patch", "patch", "rush", "iron"]
 const CASH_COLOR := Color("#7bd389")
+const WEAPON_SCALE := 1.0        ## weapons are modelled at real size
 const MESH := {
+	tape = "res://art/itm/NN_itm_tape.glb",
 	cash = "res://art/itm/NN_itm_cash.glb",
 	shot = "res://art/itm/NN_itm_stim_shot.glb",
 	patch = "res://art/itm/NN_itm_patch.glb",
@@ -36,6 +38,7 @@ var _beam_mats := {}
 
 func _ready() -> void:
 	Fight.enemy_killed.connect(_on_enemy_killed)
+	Fight.weapon_dropped.connect(func(id, at, ammo): drop("weapon", id, at, ammo))
 	for k in MESH:                    # load the item meshes now, not on the first drop mid-fight
 		_scene(k)
 
@@ -43,6 +46,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if Fight.enemy_killed.is_connected(_on_enemy_killed):
 		Fight.enemy_killed.disconnect(_on_enemy_killed)
+	for c in Fight.weapon_dropped.get_connections():
+		Fight.weapon_dropped.disconnect(c.callable)
 
 
 ## Prototype onEnemyKilled (loot part).
@@ -57,6 +62,12 @@ func _on_enemy_killed(e, _dir: Vector3) -> void:
 	var n := 3 if amt > 100 else (2 if amt > 40 else 1)
 	for i in n:
 		drop("cash", "", pos, roundi(float(amt) / n))
+	if e.gun != "":                                    # gunners drop their gun with what is left in it
+		drop("weapon", e.gun, pos, e.gun_ammo)
+		e.gun = ""
+	if e.melee != "":
+		drop("weapon", e.melee, pos, -1)
+		e.melee = ""
 	if e.is_boss:
 		drop("stim", PlayerCombat.STIM_IDS.pick_random(), pos)
 		drop("stim", PlayerCombat.STIM_IDS.pick_random(), pos)
@@ -64,19 +75,22 @@ func _on_enemy_killed(e, _dir: Vector3) -> void:
 		drop("stim", STIM_POOL.pick_random(), pos)
 
 
-## Spawns a pickup. kind "cash" (amount = dollars) or "stim" (id = shot / patch / rush / iron).
+## Spawns a pickup. kind "cash" (amount = dollars), "stim" (id = shot / patch / rush / iron), "weapon" (id from
+## WeaponDefs.WEAPONS; amount = rounds left in a gun, or durability for a melee weapon, -1 = full) or "tape".
 ## still = placed loot that hovers where it is (level fixed loot) instead of popping out.
 func drop(kind: String, id: String, pos: Vector3, amount := 0, still := false) -> Node3D:
-	var key := "cash" if kind == "cash" else id
+	var key := "cash" if kind == "cash" else ("tape" if kind == "tape" else id)
 	var node := Node3D.new()
 	node.name = "Pickup_" + key
-	var ps: PackedScene = _scene(key)
+	var ps: PackedScene = _scene(key) if kind != "weapon" else WeaponDefs.weapon_scene(id)
 	if ps:
 		var vis := ps.instantiate() as Node3D
-		vis.scale = Vector3.ONE * ITEM_SCALE
+		vis.scale = Vector3.ONE * (WEAPON_SCALE if kind == "weapon" else ITEM_SCALE)
 		vis.name = "Vis"
+		if kind == "weapon":
+			vis.rotation = Vector3(0.0, 0.0, PI * 0.5)        # lying on its side, spinning
 		node.add_child(vis)
-	var col: Color = CASH_COLOR if kind == "cash" else PlayerCombat.STIMS[id].color
+	var col: Color = CASH_COLOR if kind == "cash" else (Color("#ffd166") if kind == "tape" else (Color("#f2ead8") if kind == "weapon" else PlayerCombat.STIMS[id].color))
 	node.add_child(_beam(col))
 	add_child(node)
 	node.global_position = pos
@@ -154,8 +168,54 @@ func _process(delta: float) -> void:
 				n.global_position += to / d * minf(d, dt * CASH_PULL)
 			if d < CASH_PICK:
 				_collect_cash(it)
+		elif it.kind == "weapon":
+			if d < ITEM_PICK and it.still:
+				if c.weapon.is_empty() and c.grabbed == null:   # empty hands: picked up automatically
+					c.equip_weapon(it.id, it.amount if WeaponDefs.is_gun(it.id) else -1, it.amount if WeaponDefs.is_melee(it.id) else -1)
+					_remove(it)
+				elif Fight.now - _hint_full_t > 3000.0:
+					_hint_full_t = Fight.now
+					Fight.readout("hands full · F swaps · F again throws what you hold", "warn")
+		elif it.kind == "tape":
+			if d < ITEM_PICK:
+				_collect_tape(it)
 		elif d < ITEM_PICK:
 			_collect_stim(it)
+
+
+var _hint_full_t := -1e9
+
+
+## The nearest weapon on the floor within reach (prototype nearWeaponItem: 1.4 m), or {}.
+func near_weapon(pos: Vector3, reach := 1.4) -> Dictionary:
+	var best := {}
+	var bd := reach
+	for it in items:
+		if it.kind != "weapon" or not it.still or not is_instance_valid(it.node):
+			continue
+		var d := Vector2(it.node.global_position.x - pos.x, it.node.global_position.z - pos.z).length()
+		if d < bd:
+			bd = d
+			best = it
+	return best
+
+
+func take(it: Dictionary) -> void:
+	_remove(it)
+
+
+## The level's hidden tape (TAPE marker): saved, playable on the hideout tape player.
+func _collect_tape(it: Dictionary) -> void:
+	var tapes: Dictionary = GameData.save.get("tapes", {})
+	tapes[str(it.amount)] = true
+	GameData.save["tapes"] = tapes
+	GameData.save_soon()
+	Fight.callout("TAPE FOUND", "parry")
+	Fight.readout("a new tape for the hideout's tape player", "good")
+	Fight.picked_up.emit("+ TAPE", Color("#ffd166"))
+	Fight.play("pickup")
+	Fight.play("scratch")
+	_remove(it)
 
 
 func _collect_cash(it: Dictionary) -> void:

@@ -102,21 +102,50 @@ const ARMOR := {
 	bracers = { hp = 16.0, heights = [], guard = true }, bracers_tape = { hp = 10.0, heights = [], guard = true },
 }
 
-## Which goons each level sends. waves = the prototype's LEVELS waves, unchanged. New on top: upgrade = chance a goon
-## becomes an armored goon / a blocker becomes a riot goon; builds = weights for lean / standard / heavy (limited to
-## the builds the type's kit allows: bruisers are always heavy, blockers never lean).
+## The USA campaign (Dec 7, replaces the prototype's five retired levels). One new threat per level, so each level
+## teaches one thing (see claude/NN_Progression_Plan.md, option A). Per level:
+##   waves     areas A, B, C, then the boss court's crew (prototype wave format: type -> count)
+##   upgrade   chance a goon becomes an armored goon / a blocker a riot goon
+##   builds    weights for lean / standard / heavy (limited to the builds the type's kit allows)
+##   armed     chance a goon / blocker walks out holding a melee weapon (WeaponDefs.ENEMY_MELEE)
+##   max_alive goons on their feet at once, max_guns gunners aiming at once
+##   attackers planned attack-token cap per level (not wired yet: the Max attackers setting still decides)
+##   new       what the level introduces (first-encounter tip cards key off this)
+## L01 is the tutorial level: goons only, knives and bats, no guns, no katanas, no heavy builds.
 const LEVELS := [
-	{ name = "The Gully", waves = [{ goon = 3 }, { goon = 3, gunner = 1 }, { goon = 3, gunner = 1, shotgunner = 1 }],
-		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 4, standard = 5, heavy = 1 } },
-	{ name = "Corner Store Row", waves = [{ goon = 3, gunner = 1 }, { goon = 3, blocker = 2 }, { goon = 2, blocker = 1, gunner = 1, shotgunner = 1 }],
-		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 3, standard = 5, heavy = 2 } },
-	{ name = "Fire Escapes", waves = [{ goon = 3, blocker = 1, gunner = 1 }, { goon = 2, blocker = 2, bruiser = 1 }, { goon = 3, gunner = 2 }, { goon = 2, blocker = 2, bruiser = 1, shotgunner = 1 }],
-		upgrade = { goon = ["goon_armored", 0.2], blocker = ["riot", 0.0] }, builds = { lean = 3, standard = 4, heavy = 3 } },
-	{ name = "The Yards", waves = [{ goon = 3, blocker = 2, gunner = 1 }, { goon = 3, blocker = 2, bruiser = 1, shotgunner = 1 }, { goon = 3, blocker = 2, gunner = 2 }, { goon = 3, blocker = 2, bruiser = 1, shotgunner = 1 }],
-		upgrade = { goon = ["goon_armored", 0.3], blocker = ["riot", 0.15] }, builds = { lean = 2, standard = 4, heavy = 4 } },
-	{ name = "The Crown", waves = [{ goon = 4, blocker = 2, gunner = 1 }, { goon = 3, blocker = 3, bruiser = 1, shotgunner = 1 }, { goon = 3, blocker = 2, bruiser = 1, gunner = 2 }, { goon = 4, blocker = 3, shotgunner = 1 }, { goon = 3, blocker = 3, bruiser = 2, gunner = 1 }],
-		upgrade = { goon = ["goon_armored", 0.35], blocker = ["riot", 0.4] }, builds = { lean = 2, standard = 3, heavy = 5 } },
+	{ name = "Skid Row", new = ["goon", "knife", "bat"],
+		waves = [{ goon = 2 }, { goon = 3 }, { goon = 4 }, { goon = 3 }],
+		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 6, standard = 4, heavy = 0 },
+		armed = { knife = 0.15, bat = 0.12 }, max_alive = 3, max_guns = 0, attackers = 2 },
+	{ name = "Pier 52", new = ["blocker", "heavy build", "katana pickup"],
+		waves = [{ goon = 3 }, { goon = 2, blocker = 1 }, { goon = 3, blocker = 2 }, { goon = 2, blocker = 1 }],
+		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 4, standard = 5, heavy = 1 },
+		armed = { knife = 0.15, bat = 0.15 }, max_alive = 3, max_guns = 0, attackers = 2 },
+	{ name = "Chop Shop", new = ["gunner", "pistol", "rush stim"],
+		waves = [{ goon = 3, blocker = 1 }, { goon = 2, gunner = 1 }, { goon = 3, blocker = 1, gunner = 1 }, { goon = 2, blocker = 1 }],
+		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 3, standard = 5, heavy = 2 },
+		armed = { knife = 0.15, bat = 0.15, katana = 0.03 }, max_alive = 4, max_guns = 1, attackers = 2 },
+	{ name = "Corner Store", new = ["shotgunner", "shotgun"],
+		waves = [{ goon = 3, gunner = 1 }, { goon = 2, blocker = 1, shotgunner = 1 }, { goon = 3, blocker = 1, gunner = 1, shotgunner = 1 }, { goon = 2, blocker = 1 }],
+		upgrade = { goon = ["goon_armored", 0.0], blocker = ["riot", 0.0] }, builds = { lean = 3, standard = 4, heavy = 3 },
+		armed = { knife = 0.18, bat = 0.15, katana = 0.05 }, max_alive = 4, max_guns = 1, attackers = 2 },
+	{ name = "The El", new = ["bruiser", "armored goon", "iron stim"],
+		waves = [{ goon = 3, blocker = 1 }, { goon = 2, bruiser = 1 }, { goon = 3, blocker = 1, gunner = 1, bruiser = 1 }, { goon = 2, bruiser = 1 }],
+		upgrade = { goon = ["goon_armored", 0.25], blocker = ["riot", 0.0] }, builds = { lean = 2, standard = 4, heavy = 4 },
+		armed = { knife = 0.18, bat = 0.18, katana = 0.06 }, max_alive = 4, max_guns = 1, attackers = 2 },
+	{ name = "Rooftops", new = ["riot goon"],
+		waves = [{ goon = 3, blocker = 2, gunner = 1 }, { goon = 2, blocker = 2, shotgunner = 1, bruiser = 1 }, { goon = 3, blocker = 2, gunner = 2, bruiser = 1 }, { goon = 2, blocker = 2 }],
+		upgrade = { goon = ["goon_armored", 0.3], blocker = ["riot", 0.35] }, builds = { lean = 2, standard = 3, heavy = 5 },
+		armed = { knife = 0.2, bat = 0.2, katana = 0.08 }, max_alive = 5, max_guns = 2, attackers = 2 },
+	{ name = "The Hill", new = [],
+		waves = [{ goon = 4, blocker = 2, gunner = 1 }, { goon = 3, blocker = 3, bruiser = 1, shotgunner = 1 }, { goon = 3, blocker = 2, bruiser = 2, gunner = 2 }, { goon = 2, blocker = 2, bruiser = 1 }],
+		upgrade = { goon = ["goon_armored", 0.35], blocker = ["riot", 0.45] }, builds = { lean = 2, standard = 3, heavy = 5 },
+		armed = { knife = 0.22, bat = 0.2, katana = 0.1 }, max_alive = 5, max_guns = 2, attackers = 3 },
 ]
+
+
+static func level(level_number: int) -> Dictionary:
+	return LEVELS[clampi(level_number, 1, LEVELS.size()) - 1]
 
 
 ## A type's numbers with a build applied. Multipliers are relative to the type's native build (standard, or heavy
@@ -179,5 +208,35 @@ static func level_roll(level: int) -> Array:
 	var t := level_type(level, pool.pick_random())
 	return [t, level_build(level, t)]
 
+
+## Chance a goon / blocker walks out holding a melee weapon: LEVELS[].armed (Dec 7). Parry or grab them to take it.
+static func level_melee(level: int, type: String) -> String:
+	if not (type in ["goon", "blocker", "goon_armored", "riot"]):
+		return ""
+	var A: Dictionary = level(level).get("armed", {})
+	var r := randf()
+	for id in A:
+		if r < float(A[id]):
+			return id
+		r -= float(A[id])
+	return ""
+
+
+## Bosses with their own model, by level ("<country>_L<nn>"); merged over the level's boss numbers (level_alley.gd).
+## model = res path without extension: <model>.glb + <model>.json (base body + separate items, scripts/chr/boss_body.gd).
+## fly_off = items knocked off during the fight (Enemy._fly_off_check): on "hp" = the hit that leaves him at that share
+## of the current mark's health or lower, "break" = nth posture break, "finisher" = nth finisher. NOT in the prototype.
+const BOSSES := {
+	"usa_L01": {
+		model = "res://art/chr/NN_chr_boss_usa_L01_ronnie",
+		fly_off = [
+			{ item = "face/visor", on = "hp", at = 0.6 },          # shades fly off once he is hurt
+			{ item = "prop/megaphone", on = "break", at = 1 },     # drops the megaphone the first time his guard breaks
+			{ item = "teeth/grill", on = "finisher", at = 1 },     # first mark: the grill
+			{ item = "neck/r_chain", on = "finisher", at = 2 },    # second mark: chain and jacket, last phase in his tank top
+			{ item = "top/puffer", on = "finisher", at = 2 },
+		],
+	},
+}
 
 const SKINS := ["#e0ac69", "#c68642", "#8d5524", "#f1c27d", "#6b4226"]

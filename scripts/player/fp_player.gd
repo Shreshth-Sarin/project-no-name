@@ -69,9 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if free_look:
 			pitch = clampf(pitch - d.y * k, -PITCH_LIMIT, PITCH_LIMIT)
 			look_vy += d.y
-	elif event.is_action_pressed("pause"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # placeholder until the pause menu exists
-	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+			and not get_tree().paused:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_viewport().set_input_as_handled()
 

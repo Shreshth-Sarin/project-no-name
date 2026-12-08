@@ -16,6 +16,7 @@ var shots := OS.has_feature("pc") and DisplayServer.get_name() != "headless"
 func _ready() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
+	main.go_spar()                # main opens on the title map; the arena is one call away
 	await _frames(30)
 	pc = Fight.combat
 	fpa = Fight.player.get_node("FPArms")
@@ -57,6 +58,7 @@ func _ready() -> void:
 		await _frames(30)
 	# 4. parry / wrong height
 	for want_ok in [true, false]:
+		GameData.cfg["parry_kill"] = false     # a lone goon is "the last one standing": the parry would cut away and kill it
 		e.next_atk_t = Fight.now
 		var t0 := Fight.real_ms()
 		# wait for a parryable attack (heavy builds throw red unblockables, lean builds feint)

@@ -11,7 +11,10 @@ extends Node3D
 ## (LOOT_ markers) are placed, and you start with the prototype's kit (1 shot, 1 patch).
 ## Lights (Dec 5): door lamps also throw a spot down onto the street, string lights hang across every area,
 ## streetlights stand in the alleys and some of them flicker.
-## Prototype gaps (on purpose): no weapons or tape pickups, no fan kill box, crowd cards are static.
+## Dec 7: horde director (attack tokens, max_alive), weapons on the floor (layout LOOT_ markers), the hidden tape
+## behind the breach boards, breakable boards / glass, the exhaust-fan kill volume (throw a goon into it), blood
+## (GoreFX), armed goons (EnemyDefs.LEVELS armed), gunners (max_guns aiming at once), checkpoints, music.
+## Still static: the crowd cards.
 ## Scene: scenes/levels/usa_L01.tscn = this script on a Node3D (+ exported settings).
 
 signal finished(result: Dictionary)
@@ -21,8 +24,16 @@ signal finished(result: Dictionary)
 @export var level_number := 1
 @export var title := "SKID ROW"
 @export var subtitle := "LOS ANGELES · LEVEL 1"
-## Waves per area, prototype format. Default: the prototype's level 1 waves, the boss court adds Lil' Ronnie.
-@export var waves: Array[Dictionary] = [{ "goon": 2 }, { "goon": 3 }, { "goon": 3, "gunner": 1 }, { "goon": 2 }]
+## Waves per area, prototype format. Default: the prototype's level 1 waves; the boss court's wave is Lil' Ronnie's
+## crew (the goons listening to his speech, see boss_intro).
+## Empty = the level's waves from EnemyDefs.LEVELS (Dec 7).
+@export var waves: Array[Dictionary] = []
+## Boss intro (Dec 7): Ronnie on the car giving a speech to his crew; the cutscene plays when you walk into the court.
+@export var boss_intro := true
+## The prop the boss sits on (a module name in the layout's scenes).
+@export var boss_seat_module := "usa_car"
+## The level's music (MusicTrack): intensity loops + the boss drop. Audio plays it; the fight drives the intensity.
+@export_file("*.tres") var music_track := "res://data/audio/music/gully_rhodes.tres"
 @export var boss_name := "LIL' RONNIE"
 @export var boss_sub := "LOUD CORNER BOSS"
 ## Breakable crates added on top of the layout's own: (x, z, yaw degrees). Default = L01.
@@ -36,6 +47,13 @@ signal finished(result: Dictionary)
 @export var poles: Array[Vector4] = [Vector4(7.6, -6.0, 270, 0), Vector4(2.4, -23.6, 90, 1), Vector4(9.6, -34.6, 270, 0)]
 ## Layout lights that flicker (names in the level JSON).
 @export var flicker_lights: Array[String] = ["LIGHT_street_W"]
+## Most goons on the street at once (prototype LEVELS maxAlive: L1 3 ... L5 5). The rest wait behind the doors.
+@export var max_alive := -1               ## -1 = EnemyDefs.LEVELS[level].max_alive
+## Most gunners aiming at you at once (prototype LEVELS maxGuns).
+@export var max_guns := -1                ## -1 = EnemyDefs.LEVELS[level].max_guns
+## Checkpoint (Dec 7): the area to start in (app.gd sets it on a retry). Earlier areas start cleared, their gates
+## open. Starting in the boss court skips the boss intro (prototype: "back to the boss — no cutscene this time").
+@export var start_area := 0
 ## Stims you start the level with (prototype startLevel: 1 shot, 1 patch).
 @export var start_stims := { shot = 1, patch = 1, rush = 0, iron = 0 }
 
@@ -43,7 +61,7 @@ const PLAYER := "res://scenes/player/player.tscn"
 const LOOT := preload("res://scripts/world/loot.gd")
 const BREAKABLE := preload("res://scripts/world/breakable.gd")
 const W_PER_ENERGY := 40.0
-const SPAWN_GAP_S := 0.9
+const SPAWN_GAP_S := Vector2(0.5, 1.1)     ## prototype: next goon 500-1100 ms after the last one, if room
 const DOOR_SPOT := { energy = 4.0, range = 9.0, angle = 55.0, down = 1.4, color = Color(1.0, 0.8, 0.55) }
 const STRING_LIGHT := { energy = 1.3, range = 7.0, color = Color(1.0, 0.82, 0.55), y = 5.0 }
 const POLE_LIGHT := { energy = 6.0, range = 11.0, angle = 62.0, color = Color(1.0, 0.62, 0.3), head = 1.1, y = 4.8 }
@@ -60,6 +78,9 @@ var _areas: Array = []        # {name, rect, doors, wave, started, cleared, enem
 var _current := -1
 var _boss: Node3D
 var _over := false
+var checkpoint_area := 0       ## the last area you reached: a retry starts here
+var _intro                     ## boss_intro.gd (Ronnie's speech + cutscene), or null
+var _crew: Array = []
 var _spawn_t := 0.0
 var _loot                     # Loot (scripts/world/loot.gd; preloaded so it works before the class cache updates)
 var _flickers: Array = []     # { light, base, on, t, burst, bt, mesh, surf }
@@ -73,6 +94,23 @@ func _ready() -> void:
 	_loot = LOOT.new()
 	_loot.name = "Loot"
 	add_child(_loot)
+	var hd: Node = preload("res://scripts/combat/horde_director.gd").new()
+	hd.name = "HordeDirector"
+	add_child(hd)
+	var gfx: Node = preload("res://scripts/world/gore_fx.gd").new()
+	gfx.name = "GoreFX"
+	add_child(gfx)
+	add_child(preload("res://scripts/world/hit_fx.gd").new())   # impact / parry flashes (Dec 7)
+	var lvdef := EnemyDefs.level(level_number)
+	if waves.is_empty():
+		for w in lvdef.waves:
+			waves.append(w)
+	if max_alive < 0:
+		max_alive = int(lvdef.get("max_alive", 3))
+	if max_guns < 0:
+		max_guns = int(lvdef.get("max_guns", 1))
+	Fight.max_guns = max_guns
+	Fight.hazards.clear()
 	_build_env()
 	_build_geometry()
 	_build_lights()
@@ -90,6 +128,8 @@ func _ready() -> void:
 	_place_fixed_loot()
 	Fight.mode = "story"
 	Fight.new_stats()
+	_apply_checkpoint()
+	_setup_boss_scene()
 	_update_boxes()
 	if Fight.combat and Fight.combat.has_signal("died"):
 		Fight.combat.died.connect(_on_player_died)
@@ -98,12 +138,14 @@ func _ready() -> void:
 	if v:
 		v.set_grade(Color(g.sh), Color(g.hi), float(g.amt))
 	Fight.banner(title, subtitle)
+	Audio.music_play(music_track, 1)
 	_kit.free()
 
 
 func _exit_tree() -> void:
 	Fight.boxes.clear()
 	Fight.breakables.clear()
+	Fight.hazards.clear()
 	Fight.mode = "practice"
 
 
@@ -148,6 +190,10 @@ func _build_geometry() -> void:
 			n.queue_free()
 			_crate(s.module, _v(s.pos), float(s.get("rot_deg", 0.0)), props)
 			continue
+		if tag == "breakable":                       # boards over the breach, glass shopfronts: break, no loot
+			n.queue_free()
+			_crate(s.module, _v(s.pos), float(s.get("rot_deg", 0.0)), props, false)
+			continue
 		if tag.begins_with("gate_"):
 			if not _gates.has(tag): _gates[tag] = []
 			_gates[tag].append(n)
@@ -160,15 +206,18 @@ func _build_geometry() -> void:
 
 
 ## A kit prop you can punch apart (Breakable), dropping loot into _loot.
-func _crate(module: String, pos: Vector3, rot_deg: float, parent: Node3D) -> void:
+func _crate(module: String, pos: Vector3, rot_deg: float, parent: Node3D, loot := true) -> void:
 	var m := _module(module)
 	if m == null:
 		return
 	var b: Node3D = BREAKABLE.new()
-	b.name = "Crate"
+	b.name = "Crate" if loot else "Breakable_" + module
 	b.position = pos
 	b.rotation.y = deg_to_rad(rot_deg)
-	b.loot = _loot
+	b.loot = _loot if loot else null
+	if not loot:
+		b.radius = 1.1                                # a whole wall cell: reach it from anywhere in front
+		b.sound = "glass" if "glass" in module else "crash"
 	var vis := m.duplicate() as Node3D
 	vis.transform = Transform3D.IDENTITY
 	b.add_child(vis)
@@ -176,15 +225,23 @@ func _crate(module: String, pos: Vector3, rot_deg: float, parent: Node3D) -> voi
 	b.smashed.connect(func(_b): _update_boxes())
 
 
-## The layout's fixed loot markers that are stims (weapons are not ported yet).
+## The layout's fixed loot (LOOT_ markers: stims and weapons), the hidden tape and the hazards.
 func _place_fixed_loot() -> void:
 	for k in L.markers:
-		if not String(k).begins_with("LOOT_"):
-			continue
 		var m: Dictionary = L.markers[k]
-		var item: String = m.get("item", "")
-		if PlayerCombat.STIMS.has(item):
-			_loot.drop("stim", item, _v(m.pos) + Vector3.UP * 0.2, 0, true)
+		if String(k).begins_with("LOOT_"):
+			var item: String = m.get("item", "")
+			if PlayerCombat.STIMS.has(item):
+				_loot.drop("stim", item, _v(m.pos) + Vector3.UP * 0.2, 0, true)
+			elif WeaponDefs.WEAPONS.has(item):
+				_loot.drop("weapon", item, _v(m.pos) + Vector3.UP * 0.2, -1, true)
+		elif k == "TAPE" and not GameData.save.get("tapes", {}).has(str(level_number)):
+			_loot.drop("tape", "", _v(m.pos) + Vector3.UP * 0.1, level_number, true)
+		elif String(k).begins_with("HAZARD_") and m.has("kill_lo"):
+			var lo := _v(m.kill_lo)
+			var hi := _v(m.kill_hi)
+			var box := AABB(lo.min(hi), (hi - lo).abs())
+			Fight.hazards.append({ aabb = box, kind = String(k).trim_prefix("HAZARD_"), callout = "FAN'D" if "fan" in String(k) else "LIGHTS OUT" })
 
 
 func _build_lights() -> void:
@@ -364,14 +421,17 @@ func _process(delta: float) -> void:
 		var ar: Dictionary = _areas[i]
 		if i == 0 and L.markers.has("TRIGGER_A") and pp.y > _v(L.markers.TRIGGER_A.pos).z:
 			continue                                 # area A starts when you cross the trigger line
+		if ar.boss and _intro and pp.y > ar.rect.end.y - 1.8:
+			continue                                 # the court: one step past the gate, so it can shut behind you
 		if not ar.started and ar.rect.has_point(pp) and (i == 0 or _areas[i - 1].cleared):
 			_start_area(i)
 	if _current < 0:
 		return
 	var a: Dictionary = _areas[_current]
+	Fight.spawns_left = a.queue.size()             # "last goon standing" check for the parry cutaway
 	_spawn_t -= delta
-	if not a.queue.is_empty() and _spawn_t <= 0.0:
-		_spawn_t = SPAWN_GAP_S
+	if not a.queue.is_empty() and _spawn_t <= 0.0 and (a.queue[0] == "BOSS" or _alive(a) < max_alive):
+		_spawn_t = randf_range(SPAWN_GAP_S.x, SPAWN_GAP_S.y)
 		_spawn(a, a.queue.pop_front())
 	if a.queue.is_empty() and not a.cleared:
 		var alive := 0
@@ -382,11 +442,51 @@ func _process(delta: float) -> void:
 			_clear_area(_current)
 
 
+## Goons of this area still standing (the boss doesn't count toward max_alive).
+func _alive(a: Dictionary) -> int:
+	var n := 0
+	for e in a.enemies:
+		if is_instance_valid(e) and e.state != "dead" and not e.is_boss:
+			n += 1
+	return n
+
+
+## Retry from an area: earlier areas count as cleared, their gates are already up, you stand at the area's gate.
+func _apply_checkpoint() -> void:
+	checkpoint_area = clampi(start_area, 0, _areas.size() - 1)
+	if checkpoint_area == 0:
+		return
+	for i in checkpoint_area:
+		_areas[i].started = true
+		_areas[i].cleared = true
+		_open_gate("gate_%d" % (i + 1), true)
+	var g: Dictionary = L.markers.get("GATE_%d" % checkpoint_area, {})
+	if not g.is_empty():
+		player.global_position = _v(g.pos) + Vector3(0.0, 0.0, -1.6)
+		player.set_facing(0.0)
+	Fight.banner("AREA %d" % (checkpoint_area + 1) if checkpoint_area < _areas.size() - 1 else "ROUND TWO", "%s · %s" % [title, subtitle])
+
+
+func checkpoint_label() -> String:
+	return "the boss" if checkpoint_area >= _areas.size() - 1 else "area %d" % (checkpoint_area + 1)
+
+
 func _start_area(i: int) -> void:
 	var a: Dictionary = _areas[i]
 	a.started = true
 	_current = i
+	checkpoint_area = maxi(checkpoint_area, i)
 	_spawn_t = 0.4
+	if a.boss and _intro:                            # Ronnie and his crew are already here: roll the intro
+		a.enemies = [_boss] + _crew
+		_close_gate("gate_%d" % i)
+		if _intro._done:
+			_intro.release()
+			Audio.music_boss_drop()
+		else:
+			_intro.finished.connect(func(): Audio.music_boss_drop(), CONNECT_ONE_SHOT)
+			_intro.play()
+		return
 	for t in a.wave:
 		for n in int(a.wave[t]):
 			a.queue.append(t)
@@ -396,37 +496,104 @@ func _start_area(i: int) -> void:
 		Fight.banner(boss_name, boss_sub)
 
 
+func _boss_def() -> Dictionary:
+	var d: Dictionary = EnemyDefs.SPAR.duplicate(true)
+	d.erase("practice")
+	d.name = boss_name.capitalize()
+	d.sub = boss_sub
+	d.hp = 160.0
+	d.dmg = 13.0
+	d.marks = 3
+	d.speed = 2.9
+	d.body = "#e63946"
+	d.acc = "#ffd166"
+	d.merge(EnemyDefs.BOSSES.get("%s_L%02d" % [country, level_number], {}), true)   # own model + fly-off items, if built
+	return d
+
+
+## Ronnie on the car and his crew in front of him, in cutscene state, from the level's start (you can see them
+## through the last gate). A retry from the boss checkpoint puts them straight into the fight.
+func _setup_boss_scene() -> void:
+	if not boss_intro or _areas.is_empty():
+		return
+	var car := Transform3D()
+	var found := false
+	for sc in L.scenes:
+		if sc.module == boss_seat_module:
+			car = Transform3D(Basis(Vector3.UP, deg_to_rad(float(sc.get("rot_deg", 0.0)))), _v(sc.pos))
+			found = true
+			break
+	if not found:
+		return
+	_boss = Enemy.new()
+	_boss.setup(_boss_def(), true)
+	add_child(_boss)
+	_crew = []
+	var crew_n := int(waves[mini(_areas.size() - 1, waves.size() - 1)].get("goon", 3))
+	for i in crew_n:
+		var g := Enemy.new()
+		var t2 := EnemyDefs.level_type(level_number, "goon")
+		g.build_override = EnemyDefs.level_build(level_number, t2)
+		g.melee = EnemyDefs.level_melee(level_number, t2) if i == 1 else ""
+		g.horde = true
+		g.setup(EnemyDefs.BY_TYPE[t2], false)
+		add_child(g)
+		_crew.append(g)
+	_intro = preload("res://scripts/world/boss_intro.gd").new()
+	_intro.name = "BossIntro"
+	add_child(_intro)
+	_intro.setup(self, _boss, _crew, car)
+	if checkpoint_area >= _areas.size() - 1:        # retry at the boss: no intro this time
+		_intro.skip_to_fight()
+
+
 func _spawn(a: Dictionary, t: String) -> void:
 	var e := Enemy.new()
 	var at := Vector3.ZERO
 	if t == "BOSS":
-		var d: Dictionary = EnemyDefs.SPAR.duplicate(true)
-		d.erase("practice")
-		d.name = boss_name.capitalize()
-		d.sub = boss_sub
-		d.hp = 160.0
-		d.dmg = 13.0
-		d.marks = 3
-		d.speed = 2.9
-		d.body = "#e63946"
-		d.acc = "#ffd166"
-		e.setup(d, true)
+		e.setup(_boss_def(), true)
+		Audio.music_boss_drop()
 		at = _v(L.markers.BOSS_spot.pos)
 		_boss = e
 	else:
 		var t2 := EnemyDefs.level_type(level_number, t)
 		e.build_override = EnemyDefs.level_build(level_number, t2)
+		e.melee = EnemyDefs.level_melee(level_number, t2)
 		e.setup(EnemyDefs.BY_TYPE[t2], false)
+		e.horde = true
 		var doors: Array = a.doors
 		if doors.is_empty():
 			at = Vector3(a.rect.get_center().x, 0.0, a.rect.get_center().y)
 		else:
-			var d: Dictionary = doors[a.enemies.size() % doors.size()]
-			at = _v(d.get("entry", d.pos))
-			_swing_door(_v(d.pos))
+			var d: Dictionary = _pick_door(doors)
+			var dp := _v(d.pos)
+			var en := _v(d.get("entry", d.pos))
+			at = dp + (en - dp).normalized() * 0.55             # just inside the doorway, then walk out to the entry
+			e.entry = en
+			_swing_door(dp)
+			d["open_t"] = Fight.now
 	add_child(e)
 	e.global_position = Vector3(at.x, 0.0, at.z)
 	a.enemies.append(e)
+
+
+## Prototype spawnFromDoor(): prefer doors ahead of you, 2.5-15 m away, not the one that just opened.
+func _pick_door(doors: Array) -> Dictionary:
+	var best: Dictionary = doors[0]
+	var bs := -1e9
+	var pp: Vector3 = player.global_position
+	var fwd := Vector3(-sin(player.yaw), 0.0, -cos(player.yaw))
+	for d: Dictionary in doors:
+		var dp := _v(d.pos)
+		var to := dp - pp
+		to.y = 0.0
+		var dist := to.length()
+		var s := (2.0 if to.dot(fwd) > 0.0 else 0.0) + (2.0 if dist > 2.5 and dist < 15.0 else -3.0) \
+				+ (-2.5 if Fight.now - float(d.get("open_t", -1e9)) < 1200.0 else 0.0) + randf() * 1.5
+		if s > bs:
+			bs = s
+			best = d
+	return best
 
 
 func _clear_area(i: int) -> void:
@@ -440,14 +607,31 @@ func _clear_area(i: int) -> void:
 	_open_gate("gate_%d" % (i + 1))
 
 
-func _open_gate(tag: String) -> void:
+func _open_gate(tag: String, instant := false) -> void:
 	if _gate_open.get(tag, false):
 		return
 	_gate_open[tag] = true
 	for n in _gates.get(tag, []):
 		for cs in n.find_children("*", "CollisionShape3D", true, false):
 			(cs as CollisionShape3D).disabled = true
-		create_tween().tween_property(n, "position:y", n.position.y + 3.3, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		if instant:
+			n.position.y += 3.3
+		else:
+			create_tween().tween_property(n, "position:y", n.position.y + 3.3, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	if not instant:
+		Fight.play("gate")
+	_update_boxes()
+
+
+func _close_gate(tag: String) -> void:
+	if not _gate_open.get(tag, false):
+		return
+	_gate_open[tag] = false
+	for n in _gates.get(tag, []):
+		for cs in n.find_children("*", "CollisionShape3D", true, false):
+			(cs as CollisionShape3D).disabled = false
+		create_tween().tween_property(n, "position:y", n.position.y - 3.3, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	Fight.play("gate")
 	_update_boxes()
 
 
@@ -497,17 +681,22 @@ func _win() -> void:
 	_over = true
 	var old := GameData.record_win(country, level_number)
 	Fight.banner("%s CLEARED" % title, "THIS BLOCK IS YOURS")
-	await get_tree().create_timer(3.5, true, false, true).timeout
-	finished.emit({ country = country, level = level_number, won = true, old = old })
+	Audio.music_end_boss()
+	await get_tree().create_timer(3.5, false, false, true).timeout
+	finished.emit({ country = country, level = level_number, won = true, old = old,
+			title = "%s CLEARED" % title, sub = "%s IS DOWN · THIS BLOCK IS YOURS" % boss_name })
 
 
 func _on_player_died() -> void:
 	if _over:
 		return
 	_over = true
-	Fight.banner("KNOCKED OUT", "BACK TO THE MAP")
-	await get_tree().create_timer(3.0, true, false, true).timeout
-	finished.emit({ country = country, level = level_number, won = false })
+	Fight.slowmo(0.2, 1100.0)
+	Fight.play("die")
+	Audio.music_lowpass(160.0, 0.4)
+	await get_tree().create_timer(1.3, false, false, true).timeout
+	finished.emit({ country = country, level = level_number, won = false,
+			retry_label = "back to the boss — no intro this time" if checkpoint_area >= _areas.size() - 1 else "back to area %d" % (checkpoint_area + 1) })
 
 
 static func _v(a) -> Vector3:

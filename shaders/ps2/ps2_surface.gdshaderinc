@@ -9,9 +9,16 @@
 global uniform vec2 ps2_snap_grid;
 
 uniform vec4 albedo_color : source_color = vec4(1.0);
+// PS2_SMOOTH (defined by ps2_surface_smooth.gdshader): bilinear texture filtering for assets with lighting baked
+// into a painted atlas (bosses, Dec 6). Everything else keeps hard pixels.
+#ifdef PS2_SMOOTH
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
+#else
 uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable, hint_default_white;
+#endif
 uniform bool use_vertex_color = false;
 uniform float snap_amount : hint_range(0.0, 1.0, 0.05) = 1.0;   // per material: 0 = never wobbles
+uniform float self_lit : hint_range(0.0, 1.0, 0.05) = 0.0;      // share of the texture colour that glows by itself (baked-light assets in dark scenes)
 
 // Per mesh instance, set by code (PlayerBody): 1 = first-person arm ("viewmodel"). No vertex snapping (the
 // prototype never snapped its arms) and depth squeezed against the near plane, so the arms always draw in front of
@@ -52,5 +59,5 @@ void fragment() {
 	vec4 a = texture(albedo_tex, UV) * albedo_color;
 	if (use_vertex_color) a *= COLOR;
 	ALBEDO = a.rgb;
-	EMISSION = emission_color * texture(emission_tex, UV).rgb * emission_energy;
+	EMISSION = emission_color * texture(emission_tex, UV).rgb * emission_energy + a.rgb * self_lit;
 }

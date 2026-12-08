@@ -16,6 +16,9 @@ const BASE_SCALE := 0.93                         ## same as the player: eyes at 
 const WEAPONS := {
 	pistol = { scene = "res://art/wpn/NN_wpn_pistol.glb", socket = "SOCKET_grip_gun_R" },
 	shotgun = { scene = "res://art/wpn/NN_wpn_shotgun.glb", socket = "SOCKET_grip_R" },
+	knife = { scene = "res://art/wpn/NN_wpn_knife.glb", socket = "SOCKET_grip_R" },
+	bat = { scene = "res://art/wpn/NN_wpn_bat.glb", socket = "SOCKET_grip_R" },
+	katana = { scene = "res://art/wpn/NN_wpn_katana.glb", socket = "SOCKET_grip_R" },
 }
 
 var look: Dictionary = {}

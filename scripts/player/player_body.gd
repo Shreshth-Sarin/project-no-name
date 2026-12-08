@@ -6,6 +6,8 @@ extends Node3D
 ##  - First person: the camera sees only the arms (manifest rule "first_person": hands, forearms, and the top's
 ##    upperarm / sleeve / cuff). Every other mesh goes on render layer 2 ("Player body"), which the FP camera's
 ##    cull mask leaves out. Cutscene / finisher cameras keep layer 2 on and see the whole body.
+##  - The FP arm meshes go on render layer 3 ("Viewmodel", Dec 7) so a mirror camera can leave them out: the hideout
+##    mirror shows a MirrorDouble (scripts/render/mirror_double.gd) on layer 20 instead.
 ##  - The FP arm meshes are drawn as a "viewmodel" (ps2_viewmodel instance uniform in ps2_surface): no vertex snap,
 ##    depth pulled to the near plane, so fists never clip into walls or enemies. Off for third-person shots.
 ## Game only (not @tool): in the editor every outfit piece shows at once. Running it in the editor would write ~200
@@ -14,6 +16,7 @@ extends Node3D
 const KIT_JSON := "res://art/chr/NN_chr_player_kit.json"
 const BODY_LAYER := 2            # render layer 2 (bit value 2)
 const WORLD_LAYER := 1
+const VIEWMODEL_LAYER := 4       # render layer 3 (bit value 4): first-person arms and the held weapon
 const FP_ROLES := ["hand", "forearm", "upperarm", "sleeve", "sleeve_full", "cuff"]
 const CATEGORIES := ["hair", "top", "bottom", "shoes"]
 
@@ -85,7 +88,7 @@ func _apply_view() -> void:
 	for mi: MeshInstance3D in _meshes.values():
 		var role: String = mi.get_meta("extras", {}).get("nn_role", "")
 		var fp_part := first_person and role in FP_ROLES
-		mi.layers = WORLD_LAYER if (fp_part or not first_person) else BODY_LAYER
+		mi.layers = VIEWMODEL_LAYER if fp_part else (WORLD_LAYER if not first_person else BODY_LAYER)
 		mi.set_instance_shader_parameter(&"ps2_viewmodel", 1.0 if fp_part else 0.0)
 	_apply_arm_stretch()
 

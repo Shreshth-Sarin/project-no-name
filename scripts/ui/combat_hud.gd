@@ -3,8 +3,11 @@ extends Control
 ## The fight HUD, drawn crisp over the PS2 image. Port of index.html #hud + game.js updateHUD() / updateIndicators():
 ##   crosshair, stance rows with the threat marker, timing readout, callouts, banner, health / posture bars, boss bar,
 ##   practice stats, enemy attack markers (arrow = hook side, diamond = straight, red ring = unblockable),
-##   enemy guard bar, off-screen attack arrows, lock-on mark, hit flash and hurt vignette.
+##   enemy guard bar, off-screen attack arrows, lock-on mark, hit flash (the hurt vignette and screen blood: DamageOverlay).
 ##   Dec 5: cash counter with pickup pops (top right), stim slots with counts and keys (bottom right), buff timers.
+##   Dec 7: weapon in hand (name + rounds / durability), the F context prompt (GRAB / THROW / SWAP / FINISH),
+##   gunner lasers + "HEAD · DUCK ▼" labels with their aim timer, the stance row to dodge into, bullet tracers,
+##   blood on the screen, and comic pops over heads ("HUH?!", Fight.emote).
 ## Everything is drawn in _draw() — no child nodes — so the layout numbers below are the prototype's CSS pixels.
 ##
 ## Needs: a PS2View in the scene (group "ps2_view") for projecting 3D points to the screen.
@@ -22,10 +25,13 @@ var font: Font
 var _callout := { text = "", style = "", t0 = -1e9 }
 var _readout := { text = "", style = "", t0 = -1e9 }
 var _banner := { title = "", sub = "", t0 = -1e9 }
-var _hurt_tex: GradientTexture2D
 var _view: PS2View
 var _bars := 0.0               ## letterbox amount during a cinematic (0..1)
 var _pops: Array = []          ## { text, color, t0 } pickup pops under the cash counter
+var _tracers: Array = []       ## { a, b, t0 } (world points, real ms)
+var _emotes: Array = []        ## { who, text, style, t0 }
+var _sub := { text = "", t0 = 0.0 }
+var _nums: Array = []          ## floating damage numbers { at (world), amount, style, t0, dx }
 
 
 func _ready() -> void:
@@ -36,15 +42,14 @@ func _ready() -> void:
 	Fight.readout_shown.connect(func(t, s): _readout = { text = t, style = s, t0 = Fight.real_ms() })
 	Fight.banner_shown.connect(func(t, s): _banner = { title = t, sub = s, t0 = Fight.real_ms() })
 	Fight.picked_up.connect(func(t, col): _pops.append({ text = t, color = col, t0 = Fight.real_ms() }))
-	var g := Gradient.new()
-	g.set_color(0, Color(0, 0, 0, 0))
-	g.set_color(1, Color(0.78, 0, 0.08, 0.75))
-	g.add_point(0.45, Color(0, 0, 0, 0))
-	_hurt_tex = GradientTexture2D.new()
-	_hurt_tex.gradient = g
-	_hurt_tex.fill = GradientTexture2D.FILL_RADIAL
-	_hurt_tex.fill_from = Vector2(0.5, 0.5)
-	_hurt_tex.fill_to = Vector2(1.0, 1.0)
+	Fight.tracer.connect(func(a, b): _tracers.append({ a = a, b = b, t0 = Fight.real_ms() }))
+	Fight.damage_shown.connect(func(at, amt, st): _nums.append({ at = at, amount = amt, style = st, t0 = Fight.real_ms(),
+			dx = randf_range(-18.0, 18.0) }))
+	var dmg := DamageOverlay.new()                  # hit vignette + lens blood, drawn under the HUD (Dec 7)
+	dmg.name = "DamageOverlay"
+	add_child(dmg)
+	Fight.emote.connect(func(who, t, st): _emotes.append({ who = who, text = t, style = st, t0 = Fight.real_ms() }))
+	Fight.subtitle.connect(func(t): _sub = { text = t, t0 = Fight.real_ms() })
 
 
 func _process(_delta: float) -> void:
@@ -67,11 +72,19 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, sz.x, bh), Color.BLACK)
 		draw_rect(Rect2(0, sz.y - bh, sz.x, bh), Color.BLACK)
 		if Fight.cinematic:
+			_draw_emotes()
+			if _sub.text != "":                       # prototype subtitles: typewriter, 42 characters a second
+				var n := int((Fight.real_ms() - _sub.t0) / 1000.0 * 42.0)
+				_text_c(String(_sub.text).substr(0, n), Vector2(mid.x, sz.y - bh * 0.5 + 6.0), 20, PAPER, true)
 			_draw_callout(sz, mid)
 			if Fight.flash > 0.005:
 				draw_rect(Rect2(Vector2.ZERO, sz), Color(1, 1, 1, Fight.flash))
 			return
 	_draw_markers()
+	_draw_guns()
+	_draw_emotes()
+	_draw_numbers()
+	_draw_chain(c, mid)
 	# crosshair
 	draw_circle(mid, 3.5, Color(0, 0, 0, 0.55))
 	draw_circle(mid, 2.0, Color(1, 1, 1, 0.75))
@@ -85,6 +98,17 @@ func _draw() -> void:
 		if rem < best:
 			best = rem
 			th = e.atk
+	# a gunner aiming: the stance that dodges the shot glows (head shot -> LOW, leg shot -> HIGH)
+	var ev_row := -1
+	var gb := 1e9
+	var slip_hint := false
+	for e in Fight.enemies:
+		if is_instance_valid(e) and e.state == "aim" and not e.aim.is_empty():
+			var rem: float = e.st + e.aim.dur - now
+			if rem < gb:
+				gb = rem
+				ev_row = -1 if e.aim.sg else (2 if e.aim.h == 0 else (0 if e.aim.h == 2 else -1))
+				slip_hint = e.aim.sg or e.aim.h == 1
 	if GameData.cfg_get("stance_hud"):
 		for i in 3:
 			var r := Rect2(mid.x - 17.0, mid.y + 44.0 + i * 12.0, 34.0, 7.0)
@@ -93,6 +117,9 @@ func _draw() -> void:
 			var red: bool = threat and th.unblockable
 			if threat and me and not red:
 				draw_rect(r.grow(5.0), Color(GOOD, 0.35))
+			if i == ev_row:
+				draw_rect(r.grow(4.0), Color("#4cc9f0"), false, 2.0)
+				_text("◀ DODGE", Vector2(r.end.x + 16.0, r.get_center().y + 4.0), 11, Color("#4cc9f0"))
 			draw_rect(r, PAPER if me else Color(0, 0, 0, 0.25))
 			draw_rect(r, Color.WHITE if me else Color(1, 1, 1, 0.4), false, 1.5)
 			_text(["H", "M", "L"][i], Vector2(r.position.x - 12.0, r.get_center().y + 3.5), 9, Color(1, 1, 1, 0.6))
@@ -106,6 +133,12 @@ func _draw() -> void:
 		var a: float = 1.0 if rk < 1.3 else 1.0 - (rk - 1.3) / 0.25
 		var col: Color = { "good": GOOD, "warn": WARN, "bad": BAD_TXT }.get(_readout.style, PAPER)
 		_text_c(_readout.text, Vector2(mid.x, mid.y + 104.0), 13, Color(col, a), true)
+	if slip_hint:
+		_text_c("SLIP  (Shift)", Vector2(mid.x, mid.y + 92.0), 13, Color("#4cc9f0"), true)
+	# F context prompt (prototype touch context button, as a key hint here)
+	var ci: Array = c.context_info()
+	if int(ci[1]) > 0 and not c.dead and not (ci[0] == "THROW" and c.grabbed == null):
+		_text_c("F · %s" % ci[0], Vector2(mid.x, mid.y + 132.0), 14 if ci[1] == 1 else 18, GOOD if ci[1] == 2 else PAPER, true)
 	_draw_callout(sz, mid)
 	# health (bottom left) and posture (bottom centre, fills from the middle)
 	_text("HEALTH", Vector2(26, sz.y - 42), 11, Color(PAPER, 0.85))
@@ -159,12 +192,9 @@ func _draw() -> void:
 				Vector2(sz.x, cy + hh - 20), Vector2(0, cy + hh + 10)]), Color(0, 0, 0, a))
 		_text_c(_banner.title, Vector2(mid.x, cy + 8), 72, Color(PAPER, a))
 		_text_c(_banner.sub, Vector2(mid.x, cy + 36), 14, Color(GOOD, a))
-	# flash + hurt
+	# flash (the hurt vignette and lens blood are DamageOverlay, under the HUD)
 	if Fight.flash > 0.005:
 		draw_rect(Rect2(Vector2.ZERO, sz), Color(1, 1, 1, Fight.flash))
-	var hurt := maxf(Fight.hurt, (0.35 + 0.15 * sin(now * 0.008)) if c.hp < 35.0 else 0.0)
-	if hurt > 0.005:
-		draw_texture_rect(_hurt_tex, Rect2(Vector2.ZERO, sz), false, Color(1, 1, 1, hurt))
 
 
 ## Cash (top right) with pickup pops, stim slots (bottom right), buff timers (prototype #cash, #stims, buffs).
@@ -198,6 +228,18 @@ func _draw_items(c: PlayerCombat, sz: Vector2) -> void:
 		_text(str(n), r.position + Vector2(10, 18), 16, Color(PAPER, a))
 		_text(st.name, r.position + Vector2(10, 33), 10, Color(st.color, a))
 		_text_r(st.key, r.position + Vector2(w - 6, 15), 10, Color(PAPER, 0.6 * a))
+	# weapon in hand (prototype #weapon): name + rounds (●○) or durability (▮)
+	if not c.weapon.is_empty():
+		var W: Dictionary = WeaponDefs.WEAPONS[c.weapon.id]
+		var line: String = W.name + "  "
+		if W.kind == "gun":
+			line += "●".repeat(int(c.weapon.ammo)) + "○".repeat(maxi(0, int(W.ammo) - int(c.weapon.ammo)))
+		else:
+			line += "▮".repeat(maxi(0, int(c.weapon.dur)))
+		_text_r(line, Vector2(sz.x - 26, top - 30), 16, PAPER)
+		_text_r("F · THROW", Vector2(sz.x - 26, top - 14), 10, Color(PAPER, 0.55))
+	else:
+		_text_r("FISTS", Vector2(sz.x - 26, top - 22), 14, Color(PAPER, 0.6))
 	var buffs := []
 	if not c.stim.is_empty():
 		buffs.append("INJECTING…")
@@ -205,7 +247,7 @@ func _draw_items(c: PlayerCombat, sz: Vector2) -> void:
 	if now < c.rush_until: buffs.append("RUSH %ds" % ceili((c.rush_until - now) / 1000.0))
 	if now < c.iron_until: buffs.append("IRON %ds" % ceili((c.iron_until - now) / 1000.0))
 	if buffs.size() > 0:
-		_text_r(" · ".join(buffs), Vector2(sz.x - 26, top - 8), 12, GOOD)
+		_text_r(" · ".join(buffs), Vector2(sz.x - 26, top - 48), 12, GOOD)
 
 
 static func _thousands(n: int) -> String:
@@ -360,6 +402,141 @@ func _text_r(t: String, at: Vector2, fs: int, col: Color) -> void:
 
 func _boss() -> Node3D:
 	for e in Fight.enemies:
+		if is_instance_valid(e) and e.state == "cs":
+			continue
 		if is_instance_valid(e) and e.is_boss and e.state != "dead":
 			return e
 	return null
+
+
+
+## Gunner lasers (prototype updateGunVisuals) + the label over the gunner (prototype .gunLbl) + bullet tracers.
+func _draw_guns() -> void:
+	if _view == null:
+		return
+	var rn := Fight.real_ms()
+	var now := Fight.now
+	for e in Fight.enemies:
+		if not is_instance_valid(e) or e.state != "aim" or e.aim.is_empty():
+			continue
+		var a: Dictionary = e.aim
+		var o: Vector3 = e.muzzle_world()
+		var end: Vector3 = a.origin + a.dir * 25.0 if a.locked else Fight.player.global_position + Vector3.UP * WeaponDefs.SHOT_H[a.h]
+		var p := clampf((now - e.st) / a.dur, 0.0, 1.0)
+		var col := (Color.WHITE if sin(rn * 0.06) > 0.0 else HOT) if a.locked else HOT
+		_line3(o, end, Color(col, 0.45 + 0.5 * p), 6.0 if a.sg else 2.0)
+		var tp: Vector3 = e.global_position + Vector3(0, 2.35 * e.scale_f, 0)
+		if not _view.is_behind(tp):
+			var sp := _view.world_to_screen(tp)
+			var lbl: String = "SHOTGUN · SLIP ◀▶" if a.sg else ["HEAD · DUCK ▼", "BODY · SLIP ◀▶", "LEGS · HOP ▲"][a.h]
+			var w := 150.0
+			draw_rect(Rect2(sp.x - w * 0.5, sp.y - 22, w, 26), Color(0, 0, 0, 0.7))
+			_text_c(lbl, Vector2(sp.x, sp.y - 4), 13, HOT if a.locked else GOOD)
+			draw_rect(Rect2(sp.x - w * 0.5, sp.y + 4, w * (1.0 - p), 3), HOT)
+	for t in _tracers.duplicate():
+		var k: float = (rn - t.t0) / 90.0
+		if k >= 1.0:
+			_tracers.erase(t)
+			continue
+		_line3(t.a, t.b, Color("#ffe9a8", 1.0 - k), 2.0)
+
+
+## A world-space line drawn crisp on screen (clipped at the camera plane).
+func _line3(a: Vector3, b: Vector3, col: Color, w: float) -> void:
+	var cam := _view.view_camera()
+	if cam == null:
+		return
+	var ca := cam.global_transform.affine_inverse() * a
+	var cb := cam.global_transform.affine_inverse() * b
+	var near := -0.06
+	if ca.z > near and cb.z > near:
+		return
+	if ca.z > near:
+		ca = ca.lerp(cb, (ca.z - near) / (ca.z - cb.z))
+	elif cb.z > near:
+		cb = cb.lerp(ca, (cb.z - near) / (cb.z - ca.z))
+	var sa := _view.world_to_screen(cam.global_transform * ca)
+	var sb := _view.world_to_screen(cam.global_transform * cb)
+	draw_line(sa, sb, Color(0, 0, 0, col.a * 0.5), w + 2.0)
+	draw_line(sa, sb, col, w)
+
+
+## Comic pops over heads (Fight.emote): a spiky yellow burst with black lettering, pops in, holds, floats up.
+func _draw_emotes() -> void:
+	if _view == null:
+		return
+	var rn := Fight.real_ms()
+	for em in _emotes.duplicate():
+		var k: float = (rn - em.t0) / 1600.0
+		if k >= 1.0 or not is_instance_valid(em.who):
+			_emotes.erase(em)
+			continue
+		var top: Vector3 = em.who.global_position + Vector3(0, 2.25 * em.who.get("scale_f") if em.who.get("scale_f") else 2.25, 0)
+		if _view.is_behind(top):
+			continue
+		var sp := _view.world_to_screen(top) + Vector2(0, -30.0 - 18.0 * maxf(0.0, k - 0.75) / 0.25)
+		var pop := 1.0 + 0.6 * maxf(0.0, 1.0 - k / 0.08) - 0.25 * clampf((k - 0.04) / 0.08, 0.0, 1.0) * maxf(0.0, 1.0 - k / 0.12)
+		var a := 1.0 if k < 0.8 else 1.0 - (k - 0.8) / 0.2
+		var big: bool = em.style == "big"
+		var r := (58.0 if big else 34.0) * pop
+		var pts := PackedVector2Array()
+		var n := 14
+		for i in n * 2:
+			var ang := TAU * i / (n * 2) + 0.15
+			var rr := r * (1.0 if i % 2 == 0 else 0.68) * Vector2(1.35, 0.85).length() / 1.12
+			pts.append(sp + Vector2(cos(ang) * rr * 1.35, sin(ang) * rr * 0.85))
+		var shadow := PackedVector2Array()
+		for q in pts:
+			shadow.append(q + Vector2(5, 5))
+		draw_colored_polygon(shadow, Color(0, 0, 0, 0.8 * a))
+		draw_colored_polygon(pts, Color(GOOD if em.style != "bad" else HOT, a))
+		pts.append(pts[0])
+		draw_polyline(pts, Color(0, 0, 0, a), 3.0)
+		var fs := int((34 if big else 20) * pop)
+		_text_c(em.text, sp + Vector2(0, fs * 0.36), fs, Color(0.05, 0.03, 0.05, a))
+
+
+## Floating damage numbers (Dec 7): pop at the hit point, rise ~50 px and fade over 0.8 s. White = normal,
+## yellow = big (20+), red = the killing blow.
+func _draw_numbers() -> void:
+	if _view == null:
+		return
+	var t := Fight.real_ms()
+	_nums = _nums.filter(func(n): return t - n.t0 < 800.0)
+	for n in _nums:
+		var k: float = (t - n.t0) / 800.0
+		if _view.is_behind(n.at):
+			continue
+		var sp: Vector2 = _view.world_to_screen(n.at) + Vector2(n.dx, -12.0 - 50.0 * (1.0 - pow(1.0 - k, 2.0)))
+		var pop := 1.0 + 0.6 * maxf(0.0, 1.0 - k / 0.12)
+		var big: bool = n.style != ""
+		var fs := int((30.0 if big else 22.0) * pop)
+		var col: Color = HOT if n.style == "kill" else (GOOD if n.style == "big" else PAPER)
+		col.a = 1.0 - maxf(0.0, (k - 0.55) / 0.45)
+		var txt := str(roundi(n.amount))
+		for o in [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0, 2)]:
+			_text_c(txt, sp + o, fs, Color(0, 0, 0, col.a * 0.85))
+		_text_c(txt, sp, fs, col)
+
+
+## Combo counter (Dec 8, replaces the parry-only chain): right of the crosshair from the 2nd link on. Counts every
+## hit you land and every parry (Fight.combo), with what the last link was underneath and a bar draining over the
+## 3.5 s timeout. Pops on each increment; white → yellow at 10 → orange at 25. Getting hit wipes it.
+func _draw_chain(_c: PlayerCombat, mid: Vector2) -> void:
+	var left := Fight.COMBO_TIMEOUT - (Fight.now - Fight.combo_t)
+	if Fight.combo < 2 or left <= 0.0:
+		return
+	var at := mid + Vector2(74.0, -34.0)
+	var pop := 1.0 + 0.45 * maxf(0.0, 1.0 - (Fight.now - Fight.combo_t) / 140.0)
+	var fs := int(42.0 * pop)
+	var col := PAPER if Fight.combo < 10 else (GOOD if Fight.combo < 25 else Color("#ff7a1a"))
+	var a := clampf(left / 600.0, 0.0, 1.0)          # fades out over the last 0.6 s
+	col.a = a
+	var txt := "%d" % Fight.combo
+	_text(txt, at + Vector2(2, 2), fs, Color(0, 0, 0, 0.8 * a))
+	_text(txt, at, fs, col)
+	var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_text("COMBO", at + Vector2(w + 6.0, -14.0), 13, Color(PAPER, a))
+	_text(Fight.combo_last, at + Vector2(w + 6.0, 0.0), 11, Color(0.75, 0.72, 0.68, a))
+	draw_rect(Rect2(at + Vector2(0, 8), Vector2(110.0, 3.0)), Color(0, 0, 0, 0.5 * a))
+	draw_rect(Rect2(at + Vector2(0, 8), Vector2(110.0 * clampf(left / Fight.COMBO_TIMEOUT, 0.0, 1.0), 3.0)), col)

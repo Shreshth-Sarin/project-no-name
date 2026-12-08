@@ -30,6 +30,13 @@ const FIST_OFFSET := 0.054
 var _cur := { -1: Vector3.ZERO, 1: Vector3.ZERO }    ## fist centres, camera space (prototype A.cur)
 var _roll := { -1: 0.35, 1: -0.35 }
 var _syringe: Node3D                                 ## stim held in the left hand while injecting (prototype arms.syringe)
+## Dec 7: the weapon in hand (prototype refreshHeldMesh / orientHeldMelee / weaponArms / weaponPose): a copy of the
+## weapon mesh in camera space at the right fist, its blade along the swing's blade direction; two-handed weapons
+## pull the left hand onto the grip; guns kick on each shot.
+var _held: Node3D
+var _held_id := ""
+var _bd := Vector3(0.0, 0.3, -1.0).normalized()       ## blade direction, camera space (prototype R.bd)
+var _w_roll := 0.0
 
 
 func _ready() -> void:
@@ -69,9 +76,35 @@ func _process(delta: float) -> void:
 		elif not a.is_empty():
 			target = base_pos(side, combat.stance, true)
 			roll = side * -1.1
+		# guns (prototype updateArms: GW): the right hand holds it out, the left supports a shotgun
+		if combat.is_gun() and a.is_empty() and combat.stim.is_empty():
+			var Y: float = STANCE_POS[combat.stance].y
+			var rk := maxf(0.0, 1.0 - (now - combat.recoil_t) / 140.0)
+			if side > 0:
+				target = Vector3(0.11, Y + 0.02 + rk * 0.05, -0.56 + rk * 0.09)
+				roll = -0.15
+			elif combat.weapon.id == "shotgun":
+				target = Vector3(0.0, Y - 0.03 + rk * 0.04, -0.6 + rk * 0.08)
+				roll = 0.4
+		# melee weapons: the weapon's own poses and swings (prototype weaponArms)
+		if combat.is_melee() and combat.stim.is_empty() and combat.grabbed == null and now - combat.throw_t >= 320.0:
+			var wr := _weapon_arms(side, a, target)
+			if not wr.is_empty():
+				target = wr[0]
+				roll = wr[1]
+				snap = wr[2]
 		if not combat.stim.is_empty():                # prototype stim pose: left hand brings the needle to the right forearm
 			target = Vector3(0.05, -0.2, -0.34) if side < 0 else Vector3(0.13, -0.27, -0.45)
 			roll = -0.9 if side < 0 else -1.4
+		if combat.grabbed != null:                    # holding someone: both hands out in front
+			target = Vector3(side * 0.21, -0.29, -0.6)
+			roll = side * -0.2
+			snap = false
+		if now - combat.throw_t < 320.0:              # the throw: both arms shove forward
+			var kk := (now - combat.throw_t) / 320.0
+			var w := sin(kk * PI)
+			target = Vector3(side * 0.2, -0.27 + 0.08 * w, -0.55 - 0.35 * w)
+			snap = true
 		if not combat.deflect.is_empty() and combat.deflect.hand == hk:
 			var k: float = (now - combat.deflect.t0) / 230.0
 			if k < 1.0:
@@ -92,8 +125,12 @@ func _process(delta: float) -> void:
 		_cur[side] = target if snap else (_cur[side] as Vector3).lerp(target, 1.0 - exp(-dt * 30.0))
 		_roll[side] = roll if snap else Fight.damp(_roll[side], roll, 25.0, dt)
 		snapped[side] = snap
-	_keep_fists_apart(snapped)
+	var two_hands: bool = (combat.is_melee() and WeaponDefs.MV[combat.weapon.id].get("two", false)) \
+			or (combat.is_gun() and combat.weapon.id == "shotgun") or combat.grabbed != null
+	if not two_hands:
+		_keep_fists_apart(snapped)
 	_show_syringe(not combat.stim.is_empty())
+	_update_held()
 	for side: int in [-1, 1]:
 		var marker := hand_l if side < 0 else hand_r
 		if marker:
@@ -192,3 +229,111 @@ static func _ease_in_out_sine(t: float) -> float:
 static func _bezier(p0: Vector3, p1: Vector3, p2: Vector3, t: float) -> Vector3:
 	var u := 1.0 - t
 	return p0 * (u * u) + p1 * (2.0 * u * t) + p2 * (t * t)
+
+
+
+# ───────────── weapons in hand ─────────────
+
+## Prototype weaponArms(A, s, a): right hand = the weapon pose; a two-handed weapon pulls the left hand onto the grip.
+## Returns [target, roll, snap] or [] (left hand of a one-handed weapon: unchanged).
+func _weapon_arms(side: int, a: Dictionary, _cur_target: Vector3) -> Array:
+	var M: Dictionary = WeaponDefs.MV[combat.weapon.id]
+	if side > 0:
+		var wp := _weapon_pose(a)
+		var swinging: bool = wp[2]
+		if swinging:
+			_bd = wp[1]
+		else:
+			_bd = _bd.lerp(wp[1], 0.3).normalized()
+		_w_roll = PI / 2.0 * float(a.get("q", 1)) if (not a.is_empty() and a.get("anim", "") in ["slash", "sweep", "iai"]) else 0.0
+		_r_target = wp[0]
+		return [wp[0], side * -0.6, swinging]
+	if M.get("two", false):
+		return [_r_target - _bd * float(M.get("grip", 0.1)), 0.6, true]
+	return []
+
+
+var _r_target := Vector3(0.16, -0.15, -0.46)
+
+
+## Prototype weaponPose(out, dir): idle / guard pose per stance, then the move's three keyframes.
+func _weapon_pose(a: Dictionary) -> Array:
+	var M: Dictionary = WeaponDefs.MV[combat.weapon.id]
+	var h := combat.stance
+	var yo: float = STANCE_POS[h].y - STANCE_POS[1].y
+	var out: Vector3
+	var dir: Vector3
+	if combat.is_guarding():
+		var g: Array = M.guard
+		out = Vector3(g[0], STANCE_POS[h].y + g[1], g[2])
+		dir = Vector3(g[3], g[4], g[5]).normalized()
+	else:
+		var idle: Array = M.idle[h]
+		out = Vector3(idle[0], idle[1], idle[2])
+		dir = Vector3(idle[3], idle[4], idle[5]).normalized()
+	if a.is_empty() or a.get("anim", "") == "":
+		return [out, dir, false]
+	var anim: String = a.anim
+	var K: Array = WeaponDefs.ANIMS["stab" if anim == "shank" else anim]
+	var pk: Array = combat.act_phase(a)
+	var ph: int = pk[0]
+	var k: float = pk[1]
+	var tilt: float = [0.1, 0.0, -0.06][a.height] if anim in ["slash", "sweep"] else 0.0
+	var q := int(a.get("q", 1))
+	var kp := []
+	var kd := []
+	for i in 3:
+		var arr: Array = K[i]
+		var y: float = yo + (tilt if i == 0 else (-tilt if i == 2 else 0.0))
+		var px: float = -float(arr[0]) * (0.8 if float(arr[0]) > 0.0 else 1.0) if q < 0 else float(arr[0])
+		kp.append(Vector3(px, float(arr[1]) + y, float(arr[2])))
+		kd.append(Vector3(float(arr[3]) * q, float(arr[4]), float(arr[5])).normalized())
+	match ph:
+		PlayerCombat.Phase.WINDUP:
+			var e := _ease_out_cubic(k)
+			out = out.lerp(kp[0], e)
+			dir = dir.lerp(kd[0], e).normalized()
+		PlayerCombat.Phase.ACTIVE:
+			if anim == "shank":
+				var w := absf(sin(k * PI * 3.0))
+				out = (kp[0] as Vector3).lerp(kp[2], w)
+				dir = kd[1]
+			else:
+				var e := _ease_out_cubic(k)
+				out = _bezier(kp[0], kp[1], kp[2], e)
+				dir = ((kd[0] as Vector3).lerp(kd[1], e * 2.0) if e < 0.5 else (kd[1] as Vector3).lerp(kd[2], e * 2.0 - 1.0)).normalized()
+		PlayerCombat.Phase.RECOVERY:
+			var e := _ease_in_out_sine(minf(k, 1.0))
+			var end: Vector3 = kp[0] if anim == "shank" else kp[2]
+			var ed: Vector3 = kd[1] if anim == "shank" else kd[2]
+			out = end.lerp(out, e)
+			dir = ed.lerp(dir, e).normalized()
+	return [out, dir, ph == PlayerCombat.Phase.WINDUP or ph == PlayerCombat.Phase.ACTIVE]
+
+
+## The weapon mesh in hand: built when the weapon changes, placed at the right fist every frame.
+func _update_held() -> void:
+	var id: String = combat.weapon.get("id", "")
+	if id != _held_id:
+		_held_id = id
+		if _held:
+			_held.queue_free()
+			_held = null
+		var ps := WeaponDefs.weapon_scene(id) if id != "" else null
+		if ps and arm_group:
+			_held = ps.instantiate()
+			arm_group.add_child(_held)
+			for mi: MeshInstance3D in _held.find_children("*", "MeshInstance3D", true, false):
+				mi.set_instance_shader_parameter(&"ps2_viewmodel", 1.0)   # drawn like the arms: no clipping, no wobble
+				mi.layers = PlayerBody.VIEWMODEL_LAYER                    # and, like them, left out of mirrors
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _held == null:
+		return
+	_held.visible = combat.grabbed == null and combat.stim.is_empty()
+	var at: Vector3 = _cur[1]
+	if combat.is_gun():
+		_held.transform = Transform3D(Basis.looking_at(Vector3.BACK, Vector3.UP), at + Vector3(0.0, 0.01, -0.02))
+	else:
+		var b := Basis.looking_at(-_bd, Vector3.UP if absf(_bd.y) < 0.95 else Vector3.BACK)
+		b = Basis(_bd, _w_roll) * b
+		_held.transform = Transform3D(b, at)

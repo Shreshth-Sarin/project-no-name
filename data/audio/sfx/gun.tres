@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SfxEvent" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_event.gd" id="0"]
+[ext_resource type="AudioStream" path="res://audio/sfx/gun_pistol_1.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/gun_pistol_2.wav" id="2"]
+[ext_resource type="AudioStream" path="res://audio/sfx/gun_pistol_3.wav" id="3"]
+[ext_resource type="AudioStream" path="res://audio/sfx/gun_shotgun_1.wav" id="4"]
+[ext_resource type="AudioStream" path="res://audio/sfx/gun_shotgun_2.wav" id="5"]
+
+[resource]
+script = ExtResource("0")
+variants = {"pistol": [ExtResource("1"), ExtResource("2"), ExtResource("3")], "shotgun": [ExtResource("4"), ExtResource("5")]}
+variant_arg = 0
+variant_map = {"true": "shotgun", "false": "pistol"}
+pan_arg = 1
+pitch_spread = 0.040

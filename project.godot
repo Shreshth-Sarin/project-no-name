@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameData="*uid://b7c3l3seqitl2"
 Fight="*res://autoload/fight.gd"
+Audio="*res://autoload/audio.gd"
 
 [display]
 

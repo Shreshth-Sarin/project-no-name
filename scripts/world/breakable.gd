@@ -16,6 +16,8 @@ signal smashed(b: Node3D)
 @export var cash_range := Vector2(5, 20)
 @export var stim_chance := 0.35
 @export var stim_pool: Array[String] = ["shot", "patch", "patch"]
+## Sound when it breaks (an SFX event name): crates "crash", glass "glass".
+@export var sound := "crash"
 
 var broken := false
 var loot                       ## Loot node that receives the drops
@@ -47,7 +49,7 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 
 func smash(dir: Vector3) -> void:
 	broken = true
-	Fight.play("crash", [0.2])
+	Fight.play(sound, [0.2] if sound == "crash" else [Fight.pan_for(self)])
 	Fight.shake(0.25)
 	var mat: Material = null
 	for mi in find_children("*", "MeshInstance3D", true, false):

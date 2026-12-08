@@ -26,7 +26,7 @@
  },
  "base": {
   "collection": "NN_chr_boss_usa_L01_ronnie_base_body",
-  "tris": 1412,
+  "tris": 1444,
   "note": "tank top, boxers and socks are painted on",
   "meshes": {
    "NN_chr_boss_usa_L01_ronnie_body_head": {
@@ -282,14 +282,14 @@
    "name": "Megaphone",
    "category": "prop",
    "id": "megaphone",
-   "player_slot": "prop (left hand)",
+   "player_slot": "prop (left hip)",
    "detachable": true,
    "hides_body_roles": [],
-   "tris": 172,
+   "tris": 188,
    "collection": "NN_chr_boss_usa_L01_ronnie_prop_megaphone",
    "meshes": {
     "NN_chr_boss_usa_L01_ronnie_prop_megaphone": {
-     "bone": "hand.L",
+     "bone": "hips",
      "role": "prop"
     }
    }
@@ -307,8 +307,8 @@
   "prop/megaphone"
  ],
  "tris": {
-  "file_total": 3188,
-  "dressed_visible": 2160
+  "file_total": 3236,
+  "dressed_visible": 2208
  },
  "rules": {
   "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SfxEvent" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_event.gd" id="0"]
+[ext_resource type="AudioStream" path="res://audio/sfx/hurt_1.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/hurt_2.wav" id="2"]
+
+[resource]
+script = ExtResource("0")
+streams = Array[AudioStream]([ExtResource("1"), ExtResource("2")])
+pitch_spread = 0.040
+music_duck = 0.35
+music_duck_ms = 260.0

@@ -42,7 +42,7 @@ var partner := "Goon"
 ## what the type's kit allows (bruisers are always heavy, blockers never lean, gunners never heavy).
 @export_enum("Any", "Lean", "Standard", "Heavy") var build := "Any"
 ## Level used by "Level mix" (1-5).
-@export_range(1, 5) var mix_level := 3
+@export_range(1, 7) var mix_level := 3
 ## What a parry does to an armored goon, for comparing in Spar (not saved). "Setting" = use the saved game setting.
 @export_enum("Setting", "Height", "All", "Piece") var armor_parry := "Setting"
 
@@ -61,6 +61,11 @@ func _ready() -> void:
 		return
 	Fight.boxes = _rects.duplicate()
 	Fight.mode = "practice"
+	Fight.max_guns = 1
+	var gfx: Node = preload("res://scripts/world/gore_fx.gd").new()
+	gfx.name = "GoreFX"
+	add_child(gfx)
+	add_child(preload("res://scripts/world/hit_fx.gd").new())   # impact / parry flashes (Dec 7)
 	if armor_parry != "Setting":
 		GameData.cfg["armor_parry"] = armor_parry.to_lower()   # this session only (not saved)
 	Fight.new_stats()

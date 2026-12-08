@@ -13,6 +13,13 @@ signal sfx(name: String, args: Array)                 ## sound hook: no audio ye
 signal banner_shown(title: String, sub: String)       ## black band across the screen: "SPARRING", "LEVEL 1" ...
 signal enemy_killed(enemy, dir: Vector3)              ## an enemy went down for good (Loot drops cash / stims)
 signal picked_up(text: String, color: Color)          ## loot pickup pop for the HUD: "+$24", "+ PATCH"
+signal tracer(from: Vector3, to: Vector3)             ## a bullet line, drawn crisp over the PS2 image for 90 ms
+signal screen_splat(amount: float)                    ## blood on the screen (close kills, getting shot)
+signal emote(who: Node3D, text: String, style: String) ## a comic pop over someone's head ("HUH?!"), see CombatHUD
+signal weapon_changed(id: String)                     ## the player picked up / dropped / broke a weapon ("" = fists)
+signal weapon_dropped(id: String, at: Vector3, ammo: int) ## a weapon falls to the floor (Loot makes it a pickup)
+signal damage_shown(at: Vector3, amount: float, style: String)  ## floating damage number (Dec 7): "" | "big" | "kill"
+signal subtitle(text: String)                         ## cutscene line (typewriter, bottom of the letterbox); "" clears
 
 var now := 0.0                ## game time, ms
 var time_scale := 1.0         ## 0 during hitstop, < 1 during slow-mo
@@ -24,6 +31,7 @@ var fov_kick := 0.0
 var roll := 0.0
 var pitch_kick := 0.0
 var flash := 0.0
+var hitfx                          ## HitFX in the current scene (impact / parry flashes), or null
 var hurt := 0.0
 
 var _hitstop_until := 0.0
@@ -45,11 +53,21 @@ var mode := "practice"        ## "practice" = no damage to the player (Spar)
 var cinematic := false
 ## Extra time scale a cinematic sets (slow motion it controls itself, on top of hitstop / slowmo()).
 var cine_scale := 1.0
+var cine_target                    ## the enemy a cutaway is about; everyone else holds still while Fight.cinematic (Dec 7)
+var spawns_left := 0               ## enemies still to come in the current wave (level sets it; "last goon" = 0 and nobody else up)
 ## Arena walls and props as XZ rectangles (Rect2: x→world x, y→world z), for enemies, which move without physics
 ## (prototype colliders + collide()). The level fills this; the player uses real StaticBody3D walls.
 var boxes: Array[Rect2] = []
 ## Breakable props (Breakable nodes) that the player's punches hit like enemies.
 var breakables: Array = []
+## The level's HordeDirector (attack tokens) or null (Spar, hideout).
+var horde: Node = null
+## The level's GoreFX (blood, sparks, splats) or null.
+var gore: Node = null
+## Most gunners aiming at you at once (prototype level maxGuns; L1 1).
+var max_guns := 1
+## Environment kill volumes: { aabb: AABB, kind: "fan", name } (level fills it). Thrown goons die in them.
+var hazards: Array = []
 
 
 func _ready() -> void:
@@ -63,8 +81,34 @@ func real_ms() -> float:
 	return Time.get_ticks_usec() / 1000.0
 
 
+## Combo counter (Dec 8): +1 for every hit you land (punch, weapon, bullet, throw, wall splat, finisher) and every
+## parry. Getting hit breaks it; so does 3.5 s without adding to it (prototype chain timeout, G.multT 3500).
+const COMBO_TIMEOUT := 3500.0
+var combo := 0
+var combo_t := -1e9                  ## Fight.now of the last increment
+var combo_last := ""                 ## what the last increment was: "HIT" | "PARRY" | "KILL" ...
+
+
+func combo_add(why := "HIT") -> void:
+	if now - combo_t > COMBO_TIMEOUT:
+		combo = 0
+	combo += 1
+	combo_t = now
+	combo_last = why
+	if stats.has("max_combo"):
+		stats.max_combo = maxi(int(stats.max_combo), combo)
+
+
+func combo_break() -> void:
+	combo = 0
+	combo_t = -1e9
+
+
 func new_stats() -> void:
-	stats = { parries = 0, blocks = 0, hits = 0, slips = 0, offsets = [], early = [], wrong_height = 0, no_guard = 0, finishers = 0 }
+	combo_break()
+	stats = { parries = 0, blocks = 0, hits = 0, slips = 0, offsets = [], early = [], wrong_height = 0, no_guard = 0,
+			finishers = 0, kills = 0, throws = 0, splats = 0, dodges = 0, bullet_hits = 0, shots_fired = 0, cash = 0,
+			stims = 0, deaths = 0, max_combo = 0 }
 
 
 # ───────────── time ─────────────
@@ -94,6 +138,9 @@ func _process(_delta: float) -> void:
 	var rn := real_ms()
 	rdt = minf(50.0, rn - _last_real) / 1000.0
 	_last_real = rn
+	if get_tree().paused:                 # pause menu: the fight clock stops, nothing decays
+		time_scale = 0.0
+		return
 	var ts := 1.0
 	if rn < _hitstop_until:
 		ts = 0.0
@@ -207,6 +254,45 @@ func nearest_enemy(range_m: float) -> Node3D:
 	return best
 
 
+## Blood / sparks helpers that do nothing when there is no GoreFX in the scene.
+func burst(pos: Vector3, dir: Vector3, n: int, spd: float) -> void:
+	if gore: gore.burst(pos, dir, n, spd)
+
+
+## Hit flash (HitFX): kind "light" | "heavy" | "blade" | "blunt" | "block". Safe to call with no HitFX in the scene.
+func impact(pos: Vector3, dir: Vector3, kind := "light") -> void:
+	if hitfx and is_instance_valid(hitfx):
+		hitfx.impact(pos, dir, kind)
+
+
+func parry_fx(pos: Vector3, big := false) -> void:
+	if hitfx and is_instance_valid(hitfx):
+		hitfx.parry(pos, big)
+
+
+## Where an enemy's attack meets your guard: in front of your eyes, at the attack's height (prototype contactPoint).
+func contact_point(height: int) -> Vector3:
+	if player == null or not is_instance_valid(player):
+		return Vector3.ZERO
+	var cam: Camera3D = player.camera
+	var f := -cam.global_basis.z
+	f.y = 0.0
+	f = f.normalized() if f.length() > 0.01 else Vector3.FORWARD
+	return Vector3(cam.global_position.x, player.global_position.y, cam.global_position.z) + f * 0.62 + Vector3.UP * [1.55, 1.25, 0.95][clampi(height, 0, 2)]
+
+
+func sparks(pos: Vector3, color: Color, n: int, spd := 3.0, grav := 9.0) -> void:
+	if gore: gore.sparks(pos, color, n, spd, grav)
+
+
+func aimers() -> int:
+	var n := 0
+	for e in enemies:
+		if is_instance_valid(e) and e.state == "aim":
+			n += 1
+	return n
+
+
 func callout(text: String, style := "") -> void:
 	callout_shown.emit(text, style)
 
@@ -241,8 +327,8 @@ func _update_pending() -> void:
 		return
 	for i in range(pending.size() - 1, -1, -1):
 		var p: Dictionary = pending[i]
-		if not is_instance_valid(p.e) or p.e.state in ["dead", "grabbed", "thrown"]:
-			pending.remove_at(i)
+		if not is_instance_valid(p.e) or p.e.state in ["dead", "grabbed", "thrown"] or p.get("void", false):
+			pending.remove_at(i)              # void: cancelled by the mercy window after a hit (PlayerCombat._on_hit)
 			continue
 		if now < p.at:
 			continue
