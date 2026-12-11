@@ -20,6 +20,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1.5).timeout
 	var c: PlayerCombat = Fight.combat
 	print("FX hitfx=%s overlay=%s" % [Fight.hitfx != null, main.hud.get_node("CombatHUD/DamageOverlay") != null])
+	@warning_ignore("unused_variable")
 	var e: Node3D = Fight.enemies[0] if Fight.enemies.size() > 0 else null
 	var cam: Camera3D = Fight.player.camera
 	var front := cam.global_position - cam.global_basis.z * 2.0

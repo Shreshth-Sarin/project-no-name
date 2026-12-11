@@ -2,8 +2,14 @@
 class_name SparArena
 extends Node3D
 ## The Spar level: the prototype's practice arena (game.js buildArena(PALETTES[0]) + startPractice()).
-## 26 × 26 m yard, 4.2 m walls with a door gap and a short dead-end alley on each side, six dumpsters, wall lamps,
+## 26 × 26 m yard, 4.2 m walls with a door gap and a short dead-end alley on three sides, six dumpsters, wall lamps,
 ## fog, the practice colour grade, and the sparring partner (no damage, practice stats on screen).
+##
+## Prep room (Dec 10, not in the prototype): the +Z door leads to a 10 × 10 m room where you start. Every weapon
+## floats along the left wall and every stim along the right wall, each under its name. Walk into one to take it
+## (hands full: F swaps); a new one appears when you step away, so you can try everything as often as you like.
+## Walking through the door into the yard shows the "SPAR" pop-up and brings the partner in; going back to the room
+## sends the partner away.
 ## Geometry is built in code like the prototype (boxes), so it previews in the editor too (@tool). Swap in modelled
 ## art later; keep the box list as the collision for enemies (Fight.boxes).
 ##
@@ -29,6 +35,16 @@ const GRADE := [Color("#08131a"), Color("#d6f6ff"), 0.5]
 const PROPS := [[-8.0, -8.0, 2.3, 1.3], [8.5, 5.5, 1.3, 2.3], [-7.5, 7.5, 2.3, 1.3], [7.0, -8.5, 1.4, 1.4],
 		[-10.6, 0.8, 1.2, 1.2], [3.5, 10.6, 1.3, 1.3]]
 const SURFACE := preload("res://shaders/ps2/ps2_surface.gdshader")
+const ROOM_W := 5.0       ## prep room half width (m)
+const ROOM_L := 10.0      ## prep room length (m), from the yard wall's outer face
+const ROOM_Z0 := H + T    ## where the room starts (outer face of the yard wall)
+const RACK_Y := 1.05      ## height the rack items float at
+const RACK_WEAPONS := ["knife", "bat", "katana", "pistol", "shotgun"]
+const RACK_STIMS := ["shot", "patch", "rush", "iron"]
+const RACK_WEAPON_SCALE := 1.5
+const RACK_STIM_SCALE := 1.6
+const ROOM_WALL := Color("#3a3340")
+const RACK_RESPAWN_M := 1.7   ## a taken item comes back once you are this far from its spot
 
 ## Spawn an opponent when the level starts (off = empty arena for walking around).
 @export var spawn_partner := true
@@ -75,11 +91,15 @@ func _ready() -> void:
 	var p := get_node_or_null("Player") as FPPlayer
 	if p:
 		p.free_look = false
-		p.global_position = Vector3(0, 0, 4)
+		p.global_position = Vector3(0, 0, ROOM_Z0 + ROOM_L - 2.0)     # in the prep room, facing the door to the yard
 		p.set_facing(0.0)
-	if spawn_partner:
-		_spawn_partner(Vector3(0, 0, 1.6))
-	Fight.banner("SPARRING", "NO DAMAGE · READ THE HEIGHT · GUARD ON IMPACT")
+	_loot = Loot.new()
+	_loot.name = "Loot"                              # PlayerCombat finds it by this name (F = swap)
+	add_child(_loot)
+	if Fight.enemy_killed.is_connected(_loot._on_enemy_killed):
+		Fight.enemy_killed.disconnect(_loot._on_enemy_killed)      # sparring pays nothing: no cash or stim drops
+	_stock_racks()
+	Fight.banner("PREP ROOM", "WEAPONS LEFT · STIMS RIGHT · WALK INTO ONE TO TAKE IT · THE YARD IS AHEAD")
 
 
 ## Spar: when the partner is knocked out (parry kill), a fresh one walks in a few seconds later.
@@ -87,9 +107,87 @@ const RESPAWN_S := 3.0
 var _down_since := -1.0
 
 
-func _process(_delta: float) -> void:
-	if Engine.is_editor_hint() or not spawn_partner or Fight.cinematic:
+var _loot: Loot
+var _racks: Array = []        ## { kind, id, pos }
+var _in_yard := false
+
+
+## Where the rack items float: weapons along the left wall (-X), stims along the right wall (+X).
+static func rack_spots() -> Array:
+	var out := []
+	for i in RACK_WEAPONS.size():
+		out.append({ kind = "weapon", id = RACK_WEAPONS[i], pos = Vector3(-ROOM_W + 1.1, RACK_Y, ROOM_Z0 + 1.4 + i * 1.75) })
+	for i in RACK_STIMS.size():
+		out.append({ kind = "stim", id = RACK_STIMS[i], pos = Vector3(ROOM_W - 1.1, RACK_Y, ROOM_Z0 + 1.8 + i * 2.1) })
+	return out
+
+
+static func rack_name(spot: Dictionary) -> String:
+	return String(WeaponDefs.WEAPONS[spot.id].name) if spot.kind == "weapon" else String(PlayerCombat.STIMS[spot.id].name)
+
+
+func _stock_racks() -> void:
+	_racks = rack_spots()
+	for i in _racks.size():
+		_stock(i)
+
+
+func _stock(i: int) -> void:
+	var r: Dictionary = _racks[i]
+	_loot.drop(r.kind, r.id, r.pos, -1 if r.kind == "weapon" else 0, true)
+	var it: Dictionary = _loot.items[-1]
+	it["hover"] = RACK_Y
+	it["rack"] = i
+	var vis := (it.node as Node3D).get_node_or_null("Vis") as Node3D
+	if vis:
+		vis.scale *= RACK_WEAPON_SCALE if r.kind == "weapon" else RACK_STIM_SCALE     # bigger than life: reads in the low-res view
+
+
+## Taken rack items come back once the player has stepped away from the spot.
+func _restock() -> void:
+	var p := Fight.player as Node3D
+	if p == null or _loot == null:
 		return
+	var have := {}
+	for it in _loot.items:
+		if it.has("rack"):
+			have[it.rack] = true
+	for i in _racks.size():
+		if not have.has(i):
+			var d: Vector3 = p.global_position - _racks[i].pos
+			if Vector2(d.x, d.z).length() > RACK_RESPAWN_M:
+				_stock(i)
+
+
+## The door between the prep room and the yard: entering the yard = "SPAR" + the partner; back in the room = alone.
+func _door_check() -> void:
+	var p := Fight.player as Node3D
+	if p == null or Fight.cinematic:
+		return
+	var z := p.global_position.z
+	if not _in_yard and z < H - 0.4:
+		_in_yard = true
+		Fight.banner("SPAR", "NO DAMAGE · READ THE HEIGHT · GUARD ON IMPACT")
+		if spawn_partner and get_node_or_null("SparPartner") == null:
+			_spawn_partner(Vector3(0, 0, 1.6))
+	elif _in_yard and z > ROOM_Z0 + 0.4:
+		_in_yard = false
+		_down_since = -1.0
+		var e := get_node_or_null("SparPartner") as Enemy
+		if e:
+			Fight.pending.clear()
+			e.name = "SparPartnerGone"
+			e.queue_free()
+
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	_restock()
+	_door_check()
+	if not spawn_partner or Fight.cinematic or not _in_yard:
+		return
+	@warning_ignore("shadowed_variable")
 	var partner := get_node_or_null("SparPartner") as Enemy
 	if partner and partner.state == "dead":
 		if _down_since < 0.0:
@@ -235,9 +333,19 @@ func _build() -> void:
 		_box(D, H + T, z0, z1, WH, wm)
 		var c0 := -H - T - 8.0 if s < 0.0 else H + T
 		var c1 := c0 + 8.0
-		_box(-D - T, -D, c0, c1, WH, wm)
-		_box(D, D + T, c0, c1, WH, wm)
-		_box(-D, D, c0 - T if s < 0.0 else c1, c0 if s < 0.0 else c1 + T, WH, wm)
+		if s < 0.0:
+			_box(-D - T, -D, c0, c1, WH, wm)
+			_box(D, D + T, c0, c1, WH, wm)
+			_box(-D, D, c0 - T, c0, WH, wm)
+		else:                                        # +Z: the prep room instead of an alley
+			var r1 := ROOM_Z0 + ROOM_L
+			var rm := _mat(ROOM_WALL)
+			_box(-ROOM_W - T, -ROOM_W, ROOM_Z0, r1, WH, rm)
+			_box(ROOM_W, ROOM_W + T, ROOM_Z0, r1, WH, rm)
+			_box(-ROOM_W - T, ROOM_W + T, r1, r1 + T, WH, rm)
+			var plinth_m := _mat(PROP * Color(0.75, 0.75, 0.75))
+			for spot in rack_spots():                 # a plinth under every rack item
+				_box(spot.pos.x - 0.22, spot.pos.x + 0.22, spot.pos.z - 0.22, spot.pos.z + 0.22, 0.62, plinth_m)
 		var x0 := -H - T if s < 0.0 else H
 		var x1 := x0 + T
 		_box(x0, x1, -H, -D, WH, wm)
@@ -268,6 +376,58 @@ func _build() -> void:
 		mi.material_override = lamp_m
 		mi.position = Vector3(lp[0], 4.0, lp[1])
 		_built.add_child(mi)
+	_build_room_dressing(lamp_m)
+
+
+## Prep room: lamps, a floor line to the door, a sign per wall and a name over every rack spot.
+func _build_room_dressing(lamp_m: Material) -> void:
+	for x: float in [-ROOM_W + 0.3, ROOM_W - 0.3]:
+		for z: float in [ROOM_Z0 + 2.5, ROOM_Z0 + 7.5]:
+			var mi := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(0.25, 0.12, 0.8)
+			mi.mesh = bm
+			mi.material_override = lamp_m
+			mi.position = Vector3(x, 3.6, z)
+			_built.add_child(mi)
+	for z: float in [ROOM_Z0 + 2.6, ROOM_Z0 + 7.4]:      # the room is walled in: light it so the racks read
+		var ol := OmniLight3D.new()
+		ol.light_color = Color("#ffe9b0")
+		ol.light_energy = 1.6
+		ol.omni_range = 8.0
+		ol.shadow_enabled = false
+		ol.position = Vector3(0.0, 3.3, z)
+		_built.add_child(ol)
+	var sign_at := [[Vector3(-ROOM_W + 0.06, 2.75, ROOM_Z0 + ROOM_L * 0.5), PI * 0.5, "WEAPONS"],
+			[Vector3(ROOM_W - 0.06, 2.75, ROOM_Z0 + ROOM_L * 0.5), -PI * 0.5, "CONSUMABLES"],
+			[Vector3(0.0, 3.3, ROOM_Z0 + 0.06), 0.0, "SPAR"]]
+	for sg in sign_at:
+		var l := _label(sg[2], 0.55, LINE)
+		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		l.position = sg[0]
+		l.rotation.y = sg[1]
+		_built.add_child(l)
+	for spot in rack_spots():
+		var l := _label(rack_name(spot), 0.26, Color("#f2ead8") if spot.kind == "weapon" else PlayerCombat.STIMS[spot.id].color)
+		l.position = spot.pos + Vector3(0.0, 0.85, 0.0)
+		_built.add_child(l)
+
+
+## World text sized in metres (cap height), hard pixels, readable in the low-res view.
+func _label(text: String, height_m: float, col: Color) -> Label3D:
+	var l := Label3D.new()
+	l.text = text
+	l.font_size = 64
+	l.outline_size = 12
+	l.pixel_size = height_m / 64.0
+	l.modulate = col
+	l.outline_modulate = Color(0.04, 0.03, 0.05)
+	l.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	l.shaded = false
+	l.double_sided = true
+	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return l
 
 
 ## Turn the recorded boxes into one mesh per material with no hidden or doubled faces:

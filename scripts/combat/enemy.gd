@@ -56,6 +56,7 @@ var recoil_dur := 500.0
 var stagger_dur := 300.0
 var block_streak := 0
 var inside := true
+@warning_ignore("shadowed_global_identifier")
 var seed := randf() * 10.0
 var vy := 0.0
 var spin := 0.0
@@ -1273,6 +1274,7 @@ func _fire_at() -> void:
 	var dir: Vector3 = aim.dir if aim.locked else (P - o).normalized()
 	var t: float = maxf(0.0, (P - o).dot(dir))
 	var off: float = P.distance_to(o + dir * t)
+	@warning_ignore("shadowed_variable")
 	var dist: float = o.distance_to(P)
 	var tol: float = g.tol * (0.7 if Fight.now < pc.rush_until else 1.0)
 	var how := ""

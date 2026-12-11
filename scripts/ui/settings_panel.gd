@@ -13,7 +13,7 @@ const SECTIONS := [
 	["CONTROLS", ["stance_mode", "flick_px", "sens", "soft_lock", "touch_ui", "touch_layout", "touch_sens"]],
 	["SCREEN", ["fov", "hitstop", "shake", "fullscreen", "gore"]],
 	["AUDIO", ["master", "music", "sfx", "audio_tells"]],
-	["HELP", ["timing", "stance_hud"]],
+	["HELP", ["attack_timer", "timing", "stance_hud"]],
 ]
 
 var _rows := {}               ## key -> refresh Callable
@@ -123,6 +123,7 @@ func _row(k: String) -> Control:
 		var val := UIKit.label("", 15, UIKit.GOOD)
 		val.custom_minimum_size.x = 76
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		@warning_ignore("shadowed_variable_base_class")
 		var show := func(): val.text = "%s%s" % [_fmt(float(GameData.cfg_get(k)), float(s.step)), s.get("unit", "")]
 		show.call()
 		sl.value_changed.connect(func(v):

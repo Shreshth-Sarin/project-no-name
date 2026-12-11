@@ -88,6 +88,7 @@ var _stick_vy := 0.0
 var _stick_last_t := -1e9      ## real ms
 var _emx := 0.0
 var _lock_fx := 0.0
+@warning_ignore("unused_private_class_variable")
 var _lock_switch_t := -1e9
 
 
@@ -159,6 +160,7 @@ func set_stance(h: int, from_stick := false) -> void:
 		_stick_vy = [1.0, 0.0, -1.0][h]
 	if h == stance:
 		return
+	@warning_ignore("int_as_enum_without_cast")
 	stance = h
 	last_evade_t = now()
 	Fight.play("stance", [h])
@@ -633,6 +635,7 @@ func resolve_pending(e, a: Dictionary) -> void:
 
 func _on_parry(e, a: Dictionary, off: float) -> void:
 	var t := now()
+	@warning_ignore("shadowed_variable")
 	var chain := parry_chain + 1 if t - last_parry_t < 1600.0 else 1
 	parry_chain = chain
 	Fight.combo_add("PARRY")

@@ -29,6 +29,7 @@ func _ready() -> void:
 	var c = Fight.combat
 	_log("omni=%d spot=%d breakables=%d flickers=%d flicker_surfs=%s stims=%s loot_items=%d" % [
 		lvl.find_children("*", "OmniLight3D", true, false).size(), lvl.find_children("*", "SpotLight3D", true, false).size(),
+		@warning_ignore("confusable_local_declaration")
 		Fight.breakables.size(), lvl._flickers.size(), lvl._flickers.map(func(f): return f.surf), c.stims, lvl._loot.items.size()])
 	var p = lvl.player
 	# lighting tour (only area A can start; the rest stay empty)

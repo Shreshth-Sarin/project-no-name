@@ -11,14 +11,23 @@ signal callout_shown(text: String, style: String)     ## big centre text: "PARRY
 signal readout_shown(text: String, style: String)     ## timing line under the crosshair: "PARRY · 32ms early"
 signal sfx(name: String, args: Array)                 ## sound hook: no audio yet (prototype SFX.* names)
 signal banner_shown(title: String, sub: String)       ## black band across the screen: "SPARRING", "LEVEL 1" ...
+@warning_ignore("unused_signal")
 signal enemy_killed(enemy, dir: Vector3)              ## an enemy went down for good (Loot drops cash / stims)
+@warning_ignore("unused_signal")
 signal picked_up(text: String, color: Color)          ## loot pickup pop for the HUD: "+$24", "+ PATCH"
+@warning_ignore("unused_signal")
 signal tracer(from: Vector3, to: Vector3)             ## a bullet line, drawn crisp over the PS2 image for 90 ms
+@warning_ignore("unused_signal")
 signal screen_splat(amount: float)                    ## blood on the screen (close kills, getting shot)
+@warning_ignore("unused_signal")
 signal emote(who: Node3D, text: String, style: String) ## a comic pop over someone's head ("HUH?!"), see CombatHUD
+@warning_ignore("unused_signal")
 signal weapon_changed(id: String)                     ## the player picked up / dropped / broke a weapon ("" = fists)
+@warning_ignore("unused_signal")
 signal weapon_dropped(id: String, at: Vector3, ammo: int) ## a weapon falls to the floor (Loot makes it a pickup)
+@warning_ignore("unused_signal")
 signal damage_shown(at: Vector3, amount: float, style: String)  ## floating damage number (Dec 7): "" | "big" | "kill"
+@warning_ignore("unused_signal")
 signal subtitle(text: String)                         ## cutscene line (typewriter, bottom of the letterbox); "" clears
 
 var now := 0.0                ## game time, ms
@@ -165,11 +174,11 @@ func _process(_delta: float) -> void:
 
 # ───────────── helpers (prototype utils) ─────────────
 
-static func damp(a: float, b: float, k: float, dt: float) -> float:
+func damp(a: float, b: float, k: float, dt: float) -> float:
 	return lerpf(a, b, 1.0 - exp(-k * dt))
 
 
-static func wrap_angle(a: float) -> float:
+func wrap_angle(a: float) -> float:
 	return wrapf(a, -PI, PI)
 
 
@@ -306,11 +315,12 @@ func readout(text: String, style := "") -> void:
 		readout_shown.emit(text, style)
 
 
+@warning_ignore("shadowed_variable_base_class")
 func play(name: String, args: Array = []) -> void:
 	sfx.emit(name, args)
 
 
-static func fmt_off(o: float) -> String:
+func fmt_off(o: float) -> String:
 	return "dead on" if absf(o) < 12.0 else "%dms %s" % [roundi(absf(o)), "early" if o < 0.0 else "late"]
 
 

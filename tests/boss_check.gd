@@ -71,6 +71,7 @@ func _ready() -> void:
 
 
 ## Put the boss back in front of the player, wait for him to stand, take the picture.
+@warning_ignore("shadowed_variable_base_class")
 func _hold(boss, p, name: String) -> void:
 	for i in 12:
 		if boss.state in ["stalk", "windup", "strike", "recover"]:

@@ -66,6 +66,7 @@ func _ready() -> void:
 
 
 func _frozen() -> bool:
+	@warning_ignore("unused_variable")
 	var a := Fight.now
 	return true
 

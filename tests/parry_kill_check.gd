@@ -31,6 +31,7 @@ func _ready() -> void:
 	while Fight.real_ms() - t0 < 4500.0:
 		await _frames(1)
 		var t := (Fight.real_ms() - t0) / 1000.0
+		@warning_ignore("unused_variable")
 		var vp := get_viewport()
 		var cam := p.get_parent().get_node_or_null("ParryKillCam") as Camera3D
 		var body = p.get_node("Body")
@@ -62,6 +63,7 @@ func _frames(n: int) -> void:
 		await get_tree().process_frame
 
 
+@warning_ignore("shadowed_variable_base_class")
 func _shot(name: String) -> void:
 	if not shots:
 		return

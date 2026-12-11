@@ -10,6 +10,7 @@ func _ready() -> void:
 			continue
 		out.append("== %s (%s) xf=%s" % [m, n.get_class(), n.transform])
 		for c in n.find_children("*", "", true, false):
+			@warning_ignore("incompatible_ternary")
 			var line := "  %s %s pos=%s" % [n.get_path_to(c), c.get_class(), (c as Node3D).position if c is Node3D else ""]
 			if c is MeshInstance3D:
 				var mi := c as MeshInstance3D

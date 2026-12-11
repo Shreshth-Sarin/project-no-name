@@ -8,6 +8,7 @@ extends Control
 ##   Dec 7: weapon in hand (name + rounds / durability), the F context prompt (GRAB / THROW / SWAP / FINISH),
 ##   gunner lasers + "HEAD · DUCK ▼" labels with their aim timer, the stance row to dodge into, bullet tracers,
 ##   blood on the screen, and comic pops over heads ("HUH?!", Fight.emote).
+##   Dec 10: a radial attack timer next to each attack arrow (on screen and off screen), see AttackTimer.
 ## Everything is drawn in _draw() — no child nodes — so the layout numbers below are the prototype's CSS pixels.
 ##
 ## Needs: a PS2View in the scene (group "ps2_view") for projecting 3D points to the screen.
@@ -282,11 +283,19 @@ func _draw_markers() -> void:
 		return
 	var now := Fight.now
 	var sz := size
+	var timer_on: bool = GameData.cfg_get("attack_timer")
+	var first: Node3D = null                         # the wind-up that lands first gets the full-strength timer
+	var first_at := 1e18
+	for e in Fight.enemies:
+		if is_instance_valid(e) and e.state == "windup" and not e.atk.is_empty() and e.st + e.atk.windup < first_at:
+			first_at = e.st + e.atk.windup
+			first = e
 	for e in Fight.enemies:
 		if not is_instance_valid(e):
 			continue
 		var a: Dictionary = e.atk
 		if not a.is_empty() and e.state == "windup":
+			var t_alpha := 1.0 if e == first else 0.55
 			var p := clampf((now - e.st) / a.windup, 0.0, 1.0)
 			var s := 1.0 if a.hand == "L" else -1.0
 			var lx := 0.0 if a.unblockable else (s * 0.05 if a.dir == "S" else s * 0.62)
@@ -302,6 +311,14 @@ func _draw_markers() -> void:
 					_shape(DIAMOND, sp, ppm, 0.0, col)
 				else:
 					_shape(ARROW, sp, ppm, PI if a.dir == "L" else 0.0, col)
+				if timer_on:
+					# timer beside the marker, on the arrow's tail side (an arrow pointing left gets it on its right)
+					var unit := _px_per_m(cam, wp) * clampf(e.dist / 1.8, 0.75, 1.6)
+					var ring_r := clampf(unit * 0.09, 8.0, 20.0)
+					var ext := unit * (0.3 if a.unblockable else 0.16)     # half-width of the marker at full size
+					var side := -1.0 if (not a.unblockable and a.dir == "R") else 1.0
+					AttackTimer.draw_ring(self, e, sp + Vector2(side * (ext + 4.0 + ring_r), 0.0), ring_r,
+							HOT if a.unblockable else GOOD, col, t_alpha)
 			var an := Fight.ang_to(e)
 			if absf(an) > 0.75 or _view.is_behind(wp):
 				var r := minf(sz.x, sz.y) * 0.36
@@ -311,6 +328,10 @@ func _draw_markers() -> void:
 				var xf := Transform2D(rr, c)
 				draw_colored_polygon(xf * PackedVector2Array([Vector2(0, -17), Vector2(18, 16), Vector2(-18, 16)]), Color(0, 0, 0, 0.6))
 				draw_colored_polygon(xf * tri, HOT if a.unblockable else GOOD)
+				if timer_on:                       # timer just inside the off-screen arrow, toward the screen centre
+					var out := Vector2(sin(rr), -cos(rr))
+					AttackTimer.draw_ring(self, e, c - out * 34.0, 11.0, HOT if a.unblockable else GOOD,
+							Color.WHITE if now - a.feint_flash < 160.0 else (HOT if a.unblockable else GOOD), t_alpha)
 		if e.guarding and not (e.state in ["dead", "thrown", "grabbed", "broken"]):
 			var gp: Vector3 = e.marker_world(Vector3(0.0, EH[e.guard_h] + 0.92, 0.42))
 			if not _view.is_behind(gp):

@@ -127,9 +127,11 @@ func _check_bake(m: Dictionary) -> void:
 		if d > 1:
 			_fail("preset %s differs by up to %d/255 (%d channel values over 1)" % [p.id, d, bad])
 	times.sort()
+	@warning_ignore("integer_division")
 	print("bake: %d presets, worst difference %d/255; bake time median %.1f ms, max %.1f ms (first includes loading layers)" % [m.presets.size(), worst, times[times.size() / 2], times[-1]])
 
 
+@warning_ignore("unused_parameter")
 func _check_body(m: Dictionary) -> void:
 	var b := GoonBody.new()
 	add_child(b)

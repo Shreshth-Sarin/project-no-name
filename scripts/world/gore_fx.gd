@@ -70,6 +70,7 @@ func sparks(pos: Vector3, color: Color, n: int, spd := 3.0, grav := 9.0) -> void
 ## Prototype bloodBurst(pos, dir, n, spd): blood that flies out along dir, falls and splats.
 func burst(pos: Vector3, dir: Vector3, n: int, spd: float) -> void:
 	if not GameData.cfg_get("gore"):
+		@warning_ignore("integer_division")
 		sparks(pos, Color("#f2ead8"), maxi(2, n / 3), spd)
 		return
 	for i in n:

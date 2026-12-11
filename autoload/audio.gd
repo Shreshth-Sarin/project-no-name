@@ -104,6 +104,7 @@ func _apply_volumes() -> void:
 # ───────────── SFX ─────────────
 
 ## Play a named event (also what Fight.play() reaches through the Fight.sfx signal).
+@warning_ignore("shadowed_variable_base_class")
 func play(name: String, args: Array = []) -> void:
 	var ev: SfxEvent = events.get(name)
 	if ev == null:
@@ -121,6 +122,7 @@ func play(name: String, args: Array = []) -> void:
 	if stream == null:
 		return
 	var busy: Array = _busy.get(name, [])
+	@warning_ignore("confusable_local_declaration")
 	busy = busy.filter(func(v): return v.playing)
 	if busy.size() >= ev.max_voices:
 		busy.pop_front().stop()

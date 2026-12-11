@@ -50,6 +50,7 @@ func visible_tris() -> int:
 	var n := 0
 	for mi: MeshInstance3D in _meshes.values():
 		if mi.visible and mi.mesh:
+			@warning_ignore("integer_division")
 			n += mi.mesh.get_faces().size() / 3
 	return n
 
@@ -65,6 +66,7 @@ static func _blender_name(n: String) -> String:
 func apply_look(l: Dictionary, atlas: Texture2D = null) -> void:
 	look = l.duplicate(true)
 	var m := GoonGen.manifest()
+	@warning_ignore("shadowed_variable_base_class")
 	var show := GoonGen.visible(look, m)
 	for n in _meshes:
 		(_meshes[n] as MeshInstance3D).visible = show.has(n)
@@ -226,6 +228,7 @@ func break_armor(id: String, impulse: Vector3) -> RigidBody3D:
 	rb.mass = 1.5
 	rb.apply_central_impulse(impulse * rb.mass)
 	rb.apply_torque_impulse(Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.4)
+	@warning_ignore("shadowed_variable_base_class")
 	var show := GoonGen.visible(look, m)          # e.g. hair under a broken helmet
 	for k in _meshes:
 		(_meshes[k] as MeshInstance3D).visible = show.has(k)

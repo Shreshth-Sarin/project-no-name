@@ -174,6 +174,7 @@ static func with_build(d: Dictionary, build: String) -> Dictionary:
 
 
 ## Type after the level's upgrade roll (goon → armored goon, blocker → riot goon).
+@warning_ignore("shadowed_variable")
 static func level_type(level: int, base_type: String) -> String:
 	var L: Dictionary = LEVELS[clampi(level, 1, LEVELS.size()) - 1]
 	var up: Array = L.upgrade.get(base_type, [])
@@ -181,6 +182,7 @@ static func level_type(level: int, base_type: String) -> String:
 
 
 ## Build for a type at a level: the level's weights, limited to the builds the type's kit allows.
+@warning_ignore("shadowed_variable")
 static func level_build(level: int, type: String) -> String:
 	var L: Dictionary = LEVELS[clampi(level, 1, LEVELS.size()) - 1]
 	var allowed: Array = GoonGen.manifest().archetypes[BY_TYPE[type].archetype].builds
@@ -198,6 +200,7 @@ static func level_build(level: int, type: String) -> String:
 
 
 ## A random goon from anywhere in a level's waves (for Spar's level mix): [type, build].
+@warning_ignore("shadowed_variable")
 static func level_roll(level: int) -> Array:
 	var L: Dictionary = LEVELS[clampi(level, 1, LEVELS.size()) - 1]
 	var pool := []
@@ -210,6 +213,7 @@ static func level_roll(level: int) -> Array:
 
 
 ## Chance a goon / blocker walks out holding a melee weapon: LEVELS[].armed (Dec 7). Parry or grab them to take it.
+@warning_ignore("shadowed_variable")
 static func level_melee(level: int, type: String) -> String:
 	if not (type in ["goon", "blocker", "goon_armored", "riot"]):
 		return ""

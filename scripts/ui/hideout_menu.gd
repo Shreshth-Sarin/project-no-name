@@ -34,7 +34,7 @@ const TAPES := [
 	["Gully Rhodes (Skid Row)", "res://data/audio/music/gully_rhodes.tres"],
 	["Corner Soul", "res://data/audio/music/corner_soul.tres"],
 ]
-const KIT := "res://art/chr/NN_chr_player_kit.glb"
+const KIT := "res://art/chr/NN_chr_player_v2_kit.glb"
 ## Portrait camera per slot: [position, look-at, fov]. The kit stands at the origin facing +Z, 1.87 m tall.
 const SHOTS := {
 	full = [Vector3(0.0, 1.0, 3.3), Vector3(0.0, 0.93, 0.0), 34.0],
@@ -212,7 +212,9 @@ func _build_portrait() -> Control:
 	kit.set_script(PlayerBody)
 	_portrait = kit as PlayerBody
 	_portrait.first_person = false
+	_portrait.process_mode = Node.PROCESS_MODE_ALWAYS     # the menu pauses the game; a skinned body needs its skeleton to keep updating
 	_pivot.add_child(_portrait)
+	_portrait.play_idle()
 	_pcam = Camera3D.new()
 	_pcam.current = true
 	sv.add_child(_pcam)

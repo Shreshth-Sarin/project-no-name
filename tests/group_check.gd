@@ -36,6 +36,7 @@ func _ready() -> void:
 	await get_tree().create_timer(3.0).timeout
 	var c: PlayerCombat = Fight.combat
 	var p: FPPlayer = Fight.player
+	@warning_ignore("confusable_local_declaration")
 	Fight.readout_shown.connect(func(t, _s):
 		if String(t).begins_with("HIT"): hits.append([Fight.now, t])
 		if String(t).begins_with("PARRY"): parries.append([Fight.now, t]))
@@ -56,6 +57,7 @@ func _ready() -> void:
 	await _until(Fight.now + 300)
 	# A: wrong height, three impacts 80 ms apart: the first hits, the mercy window spaces the rest
 	c.hp = 100.0
+	@warning_ignore("int_as_enum_without_cast")
 	c.stance = 0
 	c.guard_down()
 	var t := Fight.now
@@ -68,6 +70,7 @@ func _ready() -> void:
 	_hold(es)
 	hits.clear()
 	c.hp = 100.0
+	@warning_ignore("int_as_enum_without_cast")
 	c.stance = 1
 	c.guard_held = false
 	await _until(Fight.now + 400)

@@ -99,6 +99,7 @@ func visible_tris() -> int:
 	var n := 0
 	for mi: MeshInstance3D in _meshes.values():
 		if mi.visible and mi.mesh:
+			@warning_ignore("integer_division")
 			n += mi.mesh.get_faces().size() / 3
 	return n
 

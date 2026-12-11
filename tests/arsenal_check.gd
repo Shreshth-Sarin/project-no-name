@@ -29,6 +29,7 @@ func _ready() -> void:
 	c = Fight.combat
 	for a in lvl._areas:
 		a.started = true                       # no waves: the test spawns what it needs
+	@warning_ignore("unused_variable")
 	var area: Dictionary = lvl._areas[0]
 	# ── 1. gunner aims; player ducks a head shot ──
 	p.global_position = Vector3(4, 0, -4)

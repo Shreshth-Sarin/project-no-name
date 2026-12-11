@@ -151,6 +151,7 @@ func _exit_tree() -> void:
 
 # ───────────── build ─────────────
 
+@warning_ignore("shadowed_variable_base_class")
 func _module(name: String) -> Node3D:
 	if not _mods.has(name):
 		_mods[name] = _kit.find_child("NN_env_kit_" + name, true, false)
@@ -159,6 +160,7 @@ func _module(name: String) -> Node3D:
 	return _mods[name]
 
 
+@warning_ignore("shadowed_variable_base_class")
 func _place(name: String, pos: Vector3, rot_deg: float, parent: Node3D) -> Node3D:
 	var m := _module(name)
 	if m == null:

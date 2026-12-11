@@ -153,7 +153,7 @@ func _process(delta: float) -> void:
 					it.still = true
 			pos = Fight.collide(pos, 0.15)
 		else:
-			pos.y = 0.2 + sin(Fight.now * 0.004 + it.seed) * 0.05
+			pos.y = float(it.get("hover", 0.2)) + sin(Fight.now * 0.004 + it.seed) * 0.05   # "hover": rack items float higher (Spar prep room)
 		var vis := n.get_node_or_null("Vis") as Node3D
 		if vis:
 			vis.rotation.y += dt * 2.0

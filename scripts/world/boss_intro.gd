@@ -118,6 +118,7 @@ func _goon_listen(e, t: float) -> Dictionary:
 	return { lean = nod, L = Vector3(-0.1, 0.5, 0.24), R = Vector3(0.1, 0.46, 0.27), ks = 8.0 }
 
 
+@warning_ignore("unused_parameter")
 func _goon_turn(e, t: float) -> Dictionary:
 	var k := clampf(t / 0.35, 0.0, 1.0)
 	return { lean = -0.06 * k, L = Vector3(0.12, 0.5, 0.25), R = Vector3(-0.12, 0.48, 0.25), ks = 10.0 }
@@ -203,6 +204,7 @@ func _process(_delta: float) -> void:
 		_cam.fov = float(sh.get("fov", 52.0))
 	if sh.has("update"):
 		sh.update.call(k, _t)
+	@warning_ignore("shadowed_variable_base_class")
 	var tr := Fight.trauma * Fight.trauma
 	var tt := Fight.real_ms() * 0.001
 	_cam.rotation.x += sin(tt * 41.0) * tr * 0.04

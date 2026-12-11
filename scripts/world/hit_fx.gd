@@ -156,6 +156,7 @@ func _place(it: Dictionary, k: float) -> void:
 		var side := along.cross(to_cam).normalized()
 		if side.length() < 0.5:
 			side = cam.global_basis.y
+		@warning_ignore("shadowed_global_identifier")
 		var len := clampf(spd * 0.045, 0.06, 0.45) * (1.0 - k * 0.5)
 		var wid: float = it.s1
 		var b := Basis(along * len, side * wid, to_cam)

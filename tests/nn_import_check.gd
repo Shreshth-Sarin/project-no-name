@@ -94,6 +94,7 @@ func _mat(m: BaseMaterial3D) -> Dictionary:
 	var t := m.albedo_texture
 	if t:
 		var img := t.get_image()
+		@warning_ignore("incompatible_ternary")
 		d["albedo"] = "%s %dx%d mip=%s fmt=%d" % [t.get_class(), t.get_width(), t.get_height(), img.has_mipmaps() if img else "?", img.get_format() if img else -1]
 	if m.emission_texture:
 		d["emission_tex"] = m.emission_texture.get_class()

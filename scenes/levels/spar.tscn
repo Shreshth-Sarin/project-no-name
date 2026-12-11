@@ -8,4 +8,4 @@ script = ExtResource("1_spar")
 partner = "Riot goon"
 
 [node name="Player" parent="." unique_id=2125760313 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)

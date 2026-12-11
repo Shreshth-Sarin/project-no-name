@@ -36,6 +36,7 @@ const DEFAULTS := {
 	"parry_cancel": true,
 	"timing": true,
 	"stance_hud": true,
+	"attack_timer": true,    # NOT in the prototype (Dec 10): radial attack timer next to each attack arrow
 	"audio_tells": true,
 	"soft_lock": true,
 	"parry_kill": true,      # NOT in the prototype (added 2026-12-03): parrying a goon (not a boss) plays the kill cinematic
@@ -70,6 +71,7 @@ const SCHEMA := [
 	{ k = "fullscreen", label = "Fullscreen (PC)", bool = true },
 	{ k = "timing", label = "Timing readout (ms early / late)", bool = true },
 	{ k = "stance_hud", label = "Stance / threat HUD under crosshair", bool = true },
+	{ k = "attack_timer", label = "Attack timer ring next to attack arrows (not in the prototype)", bool = true },
 	{ k = "audio_tells", label = "Audio tell per attack height", bool = true },
 ]
 
@@ -84,7 +86,7 @@ const SAVE_DEFAULTS := {
 	"equip": {},        # slot -> jewel id
 	"tapes": {},        # level index -> true
 	"hideout_track": 0,
-	"look": {},          # player look (NN_chr_player_kit.json default_look shape); empty = kit default. Added 2026-12-03
+	"look": {},          # player look (PlayerBody.DEFAULT_LOOK shape, kit v2); empty = default. Added 2026-12-03
 	"world": {},         # country id -> levels beaten (0..7) on the world map (globe C2). Added 2026-12-05
 }
 

@@ -1,0 +1,2349 @@
+{
+ "version": 2,
+ "kit": "NN_chr_player_v2",
+ "builds": "one build only (lean / heavy dropped Dec 10 2026)",
+ "rig": {
+  "bones": [
+   "root",
+   "hips",
+   "spine",
+   "neck",
+   "head",
+   "upperarm.L",
+   "forearm.L",
+   "hand.L",
+   "index.01.L",
+   "index.02.L",
+   "index.03.L",
+   "fingers.01.L",
+   "fingers.02.L",
+   "fingers.03.L",
+   "thumb.01.L",
+   "thumb.02.L",
+   "weapon.L",
+   "forearm_twist.L",
+   "forearm_twist1.L",
+   "forearm_twist2.L",
+   "forearm_twist3.L",
+   "forearm_def.L",
+   "upperarm_def.L",
+   "upperarm.R",
+   "forearm.R",
+   "hand.R",
+   "index.01.R",
+   "index.02.R",
+   "index.03.R",
+   "fingers.01.R",
+   "fingers.02.R",
+   "fingers.03.R",
+   "thumb.01.R",
+   "thumb.02.R",
+   "weapon.R",
+   "forearm_twist.R",
+   "forearm_twist1.R",
+   "forearm_twist2.R",
+   "forearm_twist3.R",
+   "forearm_def.R",
+   "upperarm_def.R",
+   "thigh.L",
+   "shin.L",
+   "foot.L",
+   "thigh.R",
+   "shin.R",
+   "foot.R",
+   "ctl_weapon",
+   "ctl_hand.R",
+   "ctl_hand.L",
+   "ctl_elbow.R",
+   "ctl_elbow.L"
+  ],
+  "new_bones": [
+   "index.01.L",
+   "index.02.L",
+   "index.03.L",
+   "fingers.01.L",
+   "fingers.02.L",
+   "fingers.03.L",
+   "thumb.01.L",
+   "thumb.02.L",
+   "weapon.L",
+   "forearm_twist.L",
+   "forearm_twist1.L",
+   "forearm_twist2.L",
+   "forearm_twist3.L",
+   "forearm_def.L",
+   "upperarm_def.L",
+   "index.01.R",
+   "index.02.R",
+   "index.03.R",
+   "fingers.01.R",
+   "fingers.02.R",
+   "fingers.03.R",
+   "thumb.01.R",
+   "thumb.02.R",
+   "weapon.R",
+   "forearm_twist.R",
+   "forearm_twist1.R",
+   "forearm_twist2.R",
+   "forearm_twist3.R",
+   "forearm_def.R",
+   "upperarm_def.R"
+  ],
+  "finger_rule": "every finger bone flexes with a positive rotation about its local X, on both hands; rest pose = open hand",
+  "twist_rule": "forearm_twist.L/R = twist of hand.L/R about the forearm axis (swing-twist of the hand's local rotation); forearm_twist1/2/3 = 25/50/75 % of that angle. Limits used by the clips: twist -5..170 deg from rest (comfortable 15..150), wrist bend 68 deg (comfortable 40)",
+  "stretch_rule": "upperarm_def / forearm_def.L/R = leaf bones that carry the skin; first person scales them along +Y and slides forearm, the twist bones and the hand out by the same factor",
+  "weapon_rule": "weapon.L/R = pivot at the melee grip, child of the hand; socket grip.L/R hangs from it. The clips key it so the blade follows the prototype's direction; identity = plain hammer grip"
+ },
+ "regions": {
+  "torso": [
+   "NN_chr_player_v2_body_torso"
+  ],
+  "pelvis": [
+   "NN_chr_player_v2_body_pelvis"
+  ],
+  "neck": [
+   "NN_chr_player_v2_body_neck"
+  ],
+  "thigh": [
+   "NN_chr_player_v2_body_thigh.L",
+   "NN_chr_player_v2_body_thigh.R"
+  ],
+  "shin": [
+   "NN_chr_player_v2_body_shin.L",
+   "NN_chr_player_v2_body_shin.R"
+  ],
+  "foot": [
+   "NN_chr_player_v2_body_foot.L",
+   "NN_chr_player_v2_body_foot.R"
+  ],
+  "arm_upper": [
+   "NN_chr_player_v2_arm_upper.L",
+   "NN_chr_player_v2_arm_upper.R"
+  ],
+  "arm_lower": [
+   "NN_chr_player_v2_arm_lower.L",
+   "NN_chr_player_v2_arm_lower.R"
+  ],
+  "hand": [
+   "NN_chr_player_v2_hand.L",
+   "NN_chr_player_v2_hand.R"
+  ],
+  "head": [
+   "NN_chr_player_v2_head"
+  ]
+ },
+ "slots": {
+  "top": {
+   "tee": {
+    "name": "T-shirt",
+    "collection": "NN_chr_player_v2_top_tee",
+    "meshes": [
+     "NN_chr_player_v2_top_tee_sleeve.L",
+     "NN_chr_player_v2_top_tee_sleeve.R",
+     "NN_chr_player_v2_top_tee_torso"
+    ],
+    "tris": 368,
+    "hides": [
+     "torso"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#7a7a80",
+     "B": "#c1121f"
+    },
+    "layers": {
+     "body": "top/tee_body",
+     "arm": "top/tee_arm"
+    },
+    "sleeve": "short",
+    "chain_bulk": 0.1
+   },
+   "tank": {
+    "name": "Tank top",
+    "collection": "NN_chr_player_v2_top_tank",
+    "meshes": [
+     "NN_chr_player_v2_top_tank_torso"
+    ],
+    "tris": 192,
+    "hides": [
+     "torso"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#e6dfcd",
+     "G": "#e6dfcd",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "top/tank_body"
+    },
+    "sleeve": "none",
+    "chain_bulk": 0.0
+   },
+   "hoodie": {
+    "name": "Hoodie",
+    "collection": "NN_chr_player_v2_top_hoodie",
+    "meshes": [
+     "NN_chr_player_v2_top_hoodie_sleeve.L",
+     "NN_chr_player_v2_top_hoodie_sleeve.R",
+     "NN_chr_player_v2_top_hoodie_torso"
+    ],
+    "tris": 576,
+    "hides": [
+     "torso",
+     "arm_upper"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#43465e",
+     "G": "#43465e",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "top/hoodie_body",
+     "arm": "top/hoodie_arm"
+    },
+    "sleeve": "elbow",
+    "chain_bulk": 0.43
+   },
+   "track_jacket": {
+    "name": "Track jacket",
+    "collection": "NN_chr_player_v2_top_track_jacket",
+    "meshes": [
+     "NN_chr_player_v2_top_track_jacket_sleeve.L",
+     "NN_chr_player_v2_top_track_jacket_sleeve.R",
+     "NN_chr_player_v2_top_track_jacket_torso"
+    ],
+    "tris": 856,
+    "hides": [
+     "torso",
+     "arm_upper"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#8d2b45",
+     "G": "#e6dfcd",
+     "B": "#1c1b20"
+    },
+    "layers": {
+     "body": "top/track_jacket_body",
+     "arm": "top/track_jacket_arm"
+    },
+    "sleeve": "long",
+    "chain_bulk": 0.27
+   },
+   "puffer_vest": {
+    "name": "Puffer vest",
+    "collection": "NN_chr_player_v2_top_puffer_vest",
+    "meshes": [
+     "NN_chr_player_v2_top_puffer_vest_sleeve.L",
+     "NN_chr_player_v2_top_puffer_vest_sleeve.R",
+     "NN_chr_player_v2_top_puffer_vest_torso"
+    ],
+    "tris": 536,
+    "hides": [
+     "torso"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#3e5a2b",
+     "G": "#e6dfcd",
+     "B": "#e9b949"
+    },
+    "layers": {
+     "body": "top/puffer_vest_body",
+     "arm": "top/puffer_vest_arm"
+    },
+    "sleeve": "short",
+    "chain_bulk": 0.9
+   },
+   "flannel": {
+    "name": "Flannel",
+    "collection": "NN_chr_player_v2_top_flannel",
+    "meshes": [
+     "NN_chr_player_v2_top_flannel_sleeve.L",
+     "NN_chr_player_v2_top_flannel_sleeve.R",
+     "NN_chr_player_v2_top_flannel_torso"
+    ],
+    "tris": 616,
+    "hides": [
+     "torso",
+     "arm_upper"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#c1121f",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "top/flannel_body",
+     "arm": "top/flannel_arm"
+    },
+    "sleeve": "roll",
+    "chain_bulk": 0.33
+   }
+  },
+  "bottom": {
+   "track_pants": {
+    "name": "Track pants",
+    "collection": "NN_chr_player_v2_bottom_track_pants",
+    "meshes": [
+     "NN_chr_player_v2_bottom_track_pants_leg.L",
+     "NN_chr_player_v2_bottom_track_pants_leg.R",
+     "NN_chr_player_v2_bottom_track_pants_pelvis"
+    ],
+    "tris": 562,
+    "hides": [
+     "pelvis",
+     "thigh",
+     "shin"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#7a7a80",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "bottom/track_pants_body"
+    },
+    "hem_z": 0.105
+   },
+   "jeans": {
+    "name": "Jeans",
+    "collection": "NN_chr_player_v2_bottom_jeans",
+    "meshes": [
+     "NN_chr_player_v2_bottom_jeans_leg.L",
+     "NN_chr_player_v2_bottom_jeans_leg.R",
+     "NN_chr_player_v2_bottom_jeans_pelvis"
+    ],
+    "tris": 562,
+    "hides": [
+     "pelvis",
+     "thigh",
+     "shin"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#5a7fa8",
+     "G": "#b8864e",
+     "B": "#7a7a80"
+    },
+    "layers": {
+     "body": "bottom/jeans_body"
+    },
+    "hem_z": 0.1
+   },
+   "basketball_shorts": {
+    "name": "Basketball shorts",
+    "collection": "NN_chr_player_v2_bottom_basketball_shorts",
+    "meshes": [
+     "NN_chr_player_v2_bottom_basketball_shorts_leg.L",
+     "NN_chr_player_v2_bottom_basketball_shorts_leg.R",
+     "NN_chr_player_v2_bottom_basketball_shorts_pelvis"
+    ],
+    "tris": 322,
+    "hides": [
+     "pelvis",
+     "thigh"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#2b4a7a",
+     "G": "#e6dfcd",
+     "B": "#1c1b20"
+    },
+    "layers": {
+     "body": "bottom/basketball_shorts_body"
+    },
+    "hem_z": 0.5
+   },
+   "cargo": {
+    "name": "Cargo pants",
+    "collection": "NN_chr_player_v2_bottom_cargo",
+    "meshes": [
+     "NN_chr_player_v2_bottom_cargo_leg.L",
+     "NN_chr_player_v2_bottom_cargo_leg.R",
+     "NN_chr_player_v2_bottom_cargo_pelvis"
+    ],
+    "tris": 586,
+    "hides": [
+     "pelvis",
+     "thigh",
+     "shin"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#3e5a2b",
+     "G": "#6b4f2c",
+     "B": "#1c1b20"
+    },
+    "layers": {
+     "body": "bottom/cargo_body"
+    },
+    "hem_z": 0.11
+   },
+   "joggers": {
+    "name": "Joggers",
+    "collection": "NN_chr_player_v2_bottom_joggers",
+    "meshes": [
+     "NN_chr_player_v2_bottom_joggers_leg.L",
+     "NN_chr_player_v2_bottom_joggers_leg.R",
+     "NN_chr_player_v2_bottom_joggers_pelvis"
+    ],
+    "tris": 602,
+    "hides": [
+     "pelvis",
+     "thigh",
+     "shin"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#3a3a42",
+     "G": "#3a3a42",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "bottom/joggers_body"
+    },
+    "hem_z": 0.13
+   },
+   "denim_shorts": {
+    "name": "Denim shorts",
+    "collection": "NN_chr_player_v2_bottom_denim_shorts",
+    "meshes": [
+     "NN_chr_player_v2_bottom_denim_shorts_leg.L",
+     "NN_chr_player_v2_bottom_denim_shorts_leg.R",
+     "NN_chr_player_v2_bottom_denim_shorts_pelvis"
+    ],
+    "tris": 242,
+    "hides": [
+     "pelvis"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#5a7fa8",
+     "G": "#b8864e",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "bottom/denim_shorts_body"
+    },
+    "hem_z": 0.665
+   }
+  },
+  "shoes": {
+   "low_tops": {
+    "name": "Low tops",
+    "collection": "NN_chr_player_v2_shoes_low_tops",
+    "meshes": [
+     "NN_chr_player_v2_shoes_low_tops.L",
+     "NN_chr_player_v2_shoes_low_tops.R"
+    ],
+    "tris": 184,
+    "hides": [
+     "foot"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#e6dfcd",
+     "G": "#e6dfcd",
+     "B": "#c1121f"
+    },
+    "layers": {
+     "body": "shoes/low_tops_body"
+    }
+   },
+   "high_tops": {
+    "name": "High tops",
+    "collection": "NN_chr_player_v2_shoes_high_tops",
+    "meshes": [
+     "NN_chr_player_v2_shoes_high_tops.L",
+     "NN_chr_player_v2_shoes_high_tops.R"
+    ],
+    "tris": 264,
+    "hides": [
+     "foot"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#e6dfcd",
+     "B": "#c1121f"
+    },
+    "layers": {
+     "body": "shoes/high_tops_body"
+    }
+   },
+   "runners": {
+    "name": "Runners",
+    "collection": "NN_chr_player_v2_shoes_runners",
+    "meshes": [
+     "NN_chr_player_v2_shoes_runners.L",
+     "NN_chr_player_v2_shoes_runners.R"
+    ],
+    "tris": 184,
+    "hides": [
+     "foot"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#7a7a80",
+     "G": "#e6dfcd",
+     "B": "#e76f51"
+    },
+    "layers": {
+     "body": "shoes/runners_body"
+    }
+   },
+   "work_boots": {
+    "name": "Work boots",
+    "collection": "NN_chr_player_v2_shoes_work_boots",
+    "meshes": [
+     "NN_chr_player_v2_shoes_work_boots.L",
+     "NN_chr_player_v2_shoes_work_boots.R"
+    ],
+    "tris": 264,
+    "hides": [
+     "foot"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#b8864e",
+     "G": "#1c1b20",
+     "B": "#e9b949"
+    },
+    "layers": {
+     "body": "shoes/work_boots_body"
+    }
+   },
+   "skate": {
+    "name": "Skate shoes",
+    "collection": "NN_chr_player_v2_shoes_skate",
+    "meshes": [
+     "NN_chr_player_v2_shoes_skate.L",
+     "NN_chr_player_v2_shoes_skate.R"
+    ],
+    "tris": 184,
+    "hides": [
+     "foot"
+    ],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#3a3a42",
+     "G": "#e6dfcd",
+     "B": "#e9b949"
+    },
+    "layers": {
+     "body": "shoes/skate_body"
+    }
+   },
+   "slides": {
+    "name": "Slides",
+    "collection": "NN_chr_player_v2_shoes_slides",
+    "meshes": [
+     "NN_chr_player_v2_shoes_slides.L",
+     "NN_chr_player_v2_shoes_slides.R"
+    ],
+    "tris": 248,
+    "hides": [],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "body": "shoes/slides_body"
+    }
+   }
+  },
+  "hands": {
+   "wraps": {
+    "name": "Hand wraps",
+    "collection": "NN_chr_player_v2_hands_wraps.001",
+    "meshes": [
+     "NN_chr_player_v2_hand_wrap.L",
+     "NN_chr_player_v2_hand_wrap.R"
+    ],
+    "tris": 240,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#e6dfcd"
+    },
+    "layers": {
+     "arm": "hands/wraps_arm"
+    }
+   },
+   "gloves": {
+    "name": "Gloves",
+    "collection": "NN_chr_player_v2_hands_gloves",
+    "meshes": [
+     "NN_chr_player_v2_hands_gloves_cuff.L",
+     "NN_chr_player_v2_hands_gloves_cuff.R"
+    ],
+    "tris": 80,
+    "hides": [],
+    "channels": [
+     "R",
+     "G"
+    ],
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#7a7a80"
+    },
+    "layers": {
+     "skin_arm": "hands/gloves_skin_arm",
+     "arm": "hands/gloves_arm"
+    },
+    "paints_skin_layout": "arm"
+   }
+  },
+  "jewelry": {
+   "gold_watch": {
+    "name": "Gold watch",
+    "collection": "NN_chr_player_v2_jewelry_gold_watch",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_gold_watch"
+    ],
+    "tris": 92,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "wristL"
+   },
+   "iced_watch": {
+    "name": "Iced-out watch",
+    "collection": "NN_chr_player_v2_jewelry_iced_watch",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_iced_watch"
+    ],
+    "tris": 92,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "wristL"
+   },
+   "gold_bracelet": {
+    "name": "Gold bracelet",
+    "collection": "NN_chr_player_v2_jewelry_gold_bracelet",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_gold_bracelet"
+    ],
+    "tris": 60,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "wristR"
+   },
+   "tennis": {
+    "name": "Diamond tennis bracelet",
+    "collection": "NN_chr_player_v2_jewelry_tennis",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_tennis"
+    ],
+    "tris": 60,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "wristR"
+   },
+   "gold_rings": {
+    "name": "Gold rings",
+    "collection": "NN_chr_player_v2_jewelry_gold_rings",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_gold_rings.L",
+     "NN_chr_player_v2_jewelry_gold_rings.R"
+    ],
+    "tris": 144,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "rings"
+   },
+   "diamond_rings": {
+    "name": "Diamond rings",
+    "collection": "NN_chr_player_v2_jewelry_diamond_rings",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_diamond_rings.L",
+     "NN_chr_player_v2_jewelry_diamond_rings.R"
+    ],
+    "tris": 216,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "rings"
+   },
+   "durag": {
+    "name": "Durag",
+    "collection": "NN_chr_player_v2_jewelry_durag",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_durag"
+    ],
+    "tris": 102,
+    "hides": [],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "layers": {
+     "head": "jewelry/durag_head"
+    },
+    "jslot": "head"
+   },
+   "cap": {
+    "name": "Fitted cap",
+    "collection": "NN_chr_player_v2_jewelry_cap",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_cap"
+    ],
+    "tris": 102,
+    "hides": [],
+    "channels": [
+     "R",
+     "G",
+     "B"
+    ],
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "layers": {
+     "head": "jewelry/cap_head"
+    },
+    "jslot": "head"
+   },
+   "shades": {
+    "name": "Black shades",
+    "collection": "NN_chr_player_v2_jewelry_shades",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_shades"
+    ],
+    "tris": 28,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "face"
+   },
+   "aviators": {
+    "name": "Gold aviators",
+    "collection": "NN_chr_player_v2_jewelry_aviators",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_aviators"
+    ],
+    "tris": 52,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "face"
+   },
+   "gold_chain": {
+    "name": "Gold rope chain",
+    "collection": "NN_chr_player_v2_jewelry_gold_chain",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_gold_chain"
+    ],
+    "tris": 144,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "neck",
+    "shape_key": "bulk"
+   },
+   "cuban": {
+    "name": "Cuban link",
+    "collection": "NN_chr_player_v2_jewelry_cuban",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_cuban"
+    ],
+    "tris": 144,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "neck",
+    "shape_key": "bulk"
+   },
+   "diamond_chain": {
+    "name": "Diamond chain",
+    "collection": "NN_chr_player_v2_jewelry_diamond_chain",
+    "meshes": [
+     "NN_chr_player_v2_jewelry_diamond_chain"
+    ],
+    "tris": 156,
+    "hides": [],
+    "channels": [],
+    "defaults": {},
+    "layers": {},
+    "jslot": "neck",
+    "shape_key": "bulk"
+   }
+  },
+  "hair": {
+   "buzz": {
+    "name": "Buzz cut",
+    "collection": "NN_chr_player_v2_hair_buzz",
+    "meshes": [],
+    "tris": 0,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {
+     "head": "hair/buzz_head"
+    }
+   },
+   "fade": {
+    "name": "High-top fade",
+    "collection": "NN_chr_player_v2_hair_fade",
+    "meshes": [
+     "NN_chr_player_v2_hair_fade"
+    ],
+    "tris": 82,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {
+     "head": "hair/fade_head"
+    }
+   },
+   "cornrows": {
+    "name": "Cornrows",
+    "collection": "NN_chr_player_v2_hair_cornrows",
+    "meshes": [],
+    "tris": 0,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {
+     "head": "hair/cornrows_head"
+    }
+   },
+   "twists": {
+    "name": "Twists",
+    "collection": "NN_chr_player_v2_hair_twists",
+    "meshes": [
+     "NN_chr_player_v2_hair_twists"
+    ],
+    "tris": 282,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {
+     "head": "hair/twists_head"
+    }
+   },
+   "slicked": {
+    "name": "Slicked back",
+    "collection": "NN_chr_player_v2_hair_slicked",
+    "meshes": [
+     "NN_chr_player_v2_hair_slicked"
+    ],
+    "tris": 102,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {
+     "head": "hair/slicked_head"
+    }
+   },
+   "bald": {
+    "name": "Bald",
+    "collection": "NN_chr_player_v2_hair_bald",
+    "meshes": [],
+    "tris": 0,
+    "hides": [],
+    "channels": [
+     "R"
+    ],
+    "defaults": {
+     "R": "#0d0b0a"
+    },
+    "layers": {}
+   }
+  }
+ },
+ "atlas": {
+  "size": 256,
+  "layouts": {
+   "arm": "arm tube x 0-128 (10 faces, y = shoulder to wrist) | finger strips 24 px each from x 128, y 0-64 | hand back 128-192 x 64-128 | palm 192-256 x 64-128 | hand items 128-256 x 128-192 | jewelry tiles y 192-256",
+   "head": "head tube x 0-192 (12 faces, 4-8 = face) y 0-96 | hair shells y 96-192 | hats y 192-256 | extras x 192-256",
+   "body": "torso x 0-192 (12 faces, face 0 = back, 6 = front) y 0-96 | pelvis y 96-128 | legs x 0-80 y 128-256 | feet x 80-144 y 128-180 | neck x 144-192 y 128-160 | item extras x 192-256"
+  },
+  "materials": {
+   "M_NN_chr_player_v2_arm": "skin, arm layout (+ gloves layer)",
+   "M_NN_chr_player_v2_skin_body": "skin, body layout",
+   "M_NN_chr_player_v2_cloth_arm": "top sleeves + hands item + base/jewelry_arm, arm layout",
+   "M_NN_chr_player_v2_cloth_body": "top + bottom + shoes, body layout",
+   "M_NN_chr_player_v2_head": "head, face, hair and hats, head layout"
+  },
+  "layer_dir": "res://art/chr/player_kit_v2",
+  "base_layers": {
+   "skin_body": "base/skin_body",
+   "skin_arm": "base/skin_arm",
+   "jewelry_arm": "base/jewelry_arm"
+  },
+  "mask_rule": "mask pure R/G/B -> item colour R/G/B, white -> skin colour, black -> painted colour kept; out = shade.rgb * colour (sRGB); alpha 0 = untouched",
+  "bake_order": {
+   "skin_body": [
+    "base/skin_body"
+   ],
+   "skin_arm": [
+    "base/skin_arm",
+    "hands item 'skin_arm' layer (gloves)"
+   ],
+   "cloth_body": [
+    "top body",
+    "bottom body",
+    "shoes body"
+   ],
+   "cloth_arm": [
+    "top arm",
+    "hands arm",
+    "base/jewelry_arm"
+   ]
+  }
+ },
+ "palettes": {
+  "skin": [
+   "#f6d7c3",
+   "#ecc0a1",
+   "#e0ac69",
+   "#d39a6a",
+   "#c68642",
+   "#b07246",
+   "#a0663c",
+   "#8a5a3c",
+   "#7a4a2e",
+   "#6b4226",
+   "#553320",
+   "#3e2517"
+  ],
+  "hair": [
+   "#0d0b0a",
+   "#2b1d14",
+   "#4a3020",
+   "#7a5230",
+   "#d9b26f",
+   "#8a3a1f",
+   "#9a9a9a",
+   "#e9e4dc",
+   "#c23b5a",
+   "#3d6fb5"
+  ],
+  "cloth": [
+   "#1c1b20",
+   "#3a3a42",
+   "#7a7a80",
+   "#e6dfcd",
+   "#43465e",
+   "#2b4a7a",
+   "#5a7fa8",
+   "#2b6f5e",
+   "#3e5a2b",
+   "#6b4f2c",
+   "#b8864e",
+   "#8d2b45",
+   "#c1121f",
+   "#e76f51",
+   "#e9b949",
+   "#7b2cbf"
+  ]
+ },
+ "hand_poses": {
+  "open": {
+   "index": [
+    0,
+    0,
+    0
+   ],
+   "fingers": [
+    0,
+    0,
+    0
+   ],
+   "thumb": [
+    [
+     0,
+     0,
+     0
+    ],
+    0
+   ]
+  },
+  "relaxed": {
+   "index": [
+    14,
+    22,
+    12
+   ],
+   "fingers": [
+    20,
+    28,
+    16
+   ],
+   "thumb": [
+    [
+     10,
+     8,
+     6
+    ],
+    14
+   ]
+  },
+  "fist": {
+   "index": [
+    82,
+    98,
+    62
+   ],
+   "fingers": [
+    84,
+    100,
+    62
+   ],
+   "thumb": [
+    [
+     45,
+     40,
+     26
+    ],
+    45
+   ]
+  },
+  "guard": {
+   "index": [
+    76,
+    92,
+    56
+   ],
+   "fingers": [
+    80,
+    96,
+    60
+   ],
+   "thumb": [
+    [
+     38,
+     30,
+     22
+    ],
+    38
+   ]
+  },
+  "palm": {
+   "index": [
+    -6,
+    6,
+    4
+   ],
+   "fingers": [
+    -6,
+    6,
+    4
+   ],
+   "thumb": [
+    [
+     -4,
+     -12,
+     -14
+    ],
+    6
+   ]
+  },
+  "grab": {
+   "index": [
+    26,
+    44,
+    30
+   ],
+   "fingers": [
+    30,
+    48,
+    32
+   ],
+   "thumb": [
+    [
+     4,
+     -10,
+     -12
+    ],
+    24
+   ]
+  },
+  "point": {
+   "index": [
+    0,
+    4,
+    2
+   ],
+   "fingers": [
+    84,
+    100,
+    62
+   ],
+   "thumb": [
+    [
+     40,
+     36,
+     24
+    ],
+    42
+   ]
+  },
+  "grip_bat": {
+   "index": [
+    58,
+    76,
+    44
+   ],
+   "fingers": [
+    62,
+    80,
+    46
+   ],
+   "thumb": [
+    [
+     38,
+     36,
+     22
+    ],
+    40
+   ]
+  },
+  "grip_katana": {
+   "index": [
+    54,
+    74,
+    42
+   ],
+   "fingers": [
+    62,
+    80,
+    46
+   ],
+   "thumb": [
+    [
+     36,
+     34,
+     20
+    ],
+    38
+   ]
+  },
+  "grip_knife": {
+   "index": [
+    70,
+    90,
+    56
+   ],
+   "fingers": [
+    74,
+    92,
+    58
+   ],
+   "thumb": [
+    [
+     44,
+     40,
+     26
+    ],
+    44
+   ]
+  },
+  "pistol": {
+   "index": [
+    4,
+    10,
+    6
+   ],
+   "fingers": [
+    60,
+    84,
+    44
+   ],
+   "thumb": [
+    [
+     24,
+     18,
+     14
+    ],
+    22
+   ]
+  },
+  "pistol_fire": {
+   "index": [
+    20,
+    56,
+    30
+   ],
+   "fingers": [
+    60,
+    84,
+    44
+   ],
+   "thumb": [
+    [
+     24,
+     18,
+     14
+    ],
+    22
+   ]
+  },
+  "shotgun_fore": {
+   "index": [
+    40,
+    50,
+    26
+   ],
+   "fingers": [
+    42,
+    52,
+    28
+   ],
+   "thumb": [
+    [
+     8,
+     -6,
+     -8
+    ],
+    16
+   ]
+  },
+  "stim": {
+   "index": [
+    66,
+    86,
+    50
+   ],
+   "fingers": [
+    70,
+    88,
+    52
+   ],
+   "thumb": [
+    [
+     22,
+     30,
+     6
+    ],
+    8
+   ]
+  }
+ },
+ "weapon_poses": {
+  "fists": {
+   "main": "fist",
+   "off": "fist",
+   "idle": "guard"
+  },
+  "knife": {
+   "main": "grip_knife",
+   "off": null,
+   "socket": "grip"
+  },
+  "bat": {
+   "main": "grip_bat",
+   "off": "grip_bat",
+   "socket": "grip",
+   "off_socket": "SOCKET_NN_wpn_bat_grip_off"
+  },
+  "katana": {
+   "main": "grip_katana",
+   "off": "grip_katana",
+   "socket": "grip",
+   "off_socket": "SOCKET_NN_wpn_katana_grip_off"
+  },
+  "pistol": {
+   "main": "pistol",
+   "fire": "pistol_fire",
+   "off": null,
+   "socket": "grip_gun"
+  },
+  "shotgun": {
+   "main": "pistol",
+   "fire": "pistol_fire",
+   "off": "shotgun_fore",
+   "socket": "grip_gun",
+   "off_socket": "SOCKET_NN_wpn_shotgun_grip_off"
+  },
+  "stim": {
+   "main": "stim",
+   "off": null,
+   "socket": "grip"
+  },
+  "grab": {
+   "main": "grab",
+   "then": "fist"
+  },
+  "throw": {
+   "main": "grip_bat",
+   "release": "open"
+  },
+  "shove": {
+   "main": "palm"
+  }
+ },
+ "hand_clips": [
+  "hand_open.L",
+  "hand_relaxed.L",
+  "hand_fist.L",
+  "hand_guard.L",
+  "hand_palm.L",
+  "hand_grab.L",
+  "hand_point.L",
+  "hand_grip_bat.L",
+  "hand_grip_katana.L",
+  "hand_grip_knife.L",
+  "hand_pistol.L",
+  "hand_pistol_fire.L",
+  "hand_shotgun_fore.L",
+  "hand_stim.L",
+  "hand_clench.L",
+  "hand_release.L",
+  "hand_grab_close.L",
+  "hand_trigger_pull.L",
+  "hand_open.R",
+  "hand_relaxed.R",
+  "hand_fist.R",
+  "hand_guard.R",
+  "hand_palm.R",
+  "hand_grab.R",
+  "hand_point.R",
+  "hand_grip_bat.R",
+  "hand_grip_katana.R",
+  "hand_grip_knife.R",
+  "hand_pistol.R",
+  "hand_pistol_fire.R",
+  "hand_shotgun_fore.R",
+  "hand_stim.R",
+  "hand_clench.R",
+  "hand_release.R",
+  "hand_grab_close.R",
+  "hand_trigger_pull.R"
+ ],
+ "anim_clips": {
+  "fp_idle_hi": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_hi": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_broken_hi": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_straight_L_hi": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_L_hi": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_L_hi": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_straight_R_hi": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_R_hi": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_R_hi": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_block_hi": {
+   "len": 0.3
+  },
+  "fp_flinch_hi": {
+   "len": 0.3
+  },
+  "fp_idle_mid": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_mid": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_broken_mid": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_straight_L_mid": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_L_mid": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_L_mid": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_straight_R_mid": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_R_mid": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_R_mid": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_block_mid": {
+   "len": 0.3
+  },
+  "fp_flinch_mid": {
+   "len": 0.3
+  },
+  "fp_idle_lo": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_lo": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_guard_broken_lo": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_straight_L_lo": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_L_lo": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_L_lo": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_straight_R_lo": {
+   "len": 0.345,
+   "hit": [
+    0.075
+   ],
+   "windup": 0.075,
+   "active": 0.07,
+   "recover": 0.2
+  },
+  "fp_hook_R_lo": {
+   "len": 0.525,
+   "hit": [
+    0.15
+   ],
+   "windup": 0.15,
+   "active": 0.095,
+   "recover": 0.28
+  },
+  "fp_parry_R_lo": {
+   "len": 0.23,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_block_lo": {
+   "len": 0.3
+  },
+  "fp_flinch_lo": {
+   "len": 0.3
+  },
+  "fp_finisher_L": {
+   "len": 0.71,
+   "hit": [
+    0.21
+   ]
+  },
+  "fp_finisher_R": {
+   "len": 0.71,
+   "hit": [
+    0.21
+   ]
+  },
+  "fp_grab_reach": {
+   "len": 0.14
+  },
+  "fp_grab_hold": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_throw": {
+   "len": 0.32,
+   "hit": [
+    0.16
+   ]
+  },
+  "fp_stim": {
+   "len": 0.8,
+   "hit": [
+    0.65
+   ],
+   "note": "syringe in the LEFT hand (prototype); inject lands at 0.65 s"
+  },
+  "fp_dead": {
+   "len": 0.6
+  },
+  "fp_slip": {
+   "len": 0.19
+  },
+  "fp_knife_idle_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 51
+  },
+  "fp_knife_guard_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 36
+  },
+  "fp_knife_stab_hi": {
+   "len": 0.265,
+   "hit": [
+    0.055
+   ],
+   "windup": 0.055,
+   "active": 0.06,
+   "recover": 0.15,
+   "weapon_turn_deg": 52
+  },
+  "fp_knife_slash_L_hi": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 129
+  },
+  "fp_knife_slash_R_hi": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 93
+  },
+  "fp_knife_shank_hi": {
+   "len": 0.61,
+   "hit": [
+    0.06,
+    0.181,
+    0.303
+   ],
+   "windup": 0.06,
+   "active": 0.27,
+   "recover": 0.28,
+   "weapon_turn_deg": 51
+  },
+  "fp_knife_idle_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 54
+  },
+  "fp_knife_guard_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 35
+  },
+  "fp_knife_stab_mid": {
+   "len": 0.265,
+   "hit": [
+    0.055
+   ],
+   "windup": 0.055,
+   "active": 0.06,
+   "recover": 0.15,
+   "weapon_turn_deg": 54
+  },
+  "fp_knife_slash_L_mid": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 120
+  },
+  "fp_knife_slash_R_mid": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 100
+  },
+  "fp_knife_shank_mid": {
+   "len": 0.61,
+   "hit": [
+    0.06,
+    0.181,
+    0.303
+   ],
+   "windup": 0.06,
+   "active": 0.27,
+   "recover": 0.28,
+   "weapon_turn_deg": 57
+  },
+  "fp_knife_idle_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 55
+  },
+  "fp_knife_guard_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 35
+  },
+  "fp_knife_stab_lo": {
+   "len": 0.265,
+   "hit": [
+    0.055
+   ],
+   "windup": 0.055,
+   "active": 0.06,
+   "recover": 0.15,
+   "weapon_turn_deg": 65
+  },
+  "fp_knife_slash_L_lo": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 114
+  },
+  "fp_knife_slash_R_lo": {
+   "len": 0.37,
+   "hit": [
+    0.085
+   ],
+   "windup": 0.085,
+   "active": 0.085,
+   "recover": 0.2,
+   "weapon_turn_deg": 109
+  },
+  "fp_knife_shank_lo": {
+   "len": 0.61,
+   "hit": [
+    0.06,
+    0.181,
+    0.303
+   ],
+   "windup": 0.06,
+   "active": 0.27,
+   "recover": 0.28,
+   "weapon_turn_deg": 69
+  },
+  "fp_knife_finisher": {
+   "len": 0.71,
+   "hit": [
+    0.21
+   ],
+   "weapon_turn_deg": 56
+  },
+  "fp_bat_idle_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 7
+  },
+  "fp_bat_guard_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 9
+  },
+  "fp_bat_sweep_L_hi": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 127
+  },
+  "fp_bat_sweep_R_hi": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 130
+  },
+  "fp_bat_poke_hi": {
+   "len": 0.44,
+   "hit": [
+    0.11
+   ],
+   "windup": 0.11,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 134
+  },
+  "fp_bat_slam_hi": {
+   "len": 0.84,
+   "hit": [
+    0.3
+   ],
+   "windup": 0.3,
+   "active": 0.12,
+   "recover": 0.42,
+   "weapon_turn_deg": 55
+  },
+  "fp_bat_idle_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 25
+  },
+  "fp_bat_guard_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 11
+  },
+  "fp_bat_sweep_L_mid": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 121
+  },
+  "fp_bat_sweep_R_mid": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 124
+  },
+  "fp_bat_poke_mid": {
+   "len": 0.44,
+   "hit": [
+    0.11
+   ],
+   "windup": 0.11,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 77
+  },
+  "fp_bat_idle_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 49
+  },
+  "fp_bat_guard_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 13
+  },
+  "fp_bat_sweep_L_lo": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 124
+  },
+  "fp_bat_sweep_R_lo": {
+   "len": 0.73,
+   "hit": [
+    0.23
+   ],
+   "windup": 0.23,
+   "active": 0.14,
+   "recover": 0.36,
+   "weapon_turn_deg": 118
+  },
+  "fp_bat_poke_lo": {
+   "len": 0.44,
+   "hit": [
+    0.11
+   ],
+   "windup": 0.11,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 75
+  },
+  "fp_bat_finisher": {
+   "len": 0.71,
+   "hit": [
+    0.21
+   ],
+   "weapon_turn_deg": 58
+  },
+  "fp_katana_idle_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 32
+  },
+  "fp_katana_guard_hi": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 9
+  },
+  "fp_katana_slash_L_hi": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 132
+  },
+  "fp_katana_slash_R_hi": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 121
+  },
+  "fp_katana_thrust_hi": {
+   "len": 0.4,
+   "hit": [
+    0.09
+   ],
+   "windup": 0.09,
+   "active": 0.08,
+   "recover": 0.23,
+   "weapon_turn_deg": 90
+  },
+  "fp_katana_iai_hi": {
+   "len": 0.65,
+   "hit": [
+    0.16
+   ],
+   "windup": 0.16,
+   "active": 0.11,
+   "recover": 0.38,
+   "weapon_turn_deg": 103
+  },
+  "fp_katana_idle_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 54
+  },
+  "fp_katana_guard_mid": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 12
+  },
+  "fp_katana_slash_L_mid": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 133
+  },
+  "fp_katana_slash_R_mid": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 120
+  },
+  "fp_katana_thrust_mid": {
+   "len": 0.4,
+   "hit": [
+    0.09
+   ],
+   "windup": 0.09,
+   "active": 0.08,
+   "recover": 0.23,
+   "weapon_turn_deg": 77
+  },
+  "fp_katana_iai_mid": {
+   "len": 0.65,
+   "hit": [
+    0.16
+   ],
+   "windup": 0.16,
+   "active": 0.11,
+   "recover": 0.38,
+   "weapon_turn_deg": 104
+  },
+  "fp_katana_idle_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 52
+  },
+  "fp_katana_guard_lo": {
+   "len": 0.0167,
+   "loop": true,
+   "weapon_turn_deg": 11
+  },
+  "fp_katana_slash_L_lo": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 129
+  },
+  "fp_katana_slash_R_lo": {
+   "len": 0.45,
+   "hit": [
+    0.12
+   ],
+   "windup": 0.12,
+   "active": 0.09,
+   "recover": 0.24,
+   "weapon_turn_deg": 138
+  },
+  "fp_katana_thrust_lo": {
+   "len": 0.4,
+   "hit": [
+    0.09
+   ],
+   "windup": 0.09,
+   "active": 0.08,
+   "recover": 0.23,
+   "weapon_turn_deg": 75
+  },
+  "fp_katana_iai_lo": {
+   "len": 0.65,
+   "hit": [
+    0.16
+   ],
+   "windup": 0.16,
+   "active": 0.11,
+   "recover": 0.38,
+   "weapon_turn_deg": 123
+  },
+  "fp_katana_finisher": {
+   "len": 0.71,
+   "hit": [
+    0.21
+   ],
+   "weapon_turn_deg": 57
+  },
+  "fp_pistol_idle_hi": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_pistol_fire_hi": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_shotgun_idle_hi": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_shotgun_fire_hi": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_pistol_idle_mid": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_pistol_fire_mid": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_shotgun_idle_mid": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_shotgun_fire_mid": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_pistol_idle_lo": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_pistol_fire_lo": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_shotgun_idle_lo": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fp_shotgun_fire_lo": {
+   "len": 0.14,
+   "hit": [
+    0.0
+   ]
+  },
+  "fp_weapon_throw": {
+   "len": 0.32,
+   "hit": [
+    0.12
+   ],
+   "weapon_turn_deg": 43
+  },
+  "tp_idle": {
+   "len": 2.0,
+   "loop": true
+  },
+  "tp_guard": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "fin_fists_cross": {
+   "len": 1.3,
+   "hit": [
+    0.42
+   ],
+   "note": "rear-hand cross; target reels at 0.42 s"
+  },
+  "fin_fists_uppercut": {
+   "len": 1.25,
+   "hit": [
+    0.44
+   ],
+   "note": "lead uppercut; target lifts at 0.44 s"
+  },
+  "fin_knife": {
+   "len": 1.45,
+   "hit": [
+    0.45,
+    0.69
+   ],
+   "note": "grab at 0.20 s, stabs at 0.45 and 0.69 s, shove at 0.92 s",
+   "weapon_turn_deg": 28
+  },
+  "fin_bat": {
+   "len": 1.5,
+   "hit": [
+    0.48
+   ],
+   "note": "overhead slam lands at 0.48 s",
+   "weapon_turn_deg": 48
+  },
+  "fin_katana": {
+   "len": 1.4,
+   "hit": [
+    0.43
+   ],
+   "note": "neck-height cut right to left at 0.43 s (decapitation)",
+   "weapon_turn_deg": 45
+  },
+  "tp_grab_hold": {
+   "len": 0.0167,
+   "loop": true
+  },
+  "tp_throw": {
+   "len": 0.95,
+   "hit": [
+    0.32
+   ],
+   "note": "release at 0.32 s"
+  }
+ },
+ "anim_rules": {
+  "fps": 60,
+  "fp": "fp_* = prototype arm motion as bone rotations (arm + finger bones only); keep FPArmRig on; one clip per stance height (_hi/_mid/_lo)",
+  "tp": "tp_* / fin_* = full body with planted feet; 'hit' = seconds from the start when the blow lands",
+  "stance_blend": "blend the _hi/_mid/_lo versions of a clip while the stance flick is in transit"
+ },
+ "face": {
+  "moods": [
+   "calm",
+   "angry",
+   "smirk",
+   "hurt"
+  ],
+  "eyes": [
+   "default",
+   "narrow",
+   "round",
+   "heavy"
+  ],
+  "brows": [
+   "thick",
+   "thin",
+   "arched",
+   "bushy"
+  ],
+  "mouth": [
+   "flat",
+   "full",
+   "wide",
+   "small"
+  ],
+  "facial_hair": [
+   "none",
+   "stubble",
+   "mustache",
+   "goatee",
+   "beard"
+  ],
+  "scar": [
+   "none",
+   "brow",
+   "cheek",
+   "nose"
+  ],
+  "layers": "face/eyes_{shape}_{mood}, face/brows_{shape}_{mood} (R = hair colour), face/mouth_{shape}_{mood}, face/fhair_{id} (R = hair colour), face/scar_{id}",
+  "bake_order": [
+   "base/skin_head",
+   "hair 'head' layer (R = hair colour)",
+   "fhair",
+   "eyes",
+   "brows",
+   "mouth",
+   "scar",
+   "hat 'head' layer"
+  ],
+  "rules": "hair meshes hide under a head-slot item; chains: set shape key 'bulk' to the worn top's chain_bulk"
+ },
+ "sockets": {
+  "neck": "NN_chr_player_v2_SOCKET_neck",
+  "head_top": "NN_chr_player_v2_SOCKET_head_top",
+  "face": "NN_chr_player_v2_SOCKET_face",
+  "grip.L": "NN_chr_player_v2_SOCKET_grip.L",
+  "grip_gun.L": "NN_chr_player_v2_SOCKET_grip_gun.L",
+  "wrist.L": "NN_chr_player_v2_SOCKET_wrist.L",
+  "grip.R": "NN_chr_player_v2_SOCKET_grip.R",
+  "grip_gun.R": "NN_chr_player_v2_SOCKET_grip_gun.R",
+  "wrist.R": "NN_chr_player_v2_SOCKET_wrist.R"
+ },
+ "default_look": {
+  "skin": "#8a5a3c",
+  "top": {
+   "id": "hoodie",
+   "colors": null
+  },
+  "bottom": {
+   "id": "track_pants",
+   "colors": null
+  },
+  "shoes": {
+   "id": "low_tops",
+   "colors": null
+  },
+  "hands": {
+   "id": "wraps",
+   "colors": null
+  },
+  "jewelry": [],
+  "hair": "buzz"
+ },
+ "rules": {
+  "equip": "show the item's collection meshes, hide every body region listed in its 'hides', re-bake the atlases the item paints",
+  "first_person": "FP shows arm_lower, hand, the hands item, wrist / ring jewelry and the top's sleeve meshes (plus arm_upper when the top doesn't hide it)"
+ }
+}

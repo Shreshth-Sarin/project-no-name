@@ -10,7 +10,7 @@ extends Node3D
 ## kit's own arm lengths (the first-person rig stretches the real arms). A simple leg swing from the head bob stands
 ## in for a walk cycle. Look and jewelry come from GameData like PlayerBody; call redress() after a change.
 
-const KIT := "res://art/chr/NN_chr_player_kit.glb"
+const KIT := "res://art/chr/NN_chr_player_v2_kit.glb"
 const LAYER_BITS := 1 << (PlanarMirror.MIRROR_ONLY_LAYER - 1)
 
 var player: FPPlayer
@@ -34,8 +34,8 @@ func setup(p: FPPlayer) -> void:
 	body = kit as PlayerBody
 	body.first_person = false
 	add_child(body)
+	body.force_layers(LAYER_BITS)
 	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
-		mi.layers = LAYER_BITS
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_skel = body.find_child("Skeleton3D", true, false)
 	for i in 2:

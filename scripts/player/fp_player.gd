@@ -15,7 +15,11 @@ const EYE_HEIGHT := 1.62
 const MOUSE_K := 0.0011
 const PITCH_LIMIT := 1.2
 const STANCE_CAM_Y := [0.03, 0.0, -0.09]
-const STANCE_PITCH := [0.05, 0.0, -0.07]
+## Camera tilt per stance (high / mid / low), radians, on top of the automatic aim at the chest. The prototype had
+## 0.05 / 0 / -0.07; raised Dec 11 2026 so the CAMERA carries the stance height: with an opponent 1.6 m away the head,
+## chest and lower torso each sit a few degrees below the middle of the screen, and the two-handed weapon clips are
+## authored nearly level in camera space (kit_v2_author.py CAM_HIT, kit_v2_animrig.py NN_STANCE_CAM use the same numbers).
+const STANCE_PITCH := [0.08, 0.0, -0.14]
 
 ## Raw mouse motion in screen pixels while captured. PlayerCombat listens for the stance flick.
 signal look_input(relative: Vector2)
@@ -138,6 +142,7 @@ func _process(delta: float) -> void:
 	look_vy = Fight.damp(look_vy, 0.0, 10.0, rdt)
 	# ── camera (prototype updateCamera, first-person branch) ──
 	var tt := Fight.real_ms() * 0.001
+	@warning_ignore("shadowed_variable_base_class")
 	var tr := Fight.trauma * Fight.trauma
 	var sy := (sin(tt * 37.1) + sin(tt * 23.7 + 1.3)) * 0.5 * tr * 0.045
 	var spt := (sin(tt * 41.3 + 2.1) + sin(tt * 29.9)) * 0.5 * tr * 0.045
