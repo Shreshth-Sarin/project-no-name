@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_rope_line.res" id="1_gib5g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7305g"]
+
+[node name="usa_rope_line" type="MeshInstance3D" unique_id=1595421398]
+mesh = ExtResource("1_gib5g")
+metadata/extras = {
+"nn_item_id": 250.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "barrier"
+}
+
+[node name="NN_env_kit_usa_rope_line" type="StaticBody3D" parent="." unique_id=1138563443]
+transform = Transform3D(2.1, 0, 0, 0, 0.95, 0, 0, 0, 0.2, 0, 0.475, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_rope_line" unique_id=1856659727]
+shape = SubResource("BoxShape3D_7305g")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_floor_snow.res" id="1_dxgpl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rn3r6"]
+
+[node name="usa_floor_snow" type="MeshInstance3D" unique_id=1993971693]
+mesh = ExtResource("1_dxgpl")
+metadata/extras = {
+"nn_item_id": 201.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_usa_floor_snow" type="StaticBody3D" parent="." unique_id=897926537]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_floor_snow" unique_id=738235958]
+shape = SubResource("BoxShape3D_rn3r6")

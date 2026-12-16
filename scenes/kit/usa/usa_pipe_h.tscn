@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_pipe_h.res" id="1_473mi"]
+
+[node name="usa_pipe_h" type="MeshInstance3D" unique_id=322656287]
+mesh = ExtResource("1_473mi")
+metadata/extras = {
+"nn_item_id": 105.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall"
+}

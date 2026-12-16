@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/stairs_1m.res" id="1_q6xut"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fkdjb"]
+
+[node name="stairs_1m" type="MeshInstance3D" unique_id=1860125071]
+mesh = ExtResource("1_q6xut")
+metadata/extras = {
+"nn_item_id": 25.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_stairs_1m" type="StaticBody3D" parent="." unique_id=1040735456]
+transform = Transform3D(2, 0, 0, 0, 0.2236068, -0.99999994, 0, 0.1118034, 1.9999999, 0, 0.3881966, -0.055901706)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_stairs_1m" unique_id=152064117]
+shape = SubResource("BoxShape3D_fkdjb")

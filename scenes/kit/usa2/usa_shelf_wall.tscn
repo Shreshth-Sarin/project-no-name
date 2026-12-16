@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_shelf_wall.res" id="1_wm3um"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48xxg"]
+
+[node name="usa_shelf_wall" type="MeshInstance3D" unique_id=473298477]
+mesh = ExtResource("1_wm3um")
+metadata/extras = {
+"nn_item_id": 225.0,
+"nn_kit": "usa2",
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "breakable"
+}
+
+[node name="NN_env_kit_usa_shelf_wall" type="StaticBody3D" parent="." unique_id=212878603]
+transform = Transform3D(2, 0, 0, 0, 2.2, 0, 0, 0, 0.45000005, 0, 1.1, 1.225)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_shelf_wall" unique_id=1826987949]
+shape = SubResource("BoxShape3D_48xxg")

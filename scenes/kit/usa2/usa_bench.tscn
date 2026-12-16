@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_bench.res" id="1_e1j84"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owijf"]
+
+[node name="usa_bench" type="MeshInstance3D" unique_id=661668513]
+mesh = ExtResource("1_e1j84")
+metadata/extras = {
+"nn_item_id": 237.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "light_physics"
+}
+
+[node name="NN_env_kit_usa_bench" type="StaticBody3D" parent="." unique_id=1718921375]
+transform = Transform3D(1.8, 0, 0, 0, 0.9, 0, 0, 0, 0.45999998, 0, 0.45, -0.009999998)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_bench" unique_id=1807719327]
+shape = SubResource("BoxShape3D_owijf")

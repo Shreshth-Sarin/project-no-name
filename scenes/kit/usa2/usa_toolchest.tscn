@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_toolchest.res" id="1_2s5cw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k5eq7"]
+
+[node name="usa_toolchest" type="MeshInstance3D" unique_id=849630422]
+mesh = ExtResource("1_2s5cw")
+metadata/extras = {
+"nn_item_id": 219.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "throw_target"
+}
+
+[node name="NN_env_kit_usa_toolchest" type="StaticBody3D" parent="." unique_id=1450945483]
+transform = Transform3D(1.2, 0, 0, 0, 1.1, 0, 0, 0, 0.5, 0, 0.55, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_toolchest" unique_id=16506622]
+shape = SubResource("BoxShape3D_k5eq7")

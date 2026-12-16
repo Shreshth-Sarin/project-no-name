@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_crane_hook.res" id="1_arqyh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ecr5n"]
+
+[node name="usa_crane_hook" type="MeshInstance3D" unique_id=55438063]
+mesh = ExtResource("1_arqyh")
+metadata/extras = {
+"nn_item_id": 212.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "animated"
+}
+
+[node name="NN_env_kit_usa_crane_hook" type="StaticBody3D" parent="." unique_id=1813758867]
+transform = Transform3D(0.65, 0, 0, 0, 1.1500001, 0, 0, 0, 0.4, 0.024999991, 3.4750001, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crane_hook" unique_id=1704351185]
+shape = SubResource("BoxShape3D_ecr5n")

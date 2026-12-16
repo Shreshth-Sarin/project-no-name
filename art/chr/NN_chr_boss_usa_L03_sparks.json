@@ -1,0 +1,305 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L03_sparks",
+ "boss": "Sparks",
+ "level": "usa_L03",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (17 bones; copied from Lil' Ronnie's file)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L03_sparks_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    256
+   ],
+   "material": "M_NN_chr_boss_usa_L03_sparks_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L03_sparks_base_body",
+  "tris": 1444,
+  "note": "underwear painted on, so nothing is bare when clothes come off",
+  "meshes": {
+   "NN_chr_boss_usa_L03_sparks_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L03_sparks_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "hat/welding_mask": {
+   "name": "Welding mask (pushed up)",
+   "category": "hat",
+   "id": "welding_mask",
+   "player_slot": "jewelry:hat",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 176,
+   "collection": "NN_chr_boss_usa_L03_sparks_hat_welding_mask",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_hat_welding_mask": {
+     "bone": "head",
+     "role": "hat"
+    },
+    "NN_chr_boss_usa_L03_sparks_hat_welding_mask_band": {
+     "bone": "head",
+     "role": "hat"
+    }
+   }
+  },
+  "top/coveralls": {
+   "name": "Burnt coveralls (top half)",
+   "category": "top",
+   "id": "coveralls",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 592,
+   "collection": "NN_chr_boss_usa_L03_sparks_top_coveralls",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L03_sparks_top_coveralls_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/coveralls": {
+   "name": "Burnt coveralls (legs)",
+   "category": "bottom",
+   "id": "coveralls",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L03_sparks_bottom_coveralls",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_bottom_coveralls_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L03_sparks_bottom_coveralls_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L03_sparks_bottom_coveralls_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L03_sparks_bottom_coveralls_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L03_sparks_bottom_coveralls_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "gloves/welding": {
+   "name": "Welding gauntlets",
+   "category": "gloves",
+   "id": "welding",
+   "player_slot": "gloves (new slot)",
+   "detachable": true,
+   "hides_body_roles": [
+    "hand"
+   ],
+   "tris": 200,
+   "collection": "NN_chr_boss_usa_L03_sparks_gloves_welding",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_gloves_welding.L": {
+     "bone": "hand.L",
+     "role": "glove"
+    },
+    "NN_chr_boss_usa_L03_sparks_gloves_welding.R": {
+     "bone": "hand.R",
+     "role": "glove"
+    }
+   }
+  },
+  "shoes/work_boots": {
+   "name": "Steel-toe work boots",
+   "category": "shoes",
+   "id": "work_boots",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [
+    "foot"
+   ],
+   "tris": 192,
+   "collection": "NN_chr_boss_usa_L03_sparks_shoes_work_boots",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_shoes_work_boots.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L03_sparks_shoes_work_boots.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    }
+   }
+  },
+  "prop/cutting_torch": {
+   "name": "Cutting torch (lit)",
+   "category": "prop",
+   "id": "cutting_torch",
+   "player_slot": "prop (right hand)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 120,
+   "collection": "NN_chr_boss_usa_L03_sparks_prop_cutting_torch",
+   "meshes": {
+    "NN_chr_boss_usa_L03_sparks_prop_cutting_torch": {
+     "bone": "hand.R",
+     "role": "prop"
+    },
+    "NN_chr_boss_usa_L03_sparks_prop_cutting_torch_flame": {
+     "bone": "hand.R",
+     "role": "prop_glow"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "hat/welding_mask",
+  "top/coveralls",
+  "bottom/coveralls",
+  "gloves/welding",
+  "shoes/work_boots",
+  "prop/cutting_torch"
+ ],
+ "glow_meshes": [
+  "NN_chr_boss_usa_L03_sparks_prop_cutting_torch_flame"
+ ],
+ "tris": {
+  "file_total": 3104,
+  "dressed_visible": 1876
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (BossBody.knock_off)",
+  "glow": "meshes in glow_meshes carry nn_glow = true: make them unshaded / emissive (their atlas rect is unlit)",
+  "player": "top / bottom / shoes replace the player's item of that category; jewelry and props fit the player's fists / head"
+ },
+ "gimmick": {
+  "name": "Blackout",
+  "how": "at the start of each mark he trips the breaker (usa_breaker_panel, pack 2): 8 s of darkness, only the torch glow and the tells show; feints +10",
+  "counter": "punch the breaker panel 3 times to bring the lights back, or play the tells",
+  "glow": "prop/cutting_torch flame mesh is nn_glow: give it an OmniLight3D (blue-white, range ~3 m) parented to the hand"
+ },
+ "fly_off_suggested": {
+  "hat/welding_mask": "first posture break",
+  "gloves/welding": "first finisher",
+  "prop/cutting_torch": "last finisher (loot)"
+ },
+ "curve": {
+  "marks": 2,
+  "windup_ms": [
+   480,
+   700
+  ],
+  "feints": 0.22,
+  "feints_blackout": 0.32,
+  "unblockables": 0.14,
+  "hp_per_mark": 180,
+  "damage": 14
+ },
+ "crew": "goons in coveralls / work gloves / welding masks pushed up (goon kit dress code L03)"
+}

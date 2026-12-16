@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_pigeon_coop.res" id="1_cfal4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24r88"]
+
+[node name="usa_pigeon_coop" type="MeshInstance3D" unique_id=69779791]
+mesh = ExtResource("1_cfal4")
+metadata/extras = {
+"nn_item_id": 242.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "cover"
+}
+
+[node name="NN_env_kit_usa_pigeon_coop" type="StaticBody3D" parent="." unique_id=135822160]
+transform = Transform3D(2, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_pigeon_coop" unique_id=1231590866]
+shape = SubResource("BoxShape3D_24r88")

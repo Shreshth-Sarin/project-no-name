@@ -1,0 +1,308 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L04_cashbox",
+ "boss": "Cashbox",
+ "level": "usa_L04",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (17 bones; copied from Lil' Ronnie's file)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L04_cashbox_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    256
+   ],
+   "material": "M_NN_chr_boss_usa_L04_cashbox_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L04_cashbox_base_body",
+  "tris": 1444,
+  "note": "underwear painted on, so nothing is bare when clothes come off",
+  "meshes": {
+   "NN_chr_boss_usa_L04_cashbox_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L04_cashbox_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "face/readers": {
+   "name": "Reading glasses",
+   "category": "face",
+   "id": "readers",
+   "player_slot": "jewelry:face",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 104,
+   "collection": "NN_chr_boss_usa_L04_cashbox_face_readers",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_face_readers": {
+     "bone": "head",
+     "role": "jwl_face"
+    }
+   }
+  },
+  "neck/cuban_chain": {
+   "name": "Gold cuban chain",
+   "category": "neck",
+   "id": "cuban_chain",
+   "player_slot": "jewelry:neck",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 112,
+   "collection": "NN_chr_boss_usa_L04_cashbox_neck_cuban_chain",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_neck_cuban_chain": {
+     "bone": "spine",
+     "role": "jwl_neck"
+    }
+   }
+  },
+  "apron/store_apron": {
+   "name": "Store apron",
+   "category": "apron",
+   "id": "store_apron",
+   "player_slot": "apron (new slot, over the top)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 400,
+   "collection": "NN_chr_boss_usa_L04_cashbox_apron_store_apron",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_apron_store_apron_bib": {
+     "bone": "spine",
+     "role": "apron"
+    },
+    "NN_chr_boss_usa_L04_cashbox_apron_store_apron_skirt": {
+     "bone": "hips",
+     "role": "apron"
+    }
+   }
+  },
+  "top/tracksuit": {
+   "name": "Maroon tracksuit jacket",
+   "category": "top",
+   "id": "tracksuit",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 616,
+   "collection": "NN_chr_boss_usa_L04_cashbox_top_tracksuit",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L04_cashbox_top_tracksuit_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/tracksuit": {
+   "name": "Maroon track pants",
+   "category": "bottom",
+   "id": "tracksuit",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L04_cashbox_bottom_tracksuit_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "shoes/slides": {
+   "name": "Slides (over socks)",
+   "category": "shoes",
+   "id": "slides",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [],
+   "tris": 136,
+   "collection": "NN_chr_boss_usa_L04_cashbox_shoes_slides",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_shoes_slides.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L04_cashbox_shoes_slides.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    }
+   }
+  },
+  "ear/pencil": {
+   "name": "Pencil behind the ear",
+   "category": "ear",
+   "id": "pencil",
+   "player_slot": "jewelry:ear (new slot)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 24,
+   "collection": "NN_chr_boss_usa_L04_cashbox_ear_pencil",
+   "meshes": {
+    "NN_chr_boss_usa_L04_cashbox_ear_pencil": {
+     "bone": "head",
+     "role": "jwl_ear"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "face/readers",
+  "neck/cuban_chain",
+  "apron/store_apron",
+  "top/tracksuit",
+  "bottom/tracksuit",
+  "shoes/slides",
+  "ear/pencil"
+ ],
+ "glow_meshes": [],
+ "tris": {
+  "file_total": 3216,
+  "dressed_visible": 2348
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (BossBody.knock_off)",
+  "glow": "meshes in glow_meshes carry nn_glow = true: make them unshaded / emissive (their atlas rect is unlit)",
+  "player": "top / bottom / shoes replace the player's item of that category; jewelry and props fit the player's fists / head"
+ },
+ "gimmick": {
+  "name": "Under the counter",
+  "how": "step more than 3 m away and he ducks behind the register (usa_counter attach 'behind') and fires 2 shells at body height, then reloads for 2.5 s",
+  "counter": "slip each blast or put a shelf between you (usa_shelf soaks pellets and breaks); punish the reload",
+  "weapon": "use the existing shotgun weapon model (art/wpn, the shotgunner's) on SOCKET_grip.R / grip.L; not part of this file"
+ },
+ "fly_off_suggested": {
+  "ear/pencil": "first unblocked hit",
+  "face/readers": "hit that leaves him at 60 % of the mark",
+  "apron/store_apron": "first finisher",
+  "neck/cuban_chain": "second finisher (loot)"
+ },
+ "curve": {
+  "marks": 3,
+  "windup_ms": [
+   460,
+   680
+  ],
+  "feints": 0.25,
+  "unblockables": 0.16,
+  "hp_per_mark": 180,
+  "damage": 15
+ },
+ "crew": "goons in tracksuits / store aprons / fitted caps (goon kit dress code L04)"
+}

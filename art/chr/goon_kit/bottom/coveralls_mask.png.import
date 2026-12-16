@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dn6afluaghcso"
+path="res://.godot/imported/coveralls_mask.png-2e6112569bb31ea6e7ef1643bbe533ac.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/bottom/coveralls_mask.png"
+dest_files=["res://.godot/imported/coveralls_mask.png-2e6112569bb31ea6e7ef1643bbe533ac.image"]
+
+[params]
+

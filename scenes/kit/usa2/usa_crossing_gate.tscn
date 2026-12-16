@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_crossing_gate.res" id="1_3t2bo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_438mk"]
+
+[node name="usa_crossing_gate" type="MeshInstance3D" unique_id=1671915293]
+mesh = ExtResource("1_3t2bo")
+metadata/extras = {
+"nn_item_id": 233.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "train"
+}
+
+[node name="NN_env_kit_usa_crossing_gate" type="StaticBody3D" parent="." unique_id=1761435883]
+transform = Transform3D(0.5, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crossing_gate" unique_id=166671024]
+shape = SubResource("BoxShape3D_438mk")

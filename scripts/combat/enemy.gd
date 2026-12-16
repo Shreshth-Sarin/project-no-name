@@ -49,6 +49,13 @@ var yaw := 0.0
 var vel := Vector3.ZERO
 var kv := Vector3.ZERO
 var y := 0.0
+## Floor height under us (world y of global_position). 0 on flat levels; multi-storey levels (L06 roofs, stairs,
+## the L07 stage) ask Fight.ground_at. y above is the body's offset from this floor (jumps, throws, falls).
+var ground := 0.0
+var level_id := ""                           ## set before adding: "usa_L03" etc. dresses goons in the level's look (GoonGen.generate_level)
+var role := ""                               ## set before adding: a level_looks sub-pool ("bodyguards" in usa_L06)
+var _over_ledge := false                     ## thrown over a rooftop parapet: no walls stop the body while it falls
+var _sink := false                           ## thrown into the harbour: the body sinks instead of landing
 var fall := 0.0
 var walk := 0.0
 var recover_dur := 0.0
@@ -101,6 +108,7 @@ var boss_body                                ## BossBody (scripts/chr/boss_body.
 var _sk: Skeleton3D                          ## the skeleton the pose drives (goon kit or boss model); null = box body
 var _fly_done := {}                          ## boss items already knocked off (def.fly_off)
 var _breaks := 0
+var _hits_in := 0                            ## hits that got through (fly_off "hit")
 var _finishers := 0
 var look: Dictionary = {}                    ## set before adding to use a fixed look (else generated from a random seed)
 var armor := []                              ## worn armor pieces: { id, hp, hp_max, heights, guard } (EnemyDefs.ARMOR)
@@ -237,7 +245,10 @@ func _build_kit() -> void:
 	body = GoonBody.new()
 	_vis.add_child(body)
 	if look.is_empty():
-		look = GoonGen.generate(def.archetype, randi() % 100000)
+		if level_id != "":
+			look = GoonGen.generate_level(def.archetype, randi() % 100000, level_id, role)
+		else:
+			look = GoonGen.generate(def.archetype, randi() % 100000)
 	if build_override != "" and build_override in GoonGen.manifest().archetypes[def.archetype].builds:
 		look.build = build_override
 	# the build changes the numbers (health, speed, combos...): EnemyDefs.BUILDS
@@ -486,7 +497,9 @@ func _process(delta: float) -> void:
 		"enter":
 			var to_e := entry - global_position
 			to_e.y = 0.0
-			if to_e.length() < 0.7 or entry == Vector3.INF:
+			# Dec 14: give up the walk-in after 2.5 s (it takes ~1 s). A prop between the door and its entry point
+			# (L06 DOOR_01's trash bags) held a goon in "enter" forever: unhittable, and the area never cleared.
+			if to_e.length() < 0.7 or entry == Vector3.INF or now - st > 2500.0:
 				set_state(idle_state())
 			else:
 				mv = to_e.normalized() * sp
@@ -594,8 +607,8 @@ func _process(delta: float) -> void:
 	vel.z = Fight.damp(vel.z, mv.z, 10.0, dt)
 	var pos := global_position + (vel + kv) * dt
 	kv *= exp(-dt * 7.0)
-	pos = Fight.collide(pos, 0.38 * scale_f)
-	global_position = Vector3(pos.x, 0.0, pos.z)
+	pos = Fight.collide(pos, 0.38 * scale_f, ground)
+	global_position = _on_ground(pos, false)
 	_pose(dt)
 
 
@@ -711,6 +724,9 @@ func take_hit(a: Dictionary, data: AttackData) -> void:
 	Fight.hitstop(110.0 if M.get("unblock", false) else (62.0 if a.kind == &"hook" else 42.0))
 	Fight.shake(0.2 if a.kind == &"hook" else 0.12)
 	Fight.fov_kick += 1.2 if a.kind == &"hook" else 0.6
+	if not armored:
+		_hits_in += 1
+		_fly_off_check("hit")
 	_fly_off_check("hp")
 	if hp <= 0.0:
 		hp = 0.0
@@ -839,6 +855,7 @@ func _fly_off_check(kind: String) -> void:
 		var due := false
 		match kind:
 			"hp": due = hp / hp_max <= float(ev.at)
+			"hit": due = _hits_in >= int(ev.at)
 			"break": due = _breaks >= int(ev.at)
 			"finisher": due = _finishers >= int(ev.at)
 		if not due:
@@ -988,11 +1005,27 @@ func kill(dir: Vector3, force: float, gore_part := "") -> void:
 ## Prototype updateDead(): fly, spin, land, slide; a fast body hitting a wall stops dead.
 func _update_dead(dt: float) -> void:
 	var pos := global_position + kv * dt
+	if landed and y > 0.05 and not _sink:          # slid off an edge: fall again
+		landed = false
+	if _over_ledge:                                  # over a parapet: falls past the roof edge, out of sight (L06)
+		if not landed:
+			y += vy * dt
+			vy -= 25.0 * dt
+			yaw += spin * dt
+			if y < -7.0:
+				visible = false
+				landed = true
+				Fight.play("thud", [])
+		global_position = Vector3(pos.x, ground, pos.z)
+		return
 	if not landed:
 		y += vy * dt
 		vy -= 25.0 * dt
 		yaw += spin * dt
-		if y <= 0.0:
+		if _sink and y <= -0.9:                  # the harbour: gone under
+			visible = false
+			landed = true
+		elif y <= 0.0 and not _sink:
 			y = 0.0
 			vy = 0.0
 			landed = true
@@ -1002,14 +1035,14 @@ func _update_dead(dt: float) -> void:
 				Fight.gore.pool(global_position.x, global_position.z, 1.6 if is_boss else 1.1)
 	else:
 		kv *= exp(-dt * 5.0)
-	var pushed := Fight.collide(pos, 0.4)
+	var pushed := pos if _over_ledge else Fight.collide(pos, 0.4, ground)
 	if pushed.distance_to(pos) > 0.0001 and kv.length() > 4.0:
 		var n := pushed - pos
 		n.y = 0.0
 		if Fight.gore and n.length() > 0.0001:
-			Fight.gore.wall_splat(Vector3(pushed.x, 0.9, pushed.z) - n.normalized() * 0.42, n.normalized(), 0.8)
+			Fight.gore.wall_splat(Vector3(pushed.x, ground + 0.9, pushed.z) - n.normalized() * 0.42, n.normalized(), 0.8)
 		kv *= 0.2
-	global_position = Vector3(pushed.x, 0.0, pushed.z)
+	global_position = _on_ground(pushed, true)
 
 
 # ───────────── pose (prototype poseEnemy) ─────────────
@@ -1415,7 +1448,8 @@ func grab_by_player() -> void:
 func _update_grabbed() -> void:
 	var p := Fight.player
 	var f := Vector3(-sin(p.yaw), 0.0, -cos(p.yaw))
-	global_position = Vector3(p.global_position.x + f.x * 1.05, 0.0, p.global_position.z + f.z * 1.05)
+	ground = p.global_position.y
+	global_position = Vector3(p.global_position.x + f.x * 1.05, ground, p.global_position.z + f.z * 1.05)
 	yaw = atan2(f.x, f.z)
 	y = -0.32
 	inside = true
@@ -1496,7 +1530,9 @@ func _update_thrown(dt: float) -> void:
 			kv *= 0.6
 	# environment kills (the fan): checked before walls, the fan sits in one
 	for hz in Fight.hazards:
-		if (hz.aabb as AABB).grow(0.35).has_point(Vector3(pos.x, 1.2, pos.z)):
+		if hz.get("off", false):
+			continue
+		if (hz.aabb as AABB).grow(0.5).has_point(Vector3(pos.x, ground + 1.2, pos.z)):   # 0.5: before the 0.45 wall push
 			_hazard_kill(hz, pos)
 			return
 	# crates / glass / boards break when a body goes through them
@@ -1504,14 +1540,14 @@ func _update_thrown(dt: float) -> void:
 		if is_instance_valid(b) and not b.broken and Vector2(b.global_position.x - pos.x, b.global_position.z - pos.z).length() < b.radius + 0.35:
 			b.smash(Vector3(kv.x, 0.0, kv.z).normalized())
 			kv *= 0.7
-	var pushed := Fight.collide(pos, 0.45)
+	var pushed := Fight.collide(pos, 0.45, ground)
 	if pushed.distance_to(pos) > 0.0001 and speed > 5.0 and not _splatted:
 		var n := pushed - pos
 		n.y = 0.0
-		global_position = Vector3(pushed.x, 0.0, pushed.z)
+		global_position = _on_ground(pushed, true)
 		_wall_splat(n.normalized() if n.length() > 0.0001 else -Vector3(kv.x, 0.0, kv.z).normalized())
 		return
-	global_position = Vector3(pushed.x, 0.0, pushed.z)
+	global_position = _on_ground(pushed, true)
 	if y <= 0.0:
 		y = 0.0
 		vy = 0.0
@@ -1550,9 +1586,18 @@ func _wall_splat(n: Vector3) -> void:
 		set_state("down")
 
 
-## Thrown into a hazard (L01: the exhaust fan). Instant kill, the head goes.
+## Thrown into a hazard. Instant kill. By kind (Fight.hazards[].kind, level_alley / level_hazards):
+##   fan*          the head goes (L01, L03 booth fans)
+##   water         splash, the body sinks (L02 harbour)
+##   ledge*        over the parapet, a long fall to the street (L06)
+##   elec*         a shower of sparks, the body drops smoking (L06 fences)
+##   train / car   hit at speed: the body flies (L05 el train, L03 alley car)
 func _hazard_kill(hz: Dictionary, at: Vector3) -> void:
-	global_position = Vector3(at.x, 0.0, at.z)
+	var kind := String(hz.get("kind", "fan"))
+	if not kind.begins_with("fan"):
+		_hazard_kill_other(hz, kind, at)
+		return
+	global_position = Vector3(at.x, ground, at.z)
 	Fight.hitstop(140.0)
 	Fight.shake(0.9)
 	Fight.flash = 0.35
@@ -1563,15 +1608,71 @@ func _hazard_kill(hz: Dictionary, at: Vector3) -> void:
 	var out := Vector3(global_position.x - c.x, 0.0, global_position.z - c.z).normalized()
 	if out.length() < 0.5:
 		out = -Vector3(kv.x, 0.0, kv.z).normalized()
-	Fight.burst(Vector3(c.x, 1.3, c.z), out, 40, 6.0)
+	Fight.burst(Vector3(c.x, ground + 1.3, c.z), out, 40, 6.0)
 	if Fight.gore:
-		Fight.gore.wall_splat(Vector3(c.x, 1.4, c.z), out, 1.4)
+		Fight.gore.wall_splat(Vector3(c.x, ground + 1.4, c.z), out, 1.4)
 		Fight.gore.floor_splat(global_position.x, global_position.z, 1.2)
 	Fight.callout(String(hz.get("callout", "FAN'D")), "big")
 	Fight.stats["env_kills"] = int(Fight.stats.get("env_kills", 0)) + 1
 	decap_next = true
 	hp = 0.0
 	kill(out, 3.0)
+
+
+func _hazard_kill_other(hz: Dictionary, kind: String, at: Vector3) -> void:
+	var c: Vector3 = (hz.aabb as AABB).get_center()
+	var dir := Vector3(kv.x, 0.0, kv.z).normalized()
+	if dir.length() < 0.5:
+		dir = Vector3(at.x - c.x, 0.0, at.z - c.z).normalized()
+	global_position = Vector3(at.x, ground, at.z)
+	Fight.hitstop(120.0)
+	Fight.shake(0.7)
+	Fight.stats["env_kills"] = int(Fight.stats.get("env_kills", 0)) + 1
+	Fight.callout(String(hz.get("callout", "OUT")), "big")
+	hp = 0.0
+	if kind == "water":
+		Fight.play("splash", [Fight.pan_for(self)])
+		Fight.burst(Vector3(at.x, ground + 0.2, at.z), Vector3.UP, 30, 4.0)
+		kill(dir, 2.0)
+		_sink = true
+		vy = 2.5
+	elif kind.begins_with("ledge"):
+		Fight.play("crash", [0.3])
+		var out: Vector3 = hz.get("out", dir)
+		_over_ledge = true
+		kill(out, 5.0)
+		vy = 5.5
+		Fight.readout("OVER THE EDGE", "good")
+	elif kind.begins_with("elec"):
+		Fight.flash = 0.5
+		Fight.play("metal")
+		Fight.sparks(Vector3(at.x, ground + 1.2, at.z), Color("#7fe8ff"), 30, 6.0)
+		Fight.glitch(0.5)
+		kill(-dir, 2.0)
+	else:                                            # train / car: thrown into traffic
+		var hv: Vector3 = hz.get("vel", dir * 20.0)
+		Fight.play("splat", [Fight.pan_for(self)])
+		Fight.play("crash", [0.4])
+		Fight.burst(Vector3(at.x, ground + 1.2, at.z), hv.normalized(), 40, 7.0)
+		if Fight.gore:
+			Fight.gore.floor_splat(at.x, at.z, 1.3)
+		kill(hv.normalized() + dir * 0.3, minf(16.0, hv.length() * 0.6))
+	if hz.has("on_kill") and (hz.on_kill as Callable).is_valid():
+		(hz.on_kill as Callable).call(self)
+
+
+## Keep us on the floor under pos (Fight.ground_at). airborne: a fall keeps the body where it is in the air (y goes
+## up by the drop and gravity brings it down), so a body thrown off a roof falls the whole way.
+func _on_ground(pos: Vector3, airborne: bool) -> Vector3:
+	var ref := ground
+	if airborne and y > 0.0:
+		ref = ground + minf(y, 0.6)
+	var g := Fight.ground_at(pos.x, pos.z, ref)
+	if absf(g - ground) > 0.0005:
+		if airborne:
+			y += ground - g
+		ground = g
+	return Vector3(pos.x, ground, pos.z)
 
 
 

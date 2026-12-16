@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_dumpster_lid.res" id="1_k7d5c"]
+
+[node name="usa_dumpster_lid" type="MeshInstance3D" unique_id=224511820]
+mesh = ExtResource("1_k7d5c")
+metadata/extras = {
+"nn_item_id": 125.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "attach",
+"nn_tags": "animated"
+}

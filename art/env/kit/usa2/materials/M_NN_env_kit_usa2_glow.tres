@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ps2/ps2_surface.gdshader" id="1_o7jup"]
+[ext_resource type="Texture2D" path="res://art/env/kit/usa2/textures/NN_env_kit_usa2_atlas.res" id="2_kkws1"]
+[ext_resource type="Texture2D" path="res://art/env/kit/usa2/textures/NN_env_kit_usa2_emit.res" id="3_ubcxb"]
+
+[resource]
+resource_name = "M_NN_env_kit_usa2_glow"
+render_priority = 0
+shader = ExtResource("1_o7jup")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_tex = ExtResource("2_kkws1")
+shader_parameter/use_vertex_color = false
+shader_parameter/snap_amount = 1.0
+shader_parameter/self_lit = 0.0
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.0
+shader_parameter/emission_tex = ExtResource("3_ubcxb")

@@ -29,6 +29,7 @@ var weapon: Node3D
 var _meshes := {}                                ## mesh name (Blender name, with ".") → MeshInstance3D
 var _attach := {}                                ## bone name → BoneAttachment3D
 var _gone := {}                                  ## detached gore parts
+var _bake_token := 0                             ## the latest atlas request; older background bakes are ignored
 
 
 func _init() -> void:
@@ -70,7 +71,12 @@ func apply_look(l: Dictionary, atlas: Texture2D = null) -> void:
 	var show := GoonGen.visible(look, m)
 	for n in _meshes:
 		(_meshes[n] as MeshInstance3D).visible = show.has(n)
-	material.set_shader_parameter("albedo_tex", atlas if atlas else _bake())
+	if atlas:
+		_bake_token += 1
+		material.set_shader_parameter("albedo_tex", atlas)
+	else:
+		kit.visible = false                          # Dec 14: hidden until its atlas is ready (a frame or two, in the doorway)
+		_bake_async()
 	KitBuilds.apply(skeleton, kit, m.builds[look.get("build", "standard")], m.builds[m.default_look.get("build", "standard")])
 	var arch: Dictionary = m.archetypes.get(look.get("archetype", "goon"), {})
 	kit.scale = Vector3.ONE * BASE_SCALE         # archetype.scale is applied by the Enemy (its prototype scale)
@@ -94,6 +100,22 @@ func _bake() -> Texture2D:
 	return KitBaker.bake(LAYER_DIR, Vector2i(sz[0], sz[1]), GoonGen.layers(look, m), look.skin)
 
 
+## Dec 14: the same bake on a worker thread (KitBaker.bake_async); the atlas goes on when it's ready. Spawning a goon
+## and every change of his damage look used to bake on the main thread: the spawn and hit hitches.
+func _bake_async() -> void:
+	var m := GoonGen.manifest()
+	var sz: Array = m.atlas.size
+	_bake_token += 1
+	KitBaker.bake_async(LAYER_DIR, Vector2i(sz[0], sz[1]), GoonGen.layers(look, m), look.skin, _on_atlas.bind(_bake_token))
+
+
+func _on_atlas(tex: Texture2D, token: int) -> void:
+	if token != _bake_token:
+		return
+	material.set_shader_parameter("albedo_tex", tex)
+	kit.visible = true
+
+
 ## Damage looks (re-bakes; identical looks are cached). bruise / blood: none|light|heavy; mood: calm|angry|smirk|hurt|dead.
 func set_damage(bruise: String, blood: String, mood: String) -> void:
 	if look.is_empty():
@@ -103,7 +125,7 @@ func set_damage(bruise: String, blood: String, mood: String) -> void:
 	look.face.bruise = bruise
 	look.face.mood = mood
 	look.blood = blood
-	material.set_shader_parameter("albedo_tex", _bake())
+	_bake_async()
 
 
 func bone_global(bone: String) -> Transform3D:

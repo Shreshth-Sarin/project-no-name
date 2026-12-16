@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bry1p5slitstf"
+path="res://.godot/imported/suit_pants_mask.png-633b8d7cf592f53b6f06f96798faa6b8.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/bottom/suit_pants_mask.png"
+dest_files=["res://.godot/imported/suit_pants_mask.png-633b8d7cf592f53b6f06f96798faa6b8.image"]
+
+[params]
+

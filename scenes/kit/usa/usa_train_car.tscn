@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_train_car.res" id="1_lc2h7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iyo1e"]
+
+[node name="usa_train_car" type="MeshInstance3D" unique_id=106738168]
+mesh = ExtResource("1_lc2h7")
+metadata/extras = {
+"nn_item_id": 144.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "hazard,kill,animated"
+}
+
+[node name="NN_env_kit_usa_train_car" type="StaticBody3D" parent="." unique_id=737315433]
+transform = Transform3D(15, 0, 0, 0, 3.4, 0, 0, 0, 2.9, 0, 1.7, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_train_car" unique_id=371684719]
+shape = SubResource("BoxShape3D_iyo1e")

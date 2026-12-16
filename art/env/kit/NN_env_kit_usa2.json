@@ -1,0 +1,1744 @@
+{
+ "file": "NN_env_kit_usa2.glb",
+ "region": "usa",
+ "pack": 2,
+ "atlas": "NN_env_kit_usa2_atlas.png",
+ "emission": "NN_env_kit_usa2_emit.png",
+ "tile_px": 32,
+ "atlas_px": 256,
+ "companion": "NN_env_kit_usa.json (pack 1: core modules 0-33, USA region 100+). This pack: item ids 200+.",
+ "grid": {
+  "cell_size_godot": [
+   2.0,
+   3.0,
+   2.0
+  ],
+  "cell_center": {
+   "x": true,
+   "y": false,
+   "z": true
+  },
+  "facade_front": "same as pack 1: visible face on the cell's +Z edge (Blender y = -1); rotate in 90-degree steps"
+ },
+ "materials": {
+  "M_NN_env_kit_usa2_floor": "tinted per level (palette.floor)",
+  "M_NN_env_kit_usa2_wall": "tinted per level (palette.wall)",
+  "M_NN_env_kit_usa2_accent": "tinted per level (palette.accent)",
+  "M_NN_env_kit_usa2_prop": "fixed colours",
+  "M_NN_env_kit_usa2_neon": "emissive; tinted per level (palette.neon)",
+  "M_NN_env_kit_usa2_glow": "emissive, fixed",
+  "M_NN_env_kit_usa2_cutout": "alpha clip 0.5, double-sided",
+  "M_NN_env_kit_usa2_glass": "alpha blend 0.45"
+ },
+ "palette_note": "Tint these 8 materials with the same level palette as pack 1's M_NN_env_kit_<slot> (same slot names).",
+ "atlas_slots": {
+  "wall_main": [
+   0,
+   0
+  ],
+  "wall_main_dmg": [
+   1,
+   0
+  ],
+  "wall_upper": [
+   2,
+   0
+  ],
+  "wall_base": [
+   3,
+   0
+  ],
+  "trim": [
+   4,
+   0
+  ],
+  "cap_top": [
+   5,
+   0
+  ],
+  "wall_side": [
+   6,
+   0
+  ],
+  "concrete": [
+   7,
+   0
+  ],
+  "floor_main": [
+   0,
+   1
+  ],
+  "floor_alt": [
+   1,
+   1
+  ],
+  "floor_drain": [
+   2,
+   1
+  ],
+  "sidewalk": [
+   3,
+   1
+  ],
+  "curb": [
+   4,
+   1
+  ],
+  "floor_marking": [
+   5,
+   1
+  ],
+  "stair_tread": [
+   6,
+   1
+  ],
+  "stair_riser": [
+   7,
+   1
+  ],
+  "door": [
+   0,
+   2
+  ],
+  "door_frame": [
+   1,
+   2
+  ],
+  "shutter": [
+   2,
+   2
+  ],
+  "window_dark": [
+   3,
+   2
+  ],
+  "window_lit": [
+   4,
+   2
+  ],
+  "window_boarded": [
+   5,
+   2
+  ],
+  "vent_low": [
+   6,
+   2
+  ],
+  "plywood": [
+   7,
+   2
+  ],
+  "metal_dark": [
+   0,
+   3
+  ],
+  "metal_grate": [
+   1,
+   3
+  ],
+  "chainlink": [
+   2,
+   3
+  ],
+  "warning": [
+   3,
+   3
+  ],
+  "glass": [
+   4,
+   3
+  ],
+  "wall_hole": [
+   5,
+   3
+  ],
+  "dark": [
+   6,
+   3
+  ],
+  "dock_side": [
+   7,
+   3
+  ],
+  "container_side": [
+   0,
+   4
+  ],
+  "container_end": [
+   1,
+   4
+  ],
+  "dock_yellow": [
+   2,
+   4
+  ],
+  "fish_crate": [
+   3,
+   4
+  ],
+  "net": [
+   4,
+   4
+  ],
+  "steel": [
+   5,
+   4
+  ],
+  "car_shell": [
+   6,
+   4
+  ],
+  "tool_red": [
+   7,
+   4
+  ],
+  "breaker": [
+   0,
+   5
+  ],
+  "plastic": [
+   1,
+   5
+  ],
+  "shelf_goods": [
+   2,
+   5
+  ],
+  "cooler_door": [
+   3,
+   5
+  ],
+  "counter_front": [
+   4,
+   5
+  ],
+  "gas_pump": [
+   5,
+   5
+  ],
+  "canopy_fascia": [
+   6,
+   5
+  ],
+  "lamp2": [
+   7,
+   5
+  ],
+  "ice_chest": [
+   0,
+   6
+  ],
+  "crossing_sign": [
+   1,
+   6
+  ],
+  "wood_slat": [
+   2,
+   6
+  ],
+  "stave": [
+   3,
+   6
+  ],
+  "podium": [
+   4,
+   6
+  ],
+  "truss": [
+   5,
+   6
+  ],
+  "flag": [
+   6,
+   6
+  ],
+  "hedge": [
+   7,
+   6
+  ],
+  "skyline": [
+   0,
+   7
+  ],
+  "tarp": [
+   1,
+   7
+  ],
+  "suv_body": [
+   2,
+   7
+  ],
+  "snow": [
+   3,
+   7
+  ],
+  "planks": [
+   4,
+   7
+  ],
+  "water": [
+   5,
+   7
+  ],
+  "floor_vinyl": [
+   6,
+   7
+  ],
+  "grass": [
+   7,
+   7
+  ]
+ },
+ "core_rows": "rows 0-3 are a pixel copy of pack 1's core rows (same slot names and positions)",
+ "region_slots": [
+  "container_side",
+  "container_end",
+  "dock_yellow",
+  "fish_crate",
+  "net",
+  "steel",
+  "car_shell",
+  "tool_red",
+  "breaker",
+  "plastic",
+  "shelf_goods",
+  "cooler_door",
+  "counter_front",
+  "gas_pump",
+  "canopy_fascia",
+  "lamp2",
+  "ice_chest",
+  "crossing_sign",
+  "wood_slat",
+  "stave",
+  "podium",
+  "truss",
+  "flag",
+  "hedge",
+  "skyline",
+  "tarp",
+  "suv_body",
+  "snow",
+  "planks",
+  "water",
+  "floor_vinyl",
+  "grass"
+ ],
+ "modules": {
+  "usa_floor_planks": {
+   "node": "NN_env_kit_usa_floor_planks",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "wet dock planks (pier decks, terraces)",
+   "tags": [],
+   "levels": [
+    "L02",
+    "L06"
+   ],
+   "tris": 2,
+   "item_id": 200,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_floor_snow": {
+   "node": "NN_env_kit_usa_floor_snow",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "snowed-over yard with tyre tracks",
+   "tags": [],
+   "levels": [
+    "L03"
+   ],
+   "tris": 2,
+   "item_id": 201,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_floor_vinyl": {
+   "node": "NN_env_kit_usa_floor_vinyl",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "store checker vinyl",
+   "tags": [],
+   "levels": [
+    "L04"
+   ],
+   "tris": 2,
+   "item_id": 202,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_floor_grass": {
+   "node": "NN_env_kit_usa_floor_grass",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "mown lawn with stripes",
+   "tags": [],
+   "levels": [
+    "L07"
+   ],
+   "tris": 2,
+   "item_id": 203,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_floor_water": {
+   "node": "NN_env_kit_usa_floor_water",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "harbour water 0.9 m below the deck; its collider blocks walking (Godot: tag water = knock-off / fall kill)",
+   "tags": [
+    "water",
+    "blocking"
+   ],
+   "levels": [
+    "L02"
+   ],
+   "tris": 2,
+   "item_id": 204,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_pier_edge": {
+   "node": "NN_env_kit_usa_pier_edge",
+   "layer": "floor",
+   "snap": "edge",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "pier edge on the cell's front: timber fascia down to the water, cap beam, two piles",
+   "tags": [],
+   "levels": [
+    "L02"
+   ],
+   "tris": 48,
+   "item_id": 205,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_tent": {
+   "node": "NN_env_kit_usa_tent",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "blue tarp tent 2.2 x 1.6 x 1.3 (lines alley A); opening faces -Y",
+   "tags": [],
+   "levels": [
+    "L01"
+   ],
+   "tris": 11,
+   "item_id": 206,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_container_red": {
+   "node": "NN_env_kit_usa_container_red",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "shipping container 6 x 2.44 x 2.6 (red); stackable (pivot bottom centre), ends = doors",
+   "tags": [
+    "cover",
+    "throw_target"
+   ],
+   "levels": [
+    "L02",
+    "L03"
+   ],
+   "tris": 10,
+   "item_id": 207,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_container_blue": {
+   "node": "NN_env_kit_usa_container_blue",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "shipping container 6 x 2.44 x 2.6 (blue); stackable (pivot bottom centre), ends = doors",
+   "tags": [
+    "cover",
+    "throw_target"
+   ],
+   "levels": [
+    "L02",
+    "L03"
+   ],
+   "tris": 10,
+   "item_id": 208,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bollard": {
+   "node": "NN_env_kit_usa_bollard",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "mooring bollard (0.6 m), ties the catwalk ropes",
+   "tags": [],
+   "levels": [
+    "L02"
+   ],
+   "tris": 56,
+   "item_id": 209,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_fish_crate": {
+   "node": "NN_env_kit_usa_fish_crate",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fish crate on ice 0.8 x 0.5 x 0.35: breakable, stack two or three",
+   "tags": [
+    "breakable",
+    "light_physics"
+   ],
+   "levels": [
+    "L02"
+   ],
+   "tris": 10,
+   "item_id": 210,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_net_hang": {
+   "node": "NN_env_kit_usa_net_hang",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fishing net hung on a wall (2 x 2.2 m cutout, sags out 0.25 m); mount at z ~0.4",
+   "tags": [],
+   "levels": [
+    "L02"
+   ],
+   "tris": 4,
+   "item_id": 211,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_crane_hook": {
+   "node": "NN_env_kit_usa_crane_hook",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "crane hook block on a chain hanging from z 9 to 3.2 (boss court dressing; Hank's hook theme)",
+   "tags": [
+    "animated"
+   ],
+   "levels": [
+    "L02"
+   ],
+   "tris": 80,
+   "item_id": 212,
+   "attach": {
+    "sway_pivot": {
+     "info": "rotate here for a slow sway",
+     "pos_godot": [
+      0,
+      9.0,
+      0
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_bd_cranes": {
+   "node": "NN_env_kit_usa_bd_cranes",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: two container cranes (62 x 42 m silhouette, faces -Y); put it 40-80 m past the pier",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L02"
+   ],
+   "tris": 64,
+   "item_id": 213,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_ferry": {
+   "node": "NN_env_kit_usa_bd_ferry",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: a ferry across the water, lit windows (44 x 12 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L02"
+   ],
+   "tris": 12,
+   "item_id": 214,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_car_lift": {
+   "node": "NN_env_kit_usa_car_lift",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "two-post car lift (4 x 3.7 m), arms at 1.4 m; a usa_car / usa_car_shell sits at attach.car",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 100,
+   "item_id": 215,
+   "attach": {
+    "car": {
+     "info": "car pivot on the lift arms",
+     "pos_godot": [
+      0,
+      1.5,
+      0
+     ]
+    }
+   },
+   "colliders": 2
+  },
+  "usa_car_shell": {
+   "node": "NN_env_kit_usa_car_shell",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "stripped sedan shell on jack stands, hood up (4.4 m, front = -Y): cover + throw target",
+   "tags": [
+    "cover",
+    "throw_target"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 68,
+   "item_id": 216,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_engine_hoist": {
+   "node": "NN_env_kit_usa_engine_hoist",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "engine hoist (cherry picker) with an engine block on the chain (2 x 0.9 x 2.3 m)",
+   "tags": [],
+   "levels": [
+    "L03"
+   ],
+   "tris": 76,
+   "item_id": 217,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_welding_cart": {
+   "node": "NN_env_kit_usa_welding_cart",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "welding cart with gas bottle and torch (Sparks' station); attach.torch = blue arc light / sparks FX",
+   "tags": [
+    "light"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 106,
+   "item_id": 218,
+   "attach": {
+    "torch": {
+     "info": "blue-white flicker light + spark particles",
+     "pos_godot": [
+      0.25,
+      1.05,
+      0.3
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_toolchest": {
+   "node": "NN_env_kit_usa_toolchest",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "rolling red tool chest (1.2 x 0.5 x 1.1); throw target",
+   "tags": [
+    "throw_target"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 58,
+   "item_id": 219,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_breaker_panel": {
+   "node": "NN_env_kit_usa_breaker_panel",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "breaker panel (0.7 x 1.0 m): BREAKABLE, 3 hits; Sparks trips it for blackouts, punching it brings the lights back",
+   "tags": [
+    "breakable",
+    "hazard_source",
+    "blackout"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 22,
+   "item_id": 220,
+   "attach": {
+    "spark": {
+     "info": "spark burst when broken / tripped",
+     "pos_godot": [
+      0,
+      0.5,
+      1.22
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_booth_sheet": {
+   "node": "NN_env_kit_usa_booth_sheet",
+   "layer": "addon",
+   "snap": "edge",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "paint-booth plastic sheeting (2 x 3 m, hangs from a rail on the cell's front edge, blocks walking)",
+   "tags": [
+    "glass",
+    "cover"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 24,
+   "item_id": 221,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bd_mountains": {
+   "node": "NN_env_kit_usa_bd_mountains",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: Rocky Mountain ridge with snow caps (90 x 30 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 36,
+   "item_id": 222,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_freight": {
+   "node": "NN_env_kit_usa_bd_freight",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: freight train on an embankment (84 x 7 m), loco headlight",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L03"
+   ],
+   "tris": 19,
+   "item_id": 223,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_shelf": {
+   "node": "NN_env_kit_usa_shelf",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "store gondola shelf 2 x 0.6 x 1.6: BREAKABLE (throw goons into it; soaks shotgun pellets)",
+   "tags": [
+    "breakable",
+    "cover",
+    "pellet_block"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 10,
+   "item_id": 224,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_shelf_wall": {
+   "node": "NN_env_kit_usa_shelf_wall",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "wall shelving 2 x 0.45 x 2.2 against a facade (stock room, store walls)",
+   "tags": [
+    "breakable"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 8,
+   "item_id": 225,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_cooler": {
+   "node": "NN_env_kit_usa_cooler",
+   "layer": "addon",
+   "snap": "wall",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "drinks cooler, 2 glass doors (2 x 0.8 x 2.2): the glass is BREAKABLE (glass_panes are a separate glass layer)",
+   "tags": [
+    "breakable",
+    "glass",
+    "light"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 46,
+   "item_id": 226,
+   "attach": {
+    "light": {
+     "info": "cool white fill (the cooler glows)",
+     "pos_godot": [
+      0,
+      1.4,
+      2.2
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_counter": {
+   "node": "NN_env_kit_usa_counter",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "register counter 2.4 x 0.7 x 1.05 with the register (Cashbox's cover); front = -Y, he stands behind (+Y)",
+   "tags": [
+    "cover",
+    "pellet_block"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 52,
+   "item_id": 227,
+   "attach": {
+    "behind": {
+     "info": "boss duck spot (fires over the top)",
+     "pos_godot": [
+      0,
+      0,
+      -0.9
+     ]
+    },
+    "shotgun": {
+     "info": "shotgun under the counter",
+     "pos_godot": [
+      0.6,
+      0.7,
+      -0.3
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_gas_pump": {
+   "node": "NN_env_kit_usa_gas_pump",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "gas pump on its island (1.2 x 0.6 x 1.95): cover; throw target",
+   "tags": [
+    "cover",
+    "throw_target"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 44,
+   "item_id": 228,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_canopy": {
+   "node": "NN_env_kit_usa_canopy",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fuel canopy 8 x 6 m, roof at 4.2-4.8 m on two columns, four recessed lights underneath",
+   "tags": [
+    "light"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 62,
+   "item_id": 229,
+   "attach": {
+    "light_0": {
+     "info": "SpotLight3D down, cool white (fluorescent)",
+     "pos_godot": [
+      -2,
+      4.15,
+      1.5
+     ]
+    },
+    "light_1": {
+     "info": "SpotLight3D down, cool white (fluorescent)",
+     "pos_godot": [
+      2,
+      4.15,
+      1.5
+     ]
+    },
+    "light_2": {
+     "info": "SpotLight3D down, cool white (fluorescent)",
+     "pos_godot": [
+      -2,
+      4.15,
+      -1.5
+     ]
+    },
+    "light_3": {
+     "info": "SpotLight3D down, cool white (fluorescent)",
+     "pos_godot": [
+      2,
+      4.15,
+      -1.5
+     ]
+    }
+   },
+   "colliders": 2
+  },
+  "usa_ice_chest": {
+   "node": "NN_env_kit_usa_ice_chest",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "ICE chest freezer 1.4 x 0.8 x 1.1 (forecourt); cover",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 10,
+   "item_id": 230,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bd_refinery": {
+   "node": "NN_env_kit_usa_bd_refinery",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: refinery stacks, tanks and two burning flare stacks (80 x 34 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 68,
+   "item_id": 231,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_interchange": {
+   "node": "NN_env_kit_usa_bd_interchange",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: highway interchange ramps on columns (96 x 18 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L04"
+   ],
+   "tris": 134,
+   "item_id": 232,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_crossing_gate": {
+   "node": "NN_env_kit_usa_crossing_gate",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "level-crossing gate base + post; the arm is usa_crossing_arm at attach.arm (lowers before the train)",
+   "tags": [
+    "train"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 32,
+   "item_id": 233,
+   "attach": {
+    "arm": {
+     "info": "usa_crossing_arm hinge; rotate about Blender Y (arm down = along +X)",
+     "pos_godot": [
+      0,
+      1.1,
+      0.18
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_crossing_arm": {
+   "node": "NN_env_kit_usa_crossing_arm",
+   "layer": "setpiece",
+   "snap": "attach",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "crossing gate arm, 6 m red / white (pivot = hinge, arm along +X, two red lamps)",
+   "tags": [
+    "train",
+    "animated"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 80,
+   "item_id": 234,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_crossing_bell": {
+   "node": "NN_env_kit_usa_crossing_bell",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "crossbuck post with two flashing lamps and a bell (4.2 m); attach.lamps = flash lights (keep their light off pure red in the boss court)",
+   "tags": [
+    "train",
+    "light"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 112,
+   "item_id": 235,
+   "attach": {
+    "lamps": {
+     "info": "alternating flash, 3 s before the train (the bell)",
+     "pos_godot": [
+      0,
+      2.6,
+      0.2
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_turnstile": {
+   "node": "NN_env_kit_usa_turnstile",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "station turnstile (1.0 x 0.3 x 1.0 cabinet + 3-arm rotor); a row of them is a chokepoint",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 34,
+   "item_id": 236,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bench": {
+   "node": "NN_env_kit_usa_bench",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "platform bench 1.8 m (wood slats, steel legs)",
+   "tags": [
+    "light_physics"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 48,
+   "item_id": 237,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bd_el_line": {
+   "node": "NN_env_kit_usa_bd_el_line",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: elevated line vanishing into the fog with a lit train (90 x 12 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L05"
+   ],
+   "tris": 80,
+   "item_id": 238,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_water_tower": {
+   "node": "NN_env_kit_usa_water_tower",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "rooftop water tower: tank 3.2 m wide at 4-7.2 m on four legs, cone roof, lamp (roof court landmark)",
+   "tags": [
+    "cover",
+    "light"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 172,
+   "item_id": 239,
+   "attach": {
+    "light": {
+     "info": "warm lamp on the tank",
+     "pos_godot": [
+      0,
+      6.2,
+      1.75
+     ]
+    }
+   },
+   "colliders": 2
+  },
+  "usa_skylight": {
+   "node": "NN_env_kit_usa_skylight",
+   "layer": "floor",
+   "snap": "floor",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "skylight 2 x 2 (curb + pitched glass): BREAKABLE, drops you a floor (Godot opens the floor below)",
+   "tags": [
+    "breakable",
+    "glass",
+    "drop_floor"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 58,
+   "item_id": 240,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_roof_shed": {
+   "node": "NN_env_kit_usa_roof_shed",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "rooftop stair shed 2.4 x 2 x 2.6 with a steel door (front = -Y); doubles as a spawn door (attach.door)",
+   "tags": [
+    "spawn_door"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 64,
+   "item_id": 241,
+   "attach": {
+    "door": {
+     "info": "door_leaf pivot (pack 1) flush with the front",
+     "pos_godot": [
+      -0.5,
+      0,
+      1.0
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_pigeon_coop": {
+   "node": "NN_env_kit_usa_pigeon_coop",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "pigeon coop on legs 2 x 1 x 1.6 (wood + chain-link front)",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 64,
+   "item_id": 242,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_glass_rail": {
+   "node": "NN_env_kit_usa_glass_rail",
+   "layer": "addon",
+   "snap": "edge",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "terrace glass railing 2 x 1.1 m on the cell's front edge (steel posts + top rail)",
+   "tags": [
+    "glass",
+    "breakable"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 46,
+   "item_id": 243,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_pool_cover": {
+   "node": "NN_env_kit_usa_pool_cover",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "penthouse pool with its winter cover, 4 x 6 m (2 x 3 cells, centred); walkable cover",
+   "tags": [
+    "walkable"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 52,
+   "item_id": 244,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_bd_skyline": {
+   "node": "NN_env_kit_usa_bd_skyline",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: Manhattan-style skyscraper wall (110 x 95 m), lit windows (reference 9)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L06"
+   ],
+   "tris": 36,
+   "item_id": 245,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_podium": {
+   "node": "NN_env_kit_usa_podium",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "lectern with a fictional gold-star emblem (0.8 x 0.55 x 1.2) + mic; blocks frontal hits (the Commander's shield)",
+   "tags": [
+    "cover",
+    "boss_shield"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 40,
+   "item_id": 246,
+   "attach": {
+    "sign_spot": {
+     "info": "boss stands here to sign an executive order (2 s)",
+     "pos_godot": [
+      0,
+      0,
+      -0.55
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_press_riser": {
+   "node": "NN_env_kit_usa_press_riser",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "press riser 4 x 2 x 0.6 with three TV cameras on tripods (behind the rope line)",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 162,
+   "item_id": 247,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_stage_deck": {
+   "node": "NN_env_kit_usa_stage_deck",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "stage deck 8 x 4 x 1.0 m (4 x 2 cells) with front steps; podium goes on top (north end of the lawn)",
+   "tags": [
+    "walkable"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 42,
+   "item_id": 248,
+   "attach": {},
+   "colliders": 2
+  },
+  "usa_stage_truss": {
+   "node": "NN_env_kit_usa_stage_truss",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "stage truss goalpost 8.8 x 6.4 m with four floodlights (white light only; no red / yellow in a boss arena)",
+   "tags": [
+    "light"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 72,
+   "item_id": 249,
+   "attach": {
+    "flood_0": {
+     "info": "SpotLight3D aimed down-forward at the stage, white 5600 K",
+     "pos_godot": [
+      -3,
+      5.8,
+      0.35
+     ]
+    },
+    "flood_1": {
+     "info": "SpotLight3D aimed down-forward at the stage, white 5600 K",
+     "pos_godot": [
+      -1,
+      5.8,
+      0.35
+     ]
+    },
+    "flood_2": {
+     "info": "SpotLight3D aimed down-forward at the stage, white 5600 K",
+     "pos_godot": [
+      1,
+      5.8,
+      0.35
+     ]
+    },
+    "flood_3": {
+     "info": "SpotLight3D aimed down-forward at the stage, white 5600 K",
+     "pos_godot": [
+      3,
+      5.8,
+      0.35
+     ]
+    }
+   },
+   "colliders": 2
+  },
+  "usa_rope_line": {
+   "node": "NN_env_kit_usa_rope_line",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "rope-line barrier 2 m: two chrome stanchions + navy belt (holds the crowd cards back)",
+   "tags": [
+    "barrier"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 104,
+   "item_id": 250,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_flagpole": {
+   "node": "NN_env_kit_usa_flagpole",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "8 m flagpole with a flag (double-sided) and a gold ball",
+   "tags": [
+    "animated"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 56,
+   "item_id": 251,
+   "attach": {
+    "flag": {
+     "info": "flag hoist corner; Godot can wave it with a vertex shader",
+     "pos_godot": [
+      0,
+      7.6,
+      0
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_metal_detector": {
+   "node": "NN_env_kit_usa_metal_detector",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "security metal-detector arch (walk through; side columns collide)",
+   "tags": [
+    "checkpoint"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 36,
+   "item_id": 252,
+   "attach": {},
+   "colliders": 2
+  },
+  "usa_hedge": {
+   "node": "NN_env_kit_usa_hedge",
+   "layer": "prop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "clipped hedge block 2 x 0.8 x 1.2 (garden maze / low cover)",
+   "tags": [
+    "cover"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 10,
+   "item_id": 253,
+   "attach": {},
+   "colliders": 1
+  },
+  "usa_suv": {
+   "node": "NN_env_kit_usa_suv",
+   "layer": "setpiece",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "black motorcade SUV 5.1 m (front = -Y): parked cover or the arrival set piece; strobes blue / white only",
+   "tags": [
+    "cover",
+    "throw_target",
+    "animated"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 142,
+   "item_id": 254,
+   "attach": {
+    "headlights": {
+     "info": "two SpotLight3D forward",
+     "pos_godot": [
+      0,
+      0.85,
+      2.56
+     ]
+    },
+    "strobes": {
+     "info": "grille strobes, alternate blue / white",
+     "pos_godot": [
+      0,
+      1.0,
+      2.4
+     ]
+    }
+   },
+   "colliders": 1
+  },
+  "usa_bd_dome": {
+   "node": "NN_env_kit_usa_bd_dome",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: floodlit domed government building (fictional) 70 x 46 m",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 65,
+   "item_id": 255,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_obelisk": {
+   "node": "NN_env_kit_usa_bd_obelisk",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: floodlit obelisk (fictional monument) 10 x 62 m",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L07"
+   ],
+   "tris": 5,
+   "item_id": 256,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_palms": {
+   "node": "NN_env_kit_usa_bd_palms",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: a row of tall LA palms (70 x 26 m silhouette)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L01"
+   ],
+   "tris": 66,
+   "item_id": 257,
+   "attach": {},
+   "colliders": 0
+  },
+  "usa_bd_overpass": {
+   "node": "NN_env_kit_usa_bd_overpass",
+   "layer": "backdrop",
+   "snap": "free",
+   "region": "usa",
+   "kit": "usa2",
+   "desc": "fog card: freeway overpass on columns with car lights (100 x 14 m)",
+   "tags": [
+    "backdrop"
+   ],
+   "levels": [
+    "L01"
+   ],
+   "tris": 52,
+   "item_id": 258,
+   "attach": {},
+   "colliders": 0
+  }
+ },
+ "gridmap": [
+  "usa_floor_planks",
+  "usa_floor_snow",
+  "usa_floor_vinyl",
+  "usa_floor_grass",
+  "usa_floor_water",
+  "usa_pier_edge",
+  "usa_booth_sheet",
+  "usa_skylight",
+  "usa_glass_rail"
+ ],
+ "scenes": [
+  "usa_tent",
+  "usa_container_red",
+  "usa_container_blue",
+  "usa_bollard",
+  "usa_fish_crate",
+  "usa_net_hang",
+  "usa_crane_hook",
+  "usa_bd_cranes",
+  "usa_bd_ferry",
+  "usa_car_lift",
+  "usa_car_shell",
+  "usa_engine_hoist",
+  "usa_welding_cart",
+  "usa_toolchest",
+  "usa_breaker_panel",
+  "usa_bd_mountains",
+  "usa_bd_freight",
+  "usa_shelf",
+  "usa_shelf_wall",
+  "usa_cooler",
+  "usa_counter",
+  "usa_gas_pump",
+  "usa_canopy",
+  "usa_ice_chest",
+  "usa_bd_refinery",
+  "usa_bd_interchange",
+  "usa_crossing_gate",
+  "usa_crossing_arm",
+  "usa_crossing_bell",
+  "usa_turnstile",
+  "usa_bench",
+  "usa_bd_el_line",
+  "usa_water_tower",
+  "usa_roof_shed",
+  "usa_pigeon_coop",
+  "usa_pool_cover",
+  "usa_bd_skyline",
+  "usa_podium",
+  "usa_press_riser",
+  "usa_stage_deck",
+  "usa_stage_truss",
+  "usa_rope_line",
+  "usa_flagpole",
+  "usa_metal_detector",
+  "usa_hedge",
+  "usa_suv",
+  "usa_bd_dome",
+  "usa_bd_obelisk",
+  "usa_bd_palms",
+  "usa_bd_overpass"
+ ],
+ "by_level": {
+  "L01": [
+   "usa_tent",
+   "usa_bd_palms",
+   "usa_bd_overpass"
+  ],
+  "L02": [
+   "usa_floor_planks",
+   "usa_floor_water",
+   "usa_pier_edge",
+   "usa_container_red",
+   "usa_container_blue",
+   "usa_bollard",
+   "usa_fish_crate",
+   "usa_net_hang",
+   "usa_crane_hook",
+   "usa_bd_cranes",
+   "usa_bd_ferry"
+  ],
+  "L03": [
+   "usa_floor_snow",
+   "usa_container_red",
+   "usa_container_blue",
+   "usa_car_lift",
+   "usa_car_shell",
+   "usa_engine_hoist",
+   "usa_welding_cart",
+   "usa_toolchest",
+   "usa_breaker_panel",
+   "usa_booth_sheet",
+   "usa_bd_mountains",
+   "usa_bd_freight"
+  ],
+  "L04": [
+   "usa_floor_vinyl",
+   "usa_shelf",
+   "usa_shelf_wall",
+   "usa_cooler",
+   "usa_counter",
+   "usa_gas_pump",
+   "usa_canopy",
+   "usa_ice_chest",
+   "usa_bd_refinery",
+   "usa_bd_interchange"
+  ],
+  "L05": [
+   "usa_crossing_gate",
+   "usa_crossing_arm",
+   "usa_crossing_bell",
+   "usa_turnstile",
+   "usa_bench",
+   "usa_bd_el_line"
+  ],
+  "L06": [
+   "usa_floor_planks",
+   "usa_water_tower",
+   "usa_skylight",
+   "usa_roof_shed",
+   "usa_pigeon_coop",
+   "usa_glass_rail",
+   "usa_pool_cover",
+   "usa_bd_skyline"
+  ],
+  "L07": [
+   "usa_floor_grass",
+   "usa_podium",
+   "usa_press_riser",
+   "usa_stage_deck",
+   "usa_stage_truss",
+   "usa_rope_line",
+   "usa_flagpole",
+   "usa_metal_detector",
+   "usa_hedge",
+   "usa_suv",
+   "usa_bd_dome",
+   "usa_bd_obelisk"
+  ]
+ },
+ "notes": [
+  "Backdrops (usa_bd_*) are fog cards: flat silhouettes facing Blender -Y (Godot +Z). Place them 40-120 m beyond the alley's far end, facing the player; distance fog does the colouring. Lit windows / flares sit on the glow material.",
+  "Breakables: usa_fish_crate, usa_shelf, usa_shelf_wall, usa_cooler (glass), usa_breaker_panel, usa_skylight, usa_glass_rail.",
+  "Hazard hooks: usa_breaker_panel (blackout), usa_crossing_gate / _arm / _bell (train clock), usa_floor_water (knock-off), usa_counter (boss cover)."
+ ]
+}

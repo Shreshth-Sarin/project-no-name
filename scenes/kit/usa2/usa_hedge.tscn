@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_hedge.res" id="1_hgkcc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5pibd"]
+
+[node name="usa_hedge" type="MeshInstance3D" unique_id=1420214872]
+mesh = ExtResource("1_hgkcc")
+metadata/extras = {
+"nn_item_id": 253.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "cover"
+}
+
+[node name="NN_env_kit_usa_hedge" type="StaticBody3D" parent="." unique_id=778818529]
+transform = Transform3D(2, 0, 0, 0, 1.2, 0, 0, 0, 0.8, 0, 0.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hedge" unique_id=2049714644]
+shape = SubResource("BoxShape3D_5pibd")

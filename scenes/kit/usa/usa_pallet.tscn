@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_pallet.res" id="1_l3w5b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufkct"]
+
+[node name="usa_pallet" type="MeshInstance3D" unique_id=485361583]
+mesh = ExtResource("1_l3w5b")
+metadata/extras = {
+"nn_item_id": 131.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_pallet" type="StaticBody3D" parent="." unique_id=895361875]
+transform = Transform3D(1.2, 0, 0, 0, 0.14, 0, 0, 0, 1, 0, 0.07, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_pallet" unique_id=124656181]
+shape = SubResource("BoxShape3D_ufkct")

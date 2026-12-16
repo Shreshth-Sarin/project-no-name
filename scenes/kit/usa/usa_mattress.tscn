@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_mattress.res" id="1_gge8m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8pxl0"]
+
+[node name="usa_mattress" type="MeshInstance3D" unique_id=545704576]
+mesh = ExtResource("1_gge8m")
+metadata/extras = {
+"nn_item_id": 134.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_mattress" type="StaticBody3D" parent="." unique_id=518607664]
+transform = Transform3D(1.9, 0, 0, 0, 1.8, 0, 0, 0, 0.95, 0, 0.9, -0.275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_mattress" unique_id=439737373]
+shape = SubResource("BoxShape3D_8pxl0")

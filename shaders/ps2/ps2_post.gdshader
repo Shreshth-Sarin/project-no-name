@@ -12,6 +12,7 @@
 shader_type canvas_item;
 
 #include "res://shaders/ps2/fx/ps2_common.gdshaderinc"
+#include "res://shaders/ps2/fx/fx_mirror.gdshaderinc"      // Dec 16: full-res mirror (ps2_tex, used by the reads below)
 #include "res://shaders/ps2/fx/fx_glitch.gdshaderinc"
 #include "res://shaders/ps2/fx/fx_chroma.gdshaderinc"
 #include "res://shaders/ps2/fx/fx_smear.gdshaderinc"
@@ -28,16 +29,24 @@ shader_type canvas_item;
 void fragment() {
 	vec2 res = 1.0 / TEXTURE_PIXEL_SIZE;
 	vec2 uv = fx_glitch(UV, res, TIME);
-	vec3 c = fx_chroma(TEXTURE, uv);      // first read of the image (plain read when chroma is off)
-	c = fx_smear(c, TEXTURE, uv, res);
-	c = fx_blur(c, TEXTURE, uv, res);
-	c = fx_bloom(c, TEXTURE, uv, res);
-	c = fx_grade(c);
-	c = fx_contrast(c);
-	c = fx_tint(c);
-	c = fx_dither(c, FRAGCOORD.xy);
-	c = fx_scanlines(c, FRAGCOORD.xy);
-	c = fx_grain(c, uv, res, TIME);
-	c = fx_vignette(c, UV);
-	COLOR = vec4(c, 1.0);
+	if (ps2_in_mirror(TEXTURE, uv)) {     // Dec 16: clear mirror glass, no analog noise (fx_mirror.gdshaderinc)
+		vec3 m = fx_blur(ps2_mirror_at(uv), TEXTURE, uv, res);
+		m = fx_grade(m);
+		m = fx_contrast(m);
+		m = fx_tint(m);
+		COLOR = vec4(fx_vignette(m, UV), 1.0);
+	} else {
+		vec3 c = fx_chroma(TEXTURE, uv);      // first read of the image (plain read when chroma is off)
+		c = fx_smear(c, TEXTURE, uv, res);
+		c = fx_blur(c, TEXTURE, uv, res);
+		c = fx_bloom(c, TEXTURE, uv, res);
+		c = fx_grade(c);
+		c = fx_contrast(c);
+		c = fx_tint(c);
+		c = fx_dither(c, FRAGCOORD.xy);
+		c = fx_scanlines(c, FRAGCOORD.xy);
+		c = fx_grain(c, uv, res, TIME);
+		c = fx_vignette(c, UV);
+		COLOR = vec4(c, 1.0);
+	}
 }

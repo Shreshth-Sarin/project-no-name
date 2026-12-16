@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_barrel.res" id="1_fkmwa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3bm2"]
+
+[node name="usa_barrel" type="MeshInstance3D" unique_id=1947563779]
+mesh = ExtResource("1_fkmwa")
+metadata/extras = {
+"nn_item_id": 128.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "throw_target"
+}
+
+[node name="NN_env_kit_usa_barrel" type="StaticBody3D" parent="." unique_id=1810942022]
+transform = Transform3D(0.6, 0, 0, 0, 0.9, 0, 0, 0, 0.6, 0, 0.45, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_barrel" unique_id=1697269259]
+shape = SubResource("BoxShape3D_s3bm2")

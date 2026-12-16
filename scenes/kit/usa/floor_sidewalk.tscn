@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/floor_sidewalk.res" id="1_64fhd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tsiv8"]
+
+[node name="floor_sidewalk" type="MeshInstance3D" unique_id=173751897]
+mesh = ExtResource("1_64fhd")
+metadata/extras = {
+"nn_item_id": 3.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_floor_sidewalk" type="StaticBody3D" parent="." unique_id=377540938]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_floor_sidewalk" unique_id=590668512]
+shape = SubResource("BoxShape3D_tsiv8")

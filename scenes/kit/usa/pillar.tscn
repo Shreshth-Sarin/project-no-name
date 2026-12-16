@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/pillar.res" id="1_mhmfo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkt6w"]
+
+[node name="pillar" type="MeshInstance3D" unique_id=343946736]
+mesh = ExtResource("1_mhmfo")
+metadata/extras = {
+"nn_item_id": 28.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_pillar" type="StaticBody3D" parent="." unique_id=1726909734]
+transform = Transform3D(0.5, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_pillar" unique_id=1638231901]
+shape = SubResource("BoxShape3D_jkt6w")

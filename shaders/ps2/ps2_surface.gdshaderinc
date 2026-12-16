@@ -23,7 +23,15 @@ uniform float self_lit : hint_range(0.0, 1.0, 0.05) = 0.0;      // share of the 
 // Per mesh instance, set by code (PlayerBody): 1 = first-person arm ("viewmodel"). No vertex snapping (the
 // prototype never snapped its arms) and depth squeezed against the near plane, so the arms always draw in front of
 // the world and never clip into walls or enemies. The prototype got the same result with a second camera.
+// Dec 14: only the *_vm shader variants (PS2_VIEWMODEL) have the instance uniform. An instance uniform reserves a
+// slot in Godot's shader-instance buffer for EVERY mesh using the shader, and a level has thousands of meshes: the
+// buffer ran out ("Too many instances using shader instance variables") and every new mesh printed errors. The
+// player's body and held items switch to the _vm variants (scripts/render/ps2_vm.gd); the world never pays for it.
+#ifdef PS2_VIEWMODEL
 instance uniform float ps2_viewmodel = 0.0;
+#else
+const float ps2_viewmodel = 0.0;
+#endif
 const float VIEWMODEL_DEPTH = 0.02;   // share of the depth range the arms use, right at the near plane
 const float VIEWMODEL_FOV = 72.0;     // degrees: the prototype's arm camera (armCam), whatever the world FOV is
 

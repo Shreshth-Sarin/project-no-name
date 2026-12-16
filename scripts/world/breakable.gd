@@ -88,12 +88,13 @@ func _process(delta: float) -> void:
 	for c in _chunks.duplicate():
 		var n: MeshInstance3D = c.node
 		c.t += delta
-		if n.position.y > 0.04 or c.vel.y > 0.0:
+		var fl: float = global_position.y + 0.04
+		if n.position.y > fl or c.vel.y > 0.0:
 			c.vel.y -= 16.0 * delta
 			n.position += c.vel * delta
 			n.rotation += c.spin * delta
-			if n.position.y <= 0.04:
-				n.position.y = 0.04
+			if n.position.y <= fl:
+				n.position.y = fl
 				c.vel *= 0.3
 				c.vel.y = 0.0
 				c.spin *= 0.2

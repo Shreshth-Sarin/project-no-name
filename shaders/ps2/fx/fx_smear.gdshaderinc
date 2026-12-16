@@ -7,5 +7,5 @@ group_uniforms;
 
 vec3 fx_smear(vec3 c, sampler2D tex, vec2 uv, vec2 res) {
 	if (!smear_enabled) return c;
-	return mix(c, texture(tex, uv - vec2(smear_px / res.x, 0.0)).rgb, smear_mix);
+	return mix(c, ps2_tex(tex, uv - vec2(smear_px / res.x, 0.0)), smear_mix);
 }

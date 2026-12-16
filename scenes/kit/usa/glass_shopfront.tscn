@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/glass_shopfront.res" id="1_iupr5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kvjjw"]
+
+[node name="glass_shopfront" type="MeshInstance3D" unique_id=203309566]
+mesh = ExtResource("1_iupr5")
+metadata/extras = {
+"nn_item_id": 33.0,
+"nn_layer": "gameplay",
+"nn_region": "core",
+"nn_snap": "edge",
+"nn_tags": "breakable,glass"
+}
+
+[node name="NN_env_kit_glass_shopfront" type="StaticBody3D" parent="." unique_id=1413258931]
+transform = Transform3D(1.8, 0, 0, 0, 1.6, 0, 0, 0, 0.03999996, 0, 1.4000001, 0.94)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_glass_shopfront" unique_id=1990103948]
+shape = SubResource("BoxShape3D_kvjjw")

@@ -14,12 +14,22 @@ extends Node3D
 ## vertex snapping (SNAP). Set SNAP to 1.0 for the same wobble as the rest of the game. SELF_LIT keeps the boss
 ## readable in a dark court: part of the baked colour shows without any light.
 ## Usage: var b = preload("res://scripts/chr/boss_body.gd").new(); add_child(b); b.setup("res://art/chr/NN_chr_boss_usa_L01_ronnie")
+## Dec 11 (USA L02-L07 manifests):
+##   glow_meshes  meshes that light up (Sparks' torch flame, the Conductor's lantern glass, Vic's cane tip): fully
+##                self-lit + a small OmniLight3D. Vic's tip starts dark (GLOW_OFF_AT_START); set_glow() switches.
+##   layering     { item: { hides_items_while_worn: [...] } }: Vic's open coat is painted with the shirt, so the
+##                shirt meshes hide while the coat is on and show when it flies off.
 
 const SMOOTH := preload("res://shaders/ps2/ps2_surface_smooth.gdshader")
 const BASE_SCALE := 0.93                         ## same as the player and the goons: eyes at the 1.62 m camera
 const SNAP := 0.0
 const SELF_LIT := 0.35                          ## share of the baked colour shown even with no light on him (0 = lit by the level only)
 const LOOSE_SECONDS := 20.0                      ## how long a knocked-off piece stays in the world
+## Glow light per glow mesh (by a word in the mesh name): colour, energy, range. Sheet: blue-white torch, amber-white
+## lantern (never red in a boss court), cyan cane tip.
+const GLOW_LIGHTS := { flame = [Color(0.75, 0.85, 1.0), 1.6, 3.0], glass = [Color(1.0, 0.85, 0.6), 1.2, 3.5],
+		tip = [Color(0.5, 0.95, 1.0), 1.0, 2.5] }
+const GLOW_OFF_AT_START := ["tip"]
 
 var manifest: Dictionary
 var model: Node3D
@@ -28,6 +38,7 @@ var materials: Array[ShaderMaterial] = []        ## this boss's own copies (hit 
 var worn: Array[String] = []
 var loose: Array[RigidBody3D] = []               ## knocked-off pieces still in the world (meta "boss_item" = item id)
 var _meshes := {}                                ## mesh name (Blender name, with ".") -> MeshInstance3D
+var _glow := {}                                  ## glow mesh name -> { mat: ShaderMaterial, light: OmniLight3D, on }
 
 
 func setup(path: String) -> void:
@@ -49,8 +60,43 @@ func setup(path: String) -> void:
 			made[src] = sm
 			materials.append(sm)
 		mi.material_override = made[src]
+	for gname: String in manifest.get("glow_meshes", []):
+		var gm: MeshInstance3D = _meshes.get(gname)
+		if gm == null:
+			continue
+		var g := (gm.material_override as ShaderMaterial).duplicate() as ShaderMaterial
+		gm.material_override = g
+		materials.append(g)
+		var spec: Array = [Color(1, 0.9, 0.7), 1.0, 3.0]
+		var word := ""
+		for w in GLOW_LIGHTS:
+			if gname.ends_with("_" + w):
+				spec = GLOW_LIGHTS[w]
+				word = w
+		var o := OmniLight3D.new()
+		o.name = "Glow_" + gname
+		o.light_color = spec[0]
+		o.omni_range = spec[2]
+		gm.add_child(o)
+		o.position = gm.get_aabb().get_center()
+		_glow[gname] = { mat = g, light = o, energy = spec[1], on = false }
+		set_glow(gname, not (word in GLOW_OFF_AT_START))
 	worn.assign(manifest.default_look)
 	refresh()
+
+
+## Switch a glow mesh (manifest glow_meshes) on or off: self-lit + its light, or plain baked colour and dark.
+func set_glow(mesh_name: String, on: bool) -> void:
+	if not _glow.has(mesh_name):
+		return
+	var g: Dictionary = _glow[mesh_name]
+	g.on = on
+	(g.mat as ShaderMaterial).set_shader_parameter("self_lit", 1.0 if on else SELF_LIT * 0.5)
+	(g.light as OmniLight3D).light_energy = float(g.energy) if on else 0.0
+
+
+func glow_names() -> Array:
+	return _glow.keys()
 
 
 static func _albedo_of(m: Material) -> Texture2D:
@@ -89,10 +135,14 @@ func refresh() -> void:
 	for n: String in manifest.base.meshes:
 		if _meshes.has(n):
 			(_meshes[n] as MeshInstance3D).visible = not covered.has(manifest.base.meshes[n].role)
+	var layered := {}                              # items hidden under another worn item (manifest layering)
+	for id in worn:
+		for h in manifest.get("layering", {}).get(id, {}).get("hides_items_while_worn", []):
+			layered[h] = true
 	for id: String in manifest.items:
 		for n: String in manifest.items[id].meshes:
 			if _meshes.has(n):
-				(_meshes[n] as MeshInstance3D).visible = id in worn
+				(_meshes[n] as MeshInstance3D).visible = id in worn and not layered.has(id)
 
 
 func visible_tris() -> int:

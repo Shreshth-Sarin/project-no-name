@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_track.res" id="1_8qbqq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d3hb6"]
+
+[node name="usa_track" type="MeshInstance3D" unique_id=1467579855]
+mesh = ExtResource("1_8qbqq")
+metadata/extras = {
+"nn_item_id": 141.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "floor",
+"nn_tags": "hazard,train_path"
+}
+
+[node name="NN_env_kit_usa_track" type="StaticBody3D" parent="." unique_id=2056531526]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_track" unique_id=629437217]
+shape = SubResource("BoxShape3D_d3hb6")

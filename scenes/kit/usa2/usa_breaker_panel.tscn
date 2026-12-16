@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_breaker_panel.res" id="1_85rhq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s15bt"]
+
+[node name="usa_breaker_panel" type="MeshInstance3D" unique_id=2133921720]
+mesh = ExtResource("1_85rhq")
+metadata/extras = {
+"nn_item_id": 220.0,
+"nn_kit": "usa2",
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "breakable,hazard_source,blackout"
+}
+
+[node name="NN_env_kit_usa_breaker_panel" type="StaticBody3D" parent="." unique_id=900376630]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.20000005, 0, 0.5, 1.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_breaker_panel" unique_id=1713385721]
+shape = SubResource("BoxShape3D_s15bt")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_bollard.res" id="1_uiwh0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu5m5"]
+
+[node name="usa_bollard" type="MeshInstance3D" unique_id=1875718672]
+mesh = ExtResource("1_uiwh0")
+metadata/extras = {
+"nn_item_id": 209.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_bollard" type="StaticBody3D" parent="." unique_id=1886385355]
+transform = Transform3D(0.48, 0, 0, 0, 0.6, 0, 0, 0, 0.48, 0, 0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_bollard" unique_id=1791963145]
+shape = SubResource("BoxShape3D_nu5m5")

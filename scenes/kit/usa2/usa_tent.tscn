@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_tent.res" id="1_2ne46"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4tp3d"]
+
+[node name="usa_tent" type="MeshInstance3D" unique_id=243975701]
+mesh = ExtResource("1_2ne46")
+metadata/extras = {
+"nn_item_id": 206.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_tent" type="StaticBody3D" parent="." unique_id=854733723]
+transform = Transform3D(1.6, 0, 0, 0, 1.3, 0, 0, 0, 2.2, 0, 0.65, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_tent" unique_id=305050885]
+shape = SubResource("BoxShape3D_4tp3d")

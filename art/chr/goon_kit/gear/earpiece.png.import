@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://wk8gvro2q4mn"
+path="res://.godot/imported/earpiece.png-30593c5fdd4debfecef9e6ecec90422e.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/gear/earpiece.png"
+dest_files=["res://.godot/imported/earpiece.png-30593c5fdd4debfecef9e6ecec90422e.image"]
+
+[params]
+

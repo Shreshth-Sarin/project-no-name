@@ -21,8 +21,10 @@ signal open_map
 @export var player_path: NodePath = ^"Player"
 
 ## Interaction (Dec 7): stand near the shop counter, mirror, clothes rack or tape player and press F (context).
-const INTERACT := { "INTERACT_shop": ["SHOP", "jewelry"], "INTERACT_mirror": ["MIRROR", "jewelry"],
-		"INTERACT_rack": ["WARDROBE", "jewelry"], "INTERACT_tapes": ["TAPE PLAYER", "tapes"] }
+## Dec 16: each spot opens its own menu (HideoutMenu modes): the counter is the jewelry shop, the rack and the mirror
+## open the closet (clothes + boss / goon pieces), the boombox by the TV is the tape deck, on its own.
+const INTERACT := { "INTERACT_shop": ["SHOP", "shop"], "INTERACT_mirror": ["MIRROR · CLOSET", "closet"],
+		"INTERACT_rack": ["CLOSET", "closet"], "INTERACT_tapes": ["RADIO · TAPES", "tapes"] }
 const INTERACT_RANGE := 1.7
 const DOOR_MESH := "NN_env_hideout_street_door"
 const DOOR_RANGE := 1.5
@@ -139,11 +141,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## The next level to play: the first one not beaten yet in the USA (the only country so far), or the last built one.
+## The next level to play: the lowest open level not taken yet in the USA (the only country so far), or the last built one.
 static func next_level() -> Array:
 	var country := "usa"
 	var built: Dictionary = LEVELS.BUILT.get(country, {})
-	var want := clampi(GameData.beaten(country) + 1, 1, 7)
+	var want := GameData.next_level(country)
+	if want == 0:
+		want = 7
 	if built.has(want):
 		return [country, want, false]
 	var best := 0

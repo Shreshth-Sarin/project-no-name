@@ -20,6 +20,14 @@ uniform vec3 crew_dark : source_color = vec3(0.478, 0.063, 0.157);
 uniform float front_width = 0.14;
 uniform float locked : hint_range(0.0, 1.0) = 0.0;   // 1 = coming soon (desaturated, dim lights)
 uniform float highlight : hint_range(0.0, 1.0) = 0.0; // selection lift (adds a little light of its own)
+// Region takeover (Dec 15): each voxel belongs to the nearest level city; a level's region turns crew-coloured when
+// that level is taken, spreading out from the city while region_claim animates 0 -> 1. region_count = 0 keeps the
+// baked claim-time takeover above (COLOR.g), which follows the old one-route level order.
+uniform int region_count = 0;
+uniform vec3 region_dir[8];                          // level cities, unit vectors in this mesh's local space
+uniform float region_claim[8];                       // 0 = not yours .. 1 = all of the region is yours
+uniform float region_reach = 0.42;                   // radians the spread covers by region_claim = 1
+uniform float region_front = 0.035;                  // radians of glowing front while it spreads
 
 varying vec3 l_pos;
 varying vec3 l_nrm;
@@ -58,9 +66,30 @@ void fragment() {
 		emis *= smoothstep(0.2, -0.15, d);
 	}
 	if (takeover) {
-		float T = vc.g * 8.0;
-		float claimed = step(T, progress + 0.0001);
-		float front = claimed * clamp(1.0 - (progress - T) / front_width, 0.0, 1.0);
+		float claimed = 0.0;
+		float front = 0.0;
+		if (region_count > 0) {
+			vec3 cell = floor((l_pos - l_nrm * 0.5 * voxel) / voxel);
+			vec3 blk = floor(cell / 3.0);                                   // ragged, voxel-sized borders between regions
+			vec3 jit = fract(sin(vec3(dot(blk, vec3(127.1, 311.7, 74.7)), dot(blk, vec3(269.5, 183.3, 246.1)),
+				dot(blk, vec3(113.5, 271.9, 124.6)))) * 43758.5453) - 0.5;
+			vec3 d = normalize((cell + 0.5) * voxel + jit * voxel * 2.5);
+			float best = -2.0;
+			float claim = 0.0;
+			for (int i = 0; i < 8; i++) {
+				if (i >= region_count) { break; }
+				float c = dot(d, region_dir[i]);
+				if (c > best) { best = c; claim = region_claim[i]; }
+			}
+			float ang = acos(clamp(best, -1.0, 1.0));
+			float r = claim * region_reach;
+			claimed = (claim >= 0.999) ? 1.0 : step(ang, r) * step(0.001, claim);
+			front = claimed * step(claim, 0.999) * clamp(1.0 - (r - ang) / region_front, 0.0, 1.0);
+		} else {
+			float T = vc.g * 8.0;
+			claimed = step(T, progress + 0.0001);
+			front = claimed * clamp(1.0 - (progress - T) / front_width, 0.0, 1.0);
+		}
 		float lum = dot(base, vec3(0.299, 0.587, 0.114));
 		base = mix(base, crew_dark * (0.55 + lum), claimed * 0.85);
 		float elum = dot(emis, vec3(0.299, 0.587, 0.114));

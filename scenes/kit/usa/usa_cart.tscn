@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_cart.res" id="1_ycbou"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m7iev"]
+
+[node name="usa_cart" type="MeshInstance3D" unique_id=372615181]
+mesh = ExtResource("1_ycbou")
+metadata/extras = {
+"nn_item_id": 135.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "light_physics"
+}
+
+[node name="NN_env_kit_usa_cart" type="StaticBody3D" parent="." unique_id=1346348746]
+transform = Transform3D(0.64, 0, 0, 0, 0.96, 0, 0, 0, 0.95, 0, 0.48, -0.025000006)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_cart" unique_id=542404030]
+shape = SubResource("BoxShape3D_m7iev")

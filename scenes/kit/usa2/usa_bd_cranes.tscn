@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_bd_cranes.res" id="1_f6or1"]
+
+[node name="usa_bd_cranes" type="MeshInstance3D" unique_id=593677007]
+mesh = ExtResource("1_f6or1")
+metadata/extras = {
+"nn_item_id": 213.0,
+"nn_kit": "usa2",
+"nn_layer": "backdrop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "backdrop"
+}

@@ -5,7 +5,9 @@ extends Node3D
 ##   GLOBE    drag = spin (inertia, clouds trail, water reacts); tap a country = dive; back, hideout, spar gym
 ##   COUNTRY  the globe turns the country to the camera, camera dives in, spotlight on, level pins pop out of the
 ##            ground and the level list slides in; tap a pin or a list row to play; back = out to the globe
-## Progress (GameData.beaten) drives the crew takeover on every country and which pins are open.
+## Progress drives the crew takeover on every country and which pins are open. Dec 15: levels are taken in any order
+## (GameData.taken / level_open: a win opens the level's neighbours); each level owns the part of its country nearest
+## its city, and that part turns crew red when the level is taken. The map follows GameData.save_changed (reset).
 
 signal level_chosen(country: String, level: int)
 signal hideout_chosen
@@ -33,11 +35,42 @@ const PIN_SPOTS := {
 	"usa": { "L01": [-118.2, 34.1, "Los Angeles"], "L02": [-122.3, 47.4, "Seattle"], "L03": [-104.9, 39.7, "Denver"],
 		"L04": [-95.4, 29.8, "Houston"], "L05": [-87.6, 41.9, "Chicago"], "L06": [-74.3, 40.7, "New York"],
 		"L07": [-77.0, 38.9, "Washington"], "ENDLESS": [-80.6, 26.2, "Miami"], "SPAR": [-122.1, 37.8, "San Francisco"] },
+	# India and Japan: the baked pins (Japan's voxel island is drawn larger than life, so its spots are not real lon/lat)
+	"india": { "L01": [76.3, 9.9, "Kochi"], "L02": [77.6, 13.0, "Bengaluru"], "L03": [78.5, 17.4, "Hyderabad"],
+		"L04": [88.4, 22.6, "Kolkata"], "L05": [72.9, 19.1, "Mumbai"], "L06": [75.8, 26.9, "Jaipur"],
+		"L07": [77.2, 28.6, "Delhi"], "ENDLESS": [72.6, 23.0, "Ahmedabad"], "SPAR": [79.1, 21.1, "Nagpur"] },
+	"japan": { "L01": [126.14, 31.26, "Fukuoka"], "L02": [129.5, 32.54, "Hiroshima"], "L03": [134.3, 33.02, "Osaka"],
+		"L04": [136.54, 33.82, "Nagoya"], "L05": [142.94, 38.78, "Sendai"], "L06": [143.66, 46.396, "Sapporo"],
+		"L07": [141.02, 34.62, "Tokyo"], "ENDLESS": [133.82, 33.02, "Kobe"], "SPAR": [139.9, 38.14, "Niigata"] },
+	# coming soon: placeholder cities so the takeover regions are ready (Europe / Africa: the country is still TBD)
+	"brazil": { "L01": [-51.2, -30.0, "Porto Alegre"], "L02": [-46.6, -23.5, "São Paulo"], "L03": [-43.2, -22.9, "Rio de Janeiro"],
+		"L04": [-43.9, -19.9, "Belo Horizonte"], "L05": [-38.5, -13.0, "Salvador"], "L06": [-60.0, -3.1, "Manaus"],
+		"L07": [-47.9, -15.8, "Brasília"], "ENDLESS": [-34.9, -8.05, "Recife"], "SPAR": [-49.3, -25.4, "Curitiba"] },
+	"europe_tbd": { "L01": [5.4, 43.3, "Marseille"], "L02": [4.8, 45.8, "Lyon"], "L03": [-0.6, 44.8, "Bordeaux"],
+		"L04": [-1.55, 47.2, "Nantes"], "L05": [3.06, 50.6, "Lille"], "L06": [7.75, 48.6, "Strasbourg"],
+		"L07": [2.35, 48.86, "Paris"], "ENDLESS": [1.44, 43.6, "Toulouse"], "SPAR": [7.27, 43.7, "Nice"] },
+	"africa_tbd": { "L01": [3.4, 6.5, "Lagos"], "L02": [5.6, 6.3, "Benin City"], "L03": [7.0, 4.8, "Port Harcourt"],
+		"L04": [7.5, 6.45, "Enugu"], "L05": [8.5, 12.0, "Kano"], "L06": [13.15, 11.85, "Maiduguri"],
+		"L07": [7.5, 9.06, "Abuja"], "ENDLESS": [3.9, 7.4, "Ibadan"], "SPAR": [7.4, 10.5, "Kaduna"] },
+	"australia": { "L01": [115.9, -31.95, "Perth"], "L02": [138.6, -34.9, "Adelaide"], "L03": [144.96, -37.8, "Melbourne"],
+		"L04": [151.2, -33.9, "Sydney"], "L05": [153.0, -27.5, "Brisbane"], "L06": [130.8, -12.5, "Darwin"],
+		"L07": [149.1, -35.3, "Canberra"], "ENDLESS": [133.9, -23.7, "Alice Springs"], "SPAR": [145.8, -16.9, "Cairns"] },
 }
 ## Levels that exist as scenes (country -> level number -> scene). app.gd loads these.
-const BUILT := { "usa": { 1: "res://scenes/levels/usa_L01.tscn" } }
+const BUILT := { "usa": { 1: "res://scenes/levels/usa_L01.tscn", 2: "res://scenes/levels/usa_L02.tscn",
+		3: "res://scenes/levels/usa_L03.tscn", 4: "res://scenes/levels/usa_L04.tscn", 5: "res://scenes/levels/usa_L05.tscn",
+		6: "res://scenes/levels/usa_L06.tscn", 7: "res://scenes/levels/usa_L07.tscn" } }
 ## A country opens once this one is fully taken (story: the mysterious caller after the USA finale).
 const UNLOCK_AFTER := { "india": "usa", "japan": "usa" }
+
+## Country view (Dec 15): opens COUNTRY_ZOOM times closer than the Dec 5 framing (the whole country still fits left of
+## the panel); pinch / mouse wheel zooms up to ZOOM_MAX, drag pans. Pins keep their size on screen at every zoom
+## (world scale = PIN_SCALE / zoom; it was 1.7 at zoom 1), so zooming in pulls close cities (New York / Washington) apart.
+const COUNTRY_ZOOM := 1.3
+const ZOOM_MAX := 2.6
+const ZOOM_MIN := 0.75               # tall countries (India) may open further out than the Dec 5 framing
+const PIN_SCALE := 1.15
+const PAN_LIMIT := 0.9               # how far the view may pan at ZOOM_MAX, as a share of the country's size from the start view
 
 enum S { TITLE, GLOBE, COUNTRY }
 
@@ -70,13 +103,71 @@ var _press_t := 0.0
 var _pressed := false
 var _busy := false
 var _t := 0.0
+var _save_dirty := false
+var _cview_cam := Vector3.ZERO       # country view: camera and look point before any pan
+var _cview_look := Vector3.ZERO
+var _pan := Vector2.ZERO             # pan offset along _pan_x / _pan_y (world units on the globe surface)
+var _pan_x := Vector3.RIGHT
+var _pan_y := Vector3.UP
+var _pan_lo := Vector2.ZERO
+var _pan_hi := Vector2.ZERO
+var _zoom := COUNTRY_ZOOM
+var _cview_rel_cam := Vector3.ZERO   # camera / look offsets from the surface point at zoom 1
+var _cview_rel_look := Vector3.ZERO
 
 
 func _ready() -> void:
 	_build_world()
 	_build_ui()
+	_setup_regions()
 	_refresh_progress()
 	_enter_title(true)
+	GameData.save_changed.connect(_on_save_changed)
+
+
+## Countries with level spots get the region takeover (one region per level city) instead of the baked one.
+func _setup_regions() -> void:
+	for cid in PIN_SPOTS:
+		var lls := []
+		for n in range(1, 8):
+			var spot: Array = PIN_SPOTS[cid].get("L%02d" % n, [])
+			if spot.size() == 3:
+				lls.append(Vector2(spot[0], spot[1]))
+		if lls.size() == 7:
+			ctl.set_regions(cid, lls)
+
+
+func _region_claims(cid: String) -> Array:
+	var c := []
+	for n in range(1, 8):
+		c.append(1.0 if GameData.has_taken(cid, n) else 0.0)
+	return c
+
+
+## Progress changed (a win, a purchase, RESET PROGRESS). Hidden map: catch up in activate(). Shown: redraw now.
+func _on_save_changed() -> void:
+	_save_dirty = true
+	if visible:
+		_apply_save.call_deferred()
+
+
+func _apply_save() -> void:
+	if not _save_dirty or not visible:
+		return
+	if _busy:                                          # mid-dive: try again once it lands
+		get_tree().create_timer(0.3).timeout.connect(_apply_save)
+		return
+	_save_dirty = false
+	_refresh_progress()
+	if state == S.COUNTRY and country != "":
+		var cid := country
+		for p in pins.values():
+			if is_instance_valid(p):
+				p.queue_free()
+		pins.clear()
+		_pin_info.clear()
+		_fill_panel(cid)
+		_spawn_pins(cid)
 
 
 # ───────────── API for app.gd ─────────────
@@ -87,10 +178,15 @@ func activate(mode := "globe", result := {}) -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	ui.visible = true
 	cam.make_current()
+	_save_dirty = false
 	_refresh_progress()
 	if not result.is_empty() and result.get("won", false):
+		if PIN_SPOTS.has(result.country) and int(result.get("old", 0)) < GameData.beaten(result.country):
+			var c := _region_claims(result.country)          # the new region starts empty and spreads in _play_takeover
+			c[int(result.get("level", 1)) - 1] = 0.0
+			ctl.set_region_claims(result.country, c)
 		await _enter_country(result.country, false)
-		_play_takeover(result.country, float(result.get("old", 0)), float(GameData.beaten(result.country)), result.get("level", 1))
+		_play_takeover(result.country, int(result.get("old", 0)), GameData.beaten(result.country), result.get("level", 1))
 	elif not result.is_empty():
 		await _enter_country(result.country, false)
 	elif mode == "title":
@@ -159,8 +255,26 @@ func _enter_country(cid: String, from_tap := true) -> void:
 	# frame the country in the left two thirds (the level panel takes the right third), tilted so the pins stand up
 	var near := 2.75 if cid in ["usa", "brazil", "australia"] else 2.35
 	var dx := 0.26 * (near - 1.0) / 1.75
-	_cam_to(Vector3(dx, -0.7, near), Vector3(dx, 0.1, 1.0), 1.15 if from_tap else 0.01)
+	_cview_rel_cam = Vector3(dx, -0.7, near - 1.0)
+	_cview_rel_look = Vector3(dx, 0.1, 0.0)
+	_zoom = COUNTRY_ZOOM
+	_pan = Vector2.ZERO
+	_cview_cam = Vector3(0, 0, 1.0) + _cview_rel_cam / _zoom
+	_cview_look = Vector3(0, 0, 1.0) + _cview_rel_look / _zoom
+	_cam_to(_cview_cam, _cview_look, 1.15 if from_tap else 0.01)
 	await get_tree().create_timer(1.15 if from_tap else 0.05).timeout
+	ctl.finish_turn()
+	if _cam_tween:
+		_cam_tween.kill()
+	cam.position = _cview_cam
+	_look = _cview_look
+	cam.look_at(_look, Vector3.UP)
+	_setup_pan(cid)
+	var fit := _fit_zoom(cid)
+	if fit < _zoom - 0.01:
+		var zt := create_tween()
+		zt.tween_method(_set_zoom, _zoom, fit, 0.35 if from_tap else 0.01).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		await zt.finished
 	ctl.select_country(cid)
 	_fill_panel(cid)
 	panel.visible = true
@@ -204,6 +318,8 @@ func _country_access(cid: String) -> String:
 func _refresh_progress() -> void:
 	for cid in ctl.manifest.get("countries", {}):
 		ctl.set_progress(cid, float(GameData.beaten(cid)))
+		if PIN_SPOTS.has(cid):
+			ctl.set_region_claims(cid, _region_claims(cid))
 		var access := _country_access(cid)
 		var label := ""
 		if access == "soon":
@@ -229,8 +345,8 @@ func _level_rows(cid: String) -> Array:
 			lonlat = Vector2(spot[0], spot[1]) if spot.size() == 3 else Vector2.INF }
 		if key.begins_with("L"):
 			r.level = int(key.substr(1))
-			r.done = r.level <= b
-			r.open = access == "open" and r.level <= b + 1
+			r.done = GameData.has_taken(cid, r.level)
+			r.open = access == "open" and GameData.level_open(cid, r.level)
 			r.built = BUILT.get(cid, {}).has(r.level)
 			r.kind = "done" if r.done else ("locked" if not r.open else ("boss" if r.level == 7 else "level"))
 		elif key == "ENDLESS":
@@ -252,12 +368,22 @@ func _spawn_pins(cid: String) -> void:
 			continue
 		pins[r.key] = p
 		_pin_info[r.key] = r
-		var target := p.scale * 1.7
+		if r.level == GameData.FINALE and access_open(cid):
+			ctl.make_crown(p, "taken" if r.done else ("open" if r.open else "locked"))
+		p.set_meta("base_scale", p.scale)
+		p.set_meta("pop", 0.001)
 		p.scale = Vector3.ONE * 0.001
-		var tw := create_tween()
+		var tw := p.create_tween()                    # Dec 16: bound to the pin, so a pin freed mid pop-in (back to the globe, a save redraw) kills its tween
 		tw.tween_interval(0.06 * i)
-		tw.tween_property(p, "scale", target, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_method(func(t: float):                 # pop-in on top of the zoom scale, so zooming mid-pop is fine
+			if is_instance_valid(p):
+				p.set_meta("pop", t)
+				p.scale = p.get_meta("base_scale") * (PIN_SCALE / _zoom) * t, 0.001, 1.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		i += 1
+
+
+func access_open(cid: String) -> bool:
+	return _country_access(cid) == "open"
 
 
 func _fill_panel(cid: String) -> void:
@@ -278,7 +404,9 @@ func _fill_panel(cid: String) -> void:
 		level_list.add_child(l)
 		return
 	for r in _level_rows(cid):
-		var tag := "DONE" if r.done else ("NEXT" if r.open and r.level > 0 else ("OPEN" if r.open else "LOCKED"))
+		var tag := "DONE" if r.done else ("OPEN" if r.open else "LOCKED")
+		if r.level == GameData.FINALE and not r.done:
+			tag = "THE CROWN · " + ("OPEN" if r.open else "TAKE THE REST FIRST")
 		if r.key == "SPAR": tag = "GYM"
 		var head: String = ("%s  %s" % [r.key, String(r.label).to_upper()]) if r.level > 0 else String(r.label).to_upper()
 		var btn := _button("%s\n%s · %s" % [head, r.city, tag], func(): _choose(r.key), 17)
@@ -301,16 +429,27 @@ func _choose(key: String) -> void:
 	elif r.built:
 		level_chosen.emit(country, r.level)
 	else:
-		_toast("%s isn't built yet · the prototype has L01 only" % key)
+		_toast("%s isn't built yet" % key)
 
 
-func _play_takeover(cid: String, from: float, to: float, level: int) -> void:
+## After a win: the newly taken level's region spreads out from its city (region countries), or the baked claim
+## front moves old -> new (the rest).
+func _play_takeover(cid: String, from: int, to: int, level: int) -> void:
 	if to <= from:
 		return
-	ctl.set_progress(cid, from)
 	var tw := create_tween()
 	tw.tween_interval(0.5)
-	tw.tween_method(func(v: float): ctl.set_progress(cid, v), from, to, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if PIN_SPOTS.has(cid):
+		var base := _region_claims(cid)
+		var step := func(v: float):
+			var c: Array = base.duplicate()
+			c[level - 1] = v
+			ctl.set_region_claims(cid, c)
+		step.call(0.0)
+		tw.tween_method(step, 0.0, 1.0, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		ctl.set_progress(cid, float(from))
+		tw.tween_method(func(v: float): ctl.set_progress(cid, v), float(from), float(to), 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var r: Dictionary = {}
 	for row in _level_rows(cid):
 		if row.level == level: r = row
@@ -332,6 +471,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			var quick: bool = Time.get_ticks_msec() / 1000.0 - _press_t < 0.35
 			if quick and event.position.distance_to(_press_pos) < 14.0:
 				_on_tap(event.position)
+	elif event is InputEventMouseMotion and state == S.COUNTRY and _pressed:
+		_pan_by(event.relative)
+	elif event is InputEventMouseButton and event.pressed and state == S.COUNTRY and \
+			event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		_zoom_to(_zoom * (1.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.12))
+	elif event is InputEventMagnifyGesture and state == S.COUNTRY:
+		_zoom_to(_zoom * event.factor)
 	elif event is InputEventMouseMotion and state == S.GLOBE and not _pressed:
 		_hover(event.position)
 	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
@@ -380,6 +526,102 @@ func _hover(pos: Vector2) -> void:
 
 
 # ───────────── camera ─────────────
+
+## Pan axes on the globe surface (camera right, and up projected flat) and limits from the country outline.
+func _setup_pan(cid: String) -> void:
+	var b := cam.global_basis
+	var n := _cview_look.normalized()
+	_pan_x = (b.x - n * b.x.dot(n)).normalized()
+	_pan_y = (b.y - n * b.y.dot(n)).normalized()
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for pt in ctl.manifest.countries[cid].get("outline_lonlat", []):
+		var w: Vector3 = ctl.spin.global_transform * (ctl.lonlat_dir(float(pt[0]), float(pt[1])) * 1.05)
+		var rel := w - Vector3(0, 0, 1.0)
+		var v := Vector2(rel.dot(_pan_x), rel.dot(_pan_y))
+		lo = lo.min(v)
+		hi = hi.max(v)
+	if lo.x == INF:
+		lo = Vector2.ZERO
+		hi = Vector2.ZERO
+	_pan_lo = lo.min(Vector2.ZERO)
+	_pan_hi = hi.max(Vector2.ZERO)
+
+
+var fit_note := ""                   # last pin that failed the opening fit (tests read it)
+
+
+## The closest zoom (<= COUNTRY_ZOOM) at which every level / Endless / Spar city of the country is on screen.
+func _fit_zoom(cid: String) -> float:
+	var spots: Dictionary = PIN_SPOTS.get(cid, {})
+	if spots.is_empty():
+		return _zoom
+	var vp := get_viewport().get_visible_rect().size
+	var right := panel.global_position.x                  # laid out even while hidden
+	if right < vp.x * 0.3:
+		right = vp.x * 0.57
+	var area := Rect2(Vector2(28, 58), Vector2(right - 56, vp.y - 58 - 62))
+	var keep_cam := cam.global_transform
+	var z := COUNTRY_ZOOM
+	fit_note = ""
+	while z > ZOOM_MIN:
+		var c := Vector3(0, 0, 1.0) + _cview_rel_cam / z
+		var l := Vector3(0, 0, 1.0) + _cview_rel_look / z
+		cam.global_transform = Transform3D(Basis.IDENTITY, c).looking_at(l, Vector3.UP)
+		var ok := true
+		for k in spots:
+			var sp: Array = spots[k]
+			var w: Vector3 = ctl.spin.global_transform * (ctl.lonlat_dir(float(sp[0]), float(sp[1])) * 1.06)
+			if cam.is_position_behind(w) or not area.has_point(cam.unproject_position(w)):
+				ok = false
+				fit_note = "z=%.2f %s at %s outside %s" % [z, k, cam.unproject_position(w), area]
+				break
+		if ok:
+			break
+		z = maxf(ZOOM_MIN, z / 1.04)
+	cam.global_transform = keep_cam
+	return z
+
+
+## How far the view may pan at the current zoom: nothing at the opening zoom (it all fits), most of the country at ZOOM_MAX.
+func _pan_limits() -> Array:
+	var k := clampf((_zoom - COUNTRY_ZOOM) / (ZOOM_MAX - COUNTRY_ZOOM), 0.0, 1.0) * PAN_LIMIT
+	return [_pan_lo * k, _pan_hi * k]
+
+
+func _pan_by(rel: Vector2) -> void:
+	if _busy or (_cam_tween and _cam_tween.is_running()):
+		return
+	var d := _cview_cam.distance_to(_cview_look)
+	var k := 2.0 * d * tan(deg_to_rad(cam.fov) * 0.5) / maxf(1.0, get_viewport().get_visible_rect().size.y)
+	_pan += Vector2(-rel.x, rel.y) * k                                    # the map follows the finger
+	_apply_country_cam()
+
+
+func _zoom_to(z: float) -> void:
+	if _busy or (_cam_tween and _cam_tween.is_running()):
+		return
+	_set_zoom(z)
+
+
+func _set_zoom(z: float) -> void:
+	_zoom = clampf(z, ZOOM_MIN, ZOOM_MAX)
+	_cview_cam = Vector3(0, 0, 1.0) + _cview_rel_cam / _zoom
+	_cview_look = Vector3(0, 0, 1.0) + _cview_rel_look / _zoom
+	for p in pins.values():
+		if is_instance_valid(p) and p.has_meta("base_scale"):
+			p.scale = p.get_meta("base_scale") * (PIN_SCALE / _zoom) * float(p.get_meta("pop", 1.0))
+	_apply_country_cam()
+
+
+func _apply_country_cam() -> void:
+	var lim := _pan_limits()
+	_pan = _pan.clamp(lim[0], lim[1])
+	var off := _pan_x * _pan.x + _pan_y * _pan.y
+	cam.position = _cview_cam + off
+	_look = _cview_look + off
+	cam.look_at(_look, Vector3.UP)
+
 
 func _cam_to(pos: Vector3, look: Vector3, dur: float) -> void:
 	if _cam_tween:

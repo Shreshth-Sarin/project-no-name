@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_graffiti_a.res" id="1_ygdqt"]
+
+[node name="usa_graffiti_a" type="MeshInstance3D" unique_id=1634552587]
+mesh = ExtResource("1_ygdqt")
+metadata/extras = {
+"nn_item_id": 113.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "decal"
+}

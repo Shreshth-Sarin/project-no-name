@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_string_lights_8m.res" id="1_ffjox"]
+
+[node name="usa_string_lights_8m" type="MeshInstance3D" unique_id=1773346348]
+mesh = ExtResource("1_ffjox")
+metadata/extras = {
+"nn_item_id": 122.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "light"
+}

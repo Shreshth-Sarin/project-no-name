@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_roof_shed.res" id="1_l1mta"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ephgv"]
+
+[node name="usa_roof_shed" type="MeshInstance3D" unique_id=257267148]
+mesh = ExtResource("1_l1mta")
+metadata/extras = {
+"nn_item_id": 241.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "spawn_door"
+}
+
+[node name="NN_env_kit_usa_roof_shed" type="StaticBody3D" parent="." unique_id=1276251895]
+transform = Transform3D(2.4, 0, 0, 0, 2.6, 0, 0, 0, 2, 0, 1.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_roof_shed" unique_id=1329206604]
+shape = SubResource("BoxShape3D_ephgv")

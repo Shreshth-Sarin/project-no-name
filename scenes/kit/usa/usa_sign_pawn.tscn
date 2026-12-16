@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_sign_pawn.res" id="1_bt236"]
+
+[node name="usa_sign_pawn" type="MeshInstance3D" unique_id=602902573]
+mesh = ExtResource("1_bt236")
+metadata/extras = {
+"nn_item_id": 107.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "neon"
+}

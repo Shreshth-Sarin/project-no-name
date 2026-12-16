@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_manhole.res" id="1_7chqf"]
+
+[node name="usa_manhole" type="MeshInstance3D" unique_id=1088605279]
+mesh = ExtResource("1_7chqf")
+metadata/extras = {
+"nn_item_id": 137.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "floor"
+}

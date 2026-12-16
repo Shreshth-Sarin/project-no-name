@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_car.res" id="1_61wj3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c4uu3"]
+
+[node name="usa_car" type="MeshInstance3D" unique_id=153976153]
+mesh = ExtResource("1_61wj3")
+metadata/extras = {
+"nn_item_id": 145.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "hazard,throw_target,animated"
+}
+
+[node name="NN_env_kit_usa_car" type="StaticBody3D" parent="." unique_id=980071719]
+transform = Transform3D(1.9, 0, 0, 0, 1.42, 0, 0, 0, 4.6, 0, 0.71, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_car" unique_id=373779357]
+shape = SubResource("BoxShape3D_c4uu3")

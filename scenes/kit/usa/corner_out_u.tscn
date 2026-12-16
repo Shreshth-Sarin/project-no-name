@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/corner_out_u.res" id="1_l6xc4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dvipq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sqwo4"]
+
+[node name="corner_out_u" type="MeshInstance3D" unique_id=1003042535]
+mesh = ExtResource("1_l6xc4")
+metadata/extras = {
+"nn_item_id": 22.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "corner"
+}
+
+[node name="NN_env_kit_corner_out_u_c0" type="StaticBody3D" parent="." unique_id=263103288]
+transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 0.3, 0, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_corner_out_u_c0" unique_id=532301690]
+shape = SubResource("BoxShape3D_dvipq")
+
+[node name="NN_env_kit_corner_out_u_c1" type="StaticBody3D" parent="." unique_id=94718008]
+transform = Transform3D(0.3, 0, 0, 0, 3, 0, 0, 0, 1.7, 0.85, 1.5, -0.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_corner_out_u_c1" unique_id=786523687]
+shape = SubResource("BoxShape3D_sqwo4")

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_metal_detector.res" id="1_5x3ql"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmdjc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_agwps"]
+
+[node name="usa_metal_detector" type="MeshInstance3D" unique_id=113435873]
+mesh = ExtResource("1_5x3ql")
+metadata/extras = {
+"nn_item_id": 252.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "checkpoint"
+}
+
+[node name="NN_env_kit_usa_metal_detector_c0" type="StaticBody3D" parent="." unique_id=413918518]
+transform = Transform3D(0.16, 0, 0, 0, 2.3, 0, 0, 0, 0.6, -0.5, 1.15, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_metal_detector_c0" unique_id=1643578184]
+shape = SubResource("BoxShape3D_jmdjc")
+
+[node name="NN_env_kit_usa_metal_detector_c1" type="StaticBody3D" parent="." unique_id=176457282]
+transform = Transform3D(0.16, 0, 0, 0, 2.3, 0, 0, 0, 0.6, 0.5, 1.15, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_metal_detector_c1" unique_id=1457820308]
+shape = SubResource("BoxShape3D_agwps")

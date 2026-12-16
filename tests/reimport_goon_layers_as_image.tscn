@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/reimport_goon_layers_as_image.gd" id="1"]
+
+[node name="ReimportGoonLayers" type="Node"]
+script = ExtResource("1")

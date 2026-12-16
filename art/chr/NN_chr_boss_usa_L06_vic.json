@@ -1,0 +1,347 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L06_vic",
+ "boss": "Penthouse Vic",
+ "level": "usa_L06",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (17 bones; copied from Lil' Ronnie's file)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L06_vic_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    512
+   ],
+   "material": "M_NN_chr_boss_usa_L06_vic_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L06_vic_base_body",
+  "tris": 1444,
+  "note": "underwear painted on, so nothing is bare when clothes come off",
+  "meshes": {
+   "NN_chr_boss_usa_L06_vic_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L06_vic_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L06_vic_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L06_vic_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L06_vic_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L06_vic_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L06_vic_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L06_vic_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L06_vic_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L06_vic_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L06_vic_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L06_vic_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L06_vic_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L06_vic_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L06_vic_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L06_vic_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "hair/slick": {
+   "name": "Slicked-back hair",
+   "category": "hair",
+   "id": "slick",
+   "player_slot": "hair",
+   "detachable": false,
+   "hides_body_roles": [],
+   "tris": 108,
+   "collection": "NN_chr_boss_usa_L06_vic_hair_slick",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_hair_slick": {
+     "bone": "head",
+     "role": "hair"
+    }
+   }
+  },
+  "outer/overcoat": {
+   "name": "Open camel overcoat",
+   "category": "outer",
+   "id": "overcoat",
+   "player_slot": "outer (new slot, over the top)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 712,
+   "collection": "NN_chr_boss_usa_L06_vic_outer_overcoat",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_skirt": {
+     "bone": "hips",
+     "role": "coat_skirt"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L06_vic_outer_overcoat_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "top/silk_shirt": {
+   "name": "Purple silk shirt",
+   "category": "top",
+   "id": "silk_shirt",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 592,
+   "collection": "NN_chr_boss_usa_L06_vic_top_silk_shirt",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L06_vic_top_silk_shirt_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/slacks": {
+   "name": "Charcoal slacks",
+   "category": "bottom",
+   "id": "slacks",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L06_vic_bottom_slacks",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_bottom_slacks_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L06_vic_bottom_slacks_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L06_vic_bottom_slacks_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L06_vic_bottom_slacks_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L06_vic_bottom_slacks_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "shoes/loafers": {
+   "name": "Oxblood loafers",
+   "category": "shoes",
+   "id": "loafers",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [
+    "foot"
+   ],
+   "tris": 192,
+   "collection": "NN_chr_boss_usa_L06_vic_shoes_loafers",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_shoes_loafers.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L06_vic_shoes_loafers.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    }
+   }
+  },
+  "rings/silver": {
+   "name": "Silver signet rings",
+   "category": "rings",
+   "id": "silver",
+   "player_slot": "jewelry:rings",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 96,
+   "collection": "NN_chr_boss_usa_L06_vic_rings_silver",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_rings_silver.L": {
+     "bone": "hand.L",
+     "role": "jwl_rings"
+    },
+    "NN_chr_boss_usa_L06_vic_rings_silver.R": {
+     "bone": "hand.R",
+     "role": "jwl_rings"
+    }
+   }
+  },
+  "prop/shock_cane": {
+   "name": "Shock-tip cane",
+   "category": "prop",
+   "id": "shock_cane",
+   "player_slot": "prop (right hand)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 126,
+   "collection": "NN_chr_boss_usa_L06_vic_prop_shock_cane",
+   "meshes": {
+    "NN_chr_boss_usa_L06_vic_prop_shock_cane": {
+     "bone": "hand.R",
+     "role": "prop"
+    },
+    "NN_chr_boss_usa_L06_vic_prop_shock_cane_tip": {
+     "bone": "hand.R",
+     "role": "prop_glow"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "hair/slick",
+  "outer/overcoat",
+  "top/silk_shirt",
+  "bottom/slacks",
+  "shoes/loafers",
+  "rings/silver",
+  "prop/shock_cane"
+ ],
+ "glow_meshes": [
+  "NN_chr_boss_usa_L06_vic_prop_shock_cane_tip"
+ ],
+ "tris": {
+  "file_total": 3650,
+  "dressed_visible": 2622
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (BossBody.knock_off)",
+  "glow": "meshes in glow_meshes carry nn_glow = true: make them unshaded / emissive (their atlas rect is unlit)",
+  "player": "top / bottom / shoes replace the player's item of that category; jewelry and props fit the player's fists / head"
+ },
+ "gimmick": {
+  "name": "Live wire",
+  "how": "he charges his cane on the electric fence (fence_chain + usa_elec_box); while it glows his cane strikes are unblockable and stun for 0.8 s",
+  "counter": "smash the 3 elec boxes to kill the fences one by one; splat him into a live fence for a posture break",
+  "glow": "prop/shock_cane tip is nn_glow: off (dark) by default, emissive cyan + a small OmniLight3D while charged"
+ },
+ "fly_off_suggested": {
+  "rings/silver": "first unblocked hit",
+  "outer/overcoat": "first posture break",
+  "prop/shock_cane": "first finisher (loot)"
+ },
+ "curve": {
+  "marks": 3,
+  "windup_ms": [
+   420,
+   640
+  ],
+  "feints": 0.32,
+  "unblockables": 0.2,
+  "hp_per_mark": 200,
+  "damage": 17
+ },
+ "crew": "riot goons as bodyguards in black suits (goon kit dress code L06)",
+ "layering": {
+  "outer/overcoat": {
+   "hides_items_while_worn": [
+    "top/silk_shirt"
+   ],
+   "note": "the coat's open front is painted with the shirt; hide the shirt meshes while the coat is on (saves ~590 tris), show them when it flies off"
+  }
+ }
+}

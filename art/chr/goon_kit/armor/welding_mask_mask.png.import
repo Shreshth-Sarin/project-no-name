@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c7adbu4rphyte"
+path="res://.godot/imported/welding_mask_mask.png-3b1936d4b222c5d32fc842ac255c63c6.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/armor/welding_mask_mask.png"
+dest_files=["res://.godot/imported/welding_mask_mask.png-3b1936d4b222c5d32fc842ac255c63c6.image"]
+
+[params]
+

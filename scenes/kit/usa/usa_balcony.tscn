@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_balcony.res" id="1_vpbig"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pph7q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ap3dk"]
+
+[node name="usa_balcony" type="MeshInstance3D" unique_id=1208913830]
+mesh = ExtResource("1_vpbig")
+metadata/extras = {
+"nn_item_id": 117.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "crowd"
+}
+
+[node name="NN_env_kit_usa_balcony_c0" type="StaticBody3D" parent="." unique_id=849827552]
+transform = Transform3D(2, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, -0.075, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_balcony_c0" unique_id=764264764]
+shape = SubResource("BoxShape3D_pph7q")
+
+[node name="NN_env_kit_usa_balcony_c1" type="StaticBody3D" parent="." unique_id=1893371283]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 0.100000024, 0, 0.5, 1.95)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_balcony_c1" unique_id=1637533350]
+shape = SubResource("BoxShape3D_ap3dk")

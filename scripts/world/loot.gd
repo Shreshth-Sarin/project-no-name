@@ -95,7 +95,8 @@ func drop(kind: String, id: String, pos: Vector3, amount := 0, still := false) -
 	add_child(node)
 	node.global_position = pos
 	var vel := Vector3.ZERO if still else Vector3(randf_range(-1.5, 1.5), randf_range(3.0, 5.0), randf_range(-1.5, 1.5))
-	items.append({ node = node, kind = kind, id = id, vel = vel, t0 = Fight.now, amount = amount, still = still, seed = randf() * 6.0 })
+	items.append({ node = node, kind = kind, id = id, vel = vel, t0 = Fight.now, amount = amount, still = still, seed = randf() * 6.0,
+			floor = Fight.ground_at(pos.x, pos.z, pos.y - 0.6) })
 	return node
 
 
@@ -145,15 +146,15 @@ func _process(delta: float) -> void:
 		if not it.still:
 			it.vel.y -= GRAVITY * dt
 			pos += it.vel * dt
-			if pos.y < 0.18:
-				pos.y = 0.18
+			if pos.y < float(it.floor) + 0.18:
+				pos.y = float(it.floor) + 0.18
 				it.vel *= 0.4
 				it.vel.y = absf(it.vel.y) * 0.3
 				if it.vel.length() < 0.4:
 					it.still = true
-			pos = Fight.collide(pos, 0.15)
+			pos = Fight.collide(pos, 0.15, float(it.floor))
 		else:
-			pos.y = float(it.get("hover", 0.2)) + sin(Fight.now * 0.004 + it.seed) * 0.05   # "hover": rack items float higher (Spar prep room)
+			pos.y = float(it.floor) + float(it.get("hover", 0.2)) + sin(Fight.now * 0.004 + it.seed) * 0.05   # "hover": rack items float higher (Spar prep room)
 		var vis := n.get_node_or_null("Vis") as Node3D
 		if vis:
 			vis.rotation.y += dt * 2.0

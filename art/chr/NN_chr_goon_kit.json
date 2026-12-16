@@ -232,6 +232,22 @@
    "hair_f": [
     7,
     6
+   ],
+   "arm_weld": [
+    0,
+    7
+   ],
+   "gear_apron": [
+    1,
+    7
+   ],
+   "gear_hivis": [
+    2,
+    7
+   ],
+   "gear_ear": [
+    3,
+    7
    ]
   }
  },
@@ -800,6 +816,87 @@
     },
     "sleeve": "none",
     "notes": "goon only"
+   },
+   "rain_slicker": {
+    "name": "Rain slicker",
+    "collection": "NN_chr_goon_top_rain_slicker",
+    "meshes": [
+     "NN_chr_goon_top_rain_slicker_cuff.L",
+     "NN_chr_goon_top_rain_slicker_cuff.R",
+     "NN_chr_goon_top_rain_slicker_hood",
+     "NN_chr_goon_top_rain_slicker_torso",
+     "NN_chr_goon_top_rain_slicker_upperarm.L",
+     "NN_chr_goon_top_rain_slicker_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/rain_slicker",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#e9b949",
+     "G": "#e9b949",
+     "B": "#1c1b20"
+    },
+    "level_only": true,
+    "sleeve": "pushed_up",
+    "notes": "L02 dress code; hoodie geometry"
+   },
+   "coveralls": {
+    "name": "Coveralls (top)",
+    "collection": "NN_chr_goon_top_coveralls",
+    "meshes": [
+     "NN_chr_goon_top_coveralls_collar",
+     "NN_chr_goon_top_coveralls_cuff.L",
+     "NN_chr_goon_top_coveralls_cuff.R",
+     "NN_chr_goon_top_coveralls_torso",
+     "NN_chr_goon_top_coveralls_upperarm.L",
+     "NN_chr_goon_top_coveralls_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/coveralls",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#43465e",
+     "G": "#3a3a42",
+     "B": "#e6dfcd"
+    },
+    "level_only": true,
+    "sleeve": "pushed_up",
+    "notes": "L03 dress code; wear with bottom/coveralls (same colours: the level look pool copies the top colours to the bottom)"
+   },
+   "suit_jacket": {
+    "name": "Suit jacket, shirt + tie",
+    "collection": "NN_chr_goon_top_suit_jacket",
+    "meshes": [
+     "NN_chr_goon_top_suit_jacket_collar",
+     "NN_chr_goon_top_suit_jacket_cuff.L",
+     "NN_chr_goon_top_suit_jacket_cuff.R",
+     "NN_chr_goon_top_suit_jacket_torso",
+     "NN_chr_goon_top_suit_jacket_upperarm.L",
+     "NN_chr_goon_top_suit_jacket_upperarm.R"
+    ],
+    "tris": 272,
+    "layer": "top/suit_jacket",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "level_only": true,
+    "sleeve": "pushed_up",
+    "notes": "L06 bodyguards / L07 agents; leather-jacket geometry (collar shows the shirt colour)"
    }
   },
   "bottom": {
@@ -960,6 +1057,58 @@
     },
     "length": "above_knee",
     "notes": ""
+   },
+   "coveralls": {
+    "name": "Coveralls (legs)",
+    "collection": "NN_chr_goon_bottom_coveralls",
+    "meshes": [
+     "NN_chr_goon_bottom_coveralls_pelvis",
+     "NN_chr_goon_bottom_coveralls_pocket.L",
+     "NN_chr_goon_bottom_coveralls_pocket.R",
+     "NN_chr_goon_bottom_coveralls_shin.L",
+     "NN_chr_goon_bottom_coveralls_shin.R",
+     "NN_chr_goon_bottom_coveralls_thigh.L",
+     "NN_chr_goon_bottom_coveralls_thigh.R"
+    ],
+    "tris": 196,
+    "layer": "bottom/coveralls",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#43465e",
+     "G": "#3a3a42",
+     "B": "#e6dfcd"
+    },
+    "level_only": true,
+    "notes": "L03 dress code; cargo geometry"
+   },
+   "suit_pants": {
+    "name": "Suit trousers",
+    "collection": "NN_chr_goon_bottom_suit_pants",
+    "meshes": [
+     "NN_chr_goon_bottom_suit_pants_pelvis",
+     "NN_chr_goon_bottom_suit_pants_shin.L",
+     "NN_chr_goon_bottom_suit_pants_shin.R",
+     "NN_chr_goon_bottom_suit_pants_thigh.L",
+     "NN_chr_goon_bottom_suit_pants_thigh.R"
+    ],
+    "tris": 172,
+    "layer": "bottom/suit_pants",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#1c1b20",
+     "B": "#1c1b20"
+    },
+    "level_only": true,
+    "notes": "L06-L07; jeans geometry"
    }
   },
   "shoes": {
@@ -1096,6 +1245,45 @@
      "B": "#e9b949"
     },
     "notes": ""
+   },
+   "rubber_boots": {
+    "name": "Rubber deck boots",
+    "collection": "NN_chr_goon_shoes_rubber_boots",
+    "meshes": [
+     "NN_chr_goon_shoes_rubber_boots_shoe.L",
+     "NN_chr_goon_shoes_rubber_boots_shoe.R"
+    ],
+    "tris": 120,
+    "layer": "shoes/rubber_boots",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#2b6f5e",
+     "G": "#b8864e"
+    },
+    "level_only": true,
+    "notes": "L02 dress code; work-boot geometry"
+   },
+   "dress_shoes": {
+    "name": "Dress shoes",
+    "collection": "NN_chr_goon_shoes_dress_shoes",
+    "meshes": [
+     "NN_chr_goon_shoes_dress_shoes_shoe.L",
+     "NN_chr_goon_shoes_dress_shoes_shoe.R"
+    ],
+    "tris": 88,
+    "layer": "shoes/dress_shoes",
+    "channels": {
+     "R": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20"
+    },
+    "level_only": true,
+    "notes": "L06-L07; low-top geometry"
    }
   },
   "gear": {
@@ -1283,6 +1471,105 @@
     "excludes_tops": [
      "puffer_vest"
     ]
+   },
+   "wool_cap": {
+    "name": "Wool watch cap",
+    "collection": "NN_chr_goon_gear_wool_cap",
+    "meshes": [
+     "NN_chr_goon_gear_wool_cap_hat"
+    ],
+    "tris": 44,
+    "layer": "gear/wool_cap",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#43465e",
+     "G": "#43465e"
+    },
+    "level_only": true,
+    "slots": [
+     "head"
+    ],
+    "layer_group": "headwear",
+    "hides_hair": true,
+    "notes": "L02 dress code; shares the gear_knit tile with the beanie (one headwear at a time)"
+   },
+   "store_apron": {
+    "name": "Store apron",
+    "collection": "NN_chr_goon_gear_store_apron",
+    "meshes": [
+     "NN_chr_goon_gear_store_apron_bib",
+     "NN_chr_goon_gear_store_apron_skirt",
+     "NN_chr_goon_gear_store_apron_strapL",
+     "NN_chr_goon_gear_store_apron_strapR"
+    ],
+    "tris": 48,
+    "layer": "gear/store_apron",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth",
+     "B": "cloth"
+    },
+    "defaults": {
+     "R": "#2b6f5e",
+     "G": "#1c1b20",
+     "B": "#e6dfcd"
+    },
+    "level_only": true,
+    "slots": [
+     "chest"
+    ],
+    "layer_group": "gear",
+    "excludes_tops": [
+     "puffer_vest"
+    ],
+    "notes": "L04 dress code; slot chest (no chest armor with it)"
+   },
+   "hivis_vest": {
+    "name": "Hi-vis vest",
+    "collection": "NN_chr_goon_gear_hivis_vest",
+    "meshes": [
+     "NN_chr_goon_gear_hivis_vest_vest"
+    ],
+    "tris": 44,
+    "layer": "gear/hivis_vest",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#e9b949",
+     "G": "#e6dfcd"
+    },
+    "level_only": true,
+    "slots": [
+     "chest"
+    ],
+    "layer_group": "gear",
+    "excludes_tops": [
+     "puffer_vest"
+    ],
+    "notes": "L05 dress code (default fluoro yellow; orange #e76f51 also works)"
+   },
+   "earpiece": {
+    "name": "Earpiece",
+    "collection": "NN_chr_goon_gear_earpiece",
+    "meshes": [
+     "NN_chr_goon_gear_earpiece_bud",
+     "NN_chr_goon_gear_earpiece_wire"
+    ],
+    "tris": 24,
+    "layer": "gear/earpiece",
+    "channels": {},
+    "defaults": {},
+    "level_only": true,
+    "slots": [
+     "ear"
+    ],
+    "layer_group": "gear",
+    "notes": "L06-L07 agents / bodyguards"
    }
   },
   "armor": {
@@ -1500,6 +1787,30 @@
     "layer_group": "armor",
     "hides_hair": false,
     "notes": "shares the arm_guard tile with the riot bracers and arm_strap with the plate carrier (same paint); one armor colour set per goon"
+   },
+   "welding_mask": {
+    "name": "Welding mask (down)",
+    "collection": "NN_chr_goon_armor_welding_mask",
+    "meshes": [
+     "NN_chr_goon_armor_welding_mask_shell",
+     "NN_chr_goon_armor_welding_mask_strapL",
+     "NN_chr_goon_armor_welding_mask_strapR"
+    ],
+    "tris": 84,
+    "layer": "armor/welding_mask",
+    "channels": {
+     "R": "cloth",
+     "G": "cloth"
+    },
+    "defaults": {
+     "R": "#1c1b20",
+     "G": "#e9b949"
+    },
+    "level_only": true,
+    "slots": [
+     "face"
+    ],
+    "notes": "L03: HIGH armor (add to EnemyDefs.ARMOR: welding_mask HP ~20, height high); the sheet's 'pushed up' look is Sparks' boss item"
    }
   },
   "gore": {
@@ -6794,5 +7105,278 @@
   "armor": [],
   "gore": [],
   "blood": "none"
+ },
+ "level_looks": {
+  "rule": "For a goon spawned in a level, replace the archetype's top / bottom / shoes pools with the level's pools when the level lists them (probability 'p'), append the level's gear entries to the archetype's gear entries, and use 'colors' for those items. Armor stays the archetype's. Ids marked level_only never appear in an archetype's own pools.",
+  "usa_L01": {
+   "name": "Skid Row",
+   "p": 0.0,
+   "note": "current pool (hoodies, tank tops, bandanas): archetypes as they are"
+  },
+  "usa_L02": {
+   "name": "Pier 52",
+   "p": 0.75,
+   "top": [
+    "rain_slicker",
+    "rain_slicker",
+    "hoodie",
+    "flannel"
+   ],
+   "bottom": [
+    "cargo",
+    "jeans",
+    "joggers"
+   ],
+   "shoes": [
+    "rubber_boots",
+    "rubber_boots",
+    "work_boots"
+   ],
+   "gear": [
+    {
+     "pick": [
+      "wool_cap"
+     ],
+     "p": 0.7
+    }
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#e9b949",
+      "#e76f51",
+      "#2b6f5e",
+      "#e6dfcd"
+     ]
+    },
+    "wool_cap": {
+     "R": [
+      "#43465e",
+      "#1c1b20",
+      "#8d2b45",
+      "#3e5a2b"
+     ]
+    }
+   }
+  },
+  "usa_L03": {
+   "name": "Chop Shop",
+   "p": 0.8,
+   "top": [
+    "coveralls"
+   ],
+   "bottom": [
+    "coveralls"
+   ],
+   "shoes": [
+    "work_boots"
+   ],
+   "hands": [
+    "gloves"
+   ],
+   "gear": [],
+   "armor_swap": {
+    "helmet": "welding_mask",
+    "hockey_mask": "welding_mask"
+   },
+   "match_bottom_to_top": true,
+   "colors": {
+    "top": {
+     "R": [
+      "#43465e",
+      "#2b4a7a",
+      "#6b4f2c",
+      "#3e5a2b",
+      "#3a3a42"
+     ],
+     "G": [
+      "#1c1b20",
+      "#3a3a42"
+     ]
+    }
+   },
+   "note": "welding masks: pushed up = Sparks only; goons wear armor/welding_mask (down, HIGH armor) when their archetype rolls a face / head piece"
+  },
+  "usa_L04": {
+   "name": "Corner Store",
+   "p": 0.7,
+   "top": [
+    "track_jacket",
+    "track_jacket",
+    "tee",
+    "hoodie"
+   ],
+   "bottom": [
+    "track_pants",
+    "joggers"
+   ],
+   "shoes": [
+    "high_tops",
+    "runners",
+    "slides"
+   ],
+   "gear": [
+    {
+     "pick": [
+      "store_apron"
+     ],
+     "p": 0.3
+    },
+    {
+     "pick": [
+      "cap_back"
+     ],
+     "p": 0.5
+    }
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#8d2b45",
+      "#2b4a7a",
+      "#1c1b20",
+      "#3e5a2b",
+      "#7b2cbf"
+     ]
+    }
+   }
+  },
+  "usa_L05": {
+   "name": "The El",
+   "p": 0.75,
+   "top": [
+    "flannel",
+    "track_jacket",
+    "hoodie",
+    "leather_jacket"
+   ],
+   "bottom": [
+    "cargo",
+    "jeans"
+   ],
+   "shoes": [
+    "work_boots"
+   ],
+   "gear": [
+    {
+     "pick": [
+      "hivis_vest"
+     ],
+     "p": 0.55
+    },
+    {
+     "pick": [
+      "beanie",
+      "wool_cap"
+     ],
+     "p": 0.6
+    }
+   ],
+   "colors": {
+    "hivis_vest": {
+     "R": [
+      "#e9b949",
+      "#e76f51"
+     ],
+     "G": "#e6dfcd"
+    }
+   }
+  },
+  "usa_L06": {
+   "name": "Rooftops",
+   "p": 0.7,
+   "top": [
+    "leather_jacket",
+    "leather_jacket",
+    "track_jacket"
+   ],
+   "bottom": [
+    "jeans",
+    "track_pants"
+   ],
+   "shoes": [
+    "high_tops",
+    "work_boots"
+   ],
+   "gear": [],
+   "bodyguards": {
+    "top": [
+     "suit_jacket"
+    ],
+    "bottom": [
+     "suit_pants"
+    ],
+    "shoes": [
+     "dress_shoes"
+    ],
+    "gear": [
+     {
+      "pick": [
+       "shades"
+      ],
+      "p": 0.8
+     },
+     {
+      "pick": [
+       "earpiece"
+      ],
+      "p": 1.0
+     }
+    ],
+    "colors": {
+     "top": {
+      "R": "#1c1b20",
+      "G": "#1c1b20",
+      "B": "#e6dfcd"
+     }
+    }
+   },
+   "note": "Vic's 2 riot bodyguards use 'bodyguards'; chains: not in the goon kit yet (the player kit has them)"
+  },
+  "usa_L07": {
+   "name": "The Hill",
+   "p": 1.0,
+   "top": [
+    "suit_jacket"
+   ],
+   "bottom": [
+    "suit_pants"
+   ],
+   "shoes": [
+    "dress_shoes"
+   ],
+   "gear": [
+    {
+     "pick": [
+      "shades"
+     ],
+     "p": 0.85
+    },
+    {
+     "pick": [
+      "earpiece"
+     ],
+     "p": 1.0
+    }
+   ],
+   "colors": {
+    "top": {
+     "R": [
+      "#1c1b20",
+      "#1c1b20",
+      "#3a3a42"
+     ],
+     "G": [
+      "#1c1b20",
+      "#43465e"
+     ],
+     "B": "#e6dfcd"
+    },
+    "bottom": {
+     "R": "#1c1b20"
+    }
+   },
+   "note": "agents = goon stats + this look (sheet: a goon look pool, not a new enemy type)"
+  }
  }
 }

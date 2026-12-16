@@ -11,7 +11,7 @@ vec3 fx_bloom(vec3 c, sampler2D tex, vec2 uv, vec2 res) {
 	vec3 bl = vec3(0.0);
 	for (int i = 0; i < 8; i++) {
 		float a = float(i) * 0.785398;
-		vec3 s = texture(tex, uv + vec2(cos(a), sin(a)) * bloom_radius_px / res).rgb;
+		vec3 s = ps2_tex(tex, uv + vec2(cos(a), sin(a)) * bloom_radius_px / res);
 		bl += max(s - bloom_threshold, 0.0);
 	}
 	return c + bl * bloom_strength;

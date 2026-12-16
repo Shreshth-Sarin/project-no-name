@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_hazard_fan_blades.res" id="1_v6mv0"]
+
+[node name="usa_hazard_fan_blades" type="MeshInstance3D" unique_id=1493266846]
+mesh = ExtResource("1_v6mv0")
+metadata/extras = {
+"nn_item_id": 140.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "attach",
+"nn_tags": "hazard,animated"
+}

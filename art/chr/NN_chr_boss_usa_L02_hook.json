@@ -1,0 +1,305 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L02_hook",
+ "boss": "Hook",
+ "level": "usa_L02",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (17 bones; copied from Lil' Ronnie's file)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L02_hook_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    256
+   ],
+   "material": "M_NN_chr_boss_usa_L02_hook_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L02_hook_base_body",
+  "tris": 1444,
+  "note": "underwear painted on, so nothing is bare when clothes come off",
+  "meshes": {
+   "NN_chr_boss_usa_L02_hook_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L02_hook_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L02_hook_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L02_hook_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L02_hook_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L02_hook_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L02_hook_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L02_hook_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L02_hook_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L02_hook_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L02_hook_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L02_hook_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L02_hook_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L02_hook_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L02_hook_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L02_hook_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "hat/wool_cap": {
+   "name": "Navy wool watch cap",
+   "category": "hat",
+   "id": "wool_cap",
+   "player_slot": "jewelry:hat",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 132,
+   "collection": "NN_chr_boss_usa_L02_hook_hat_wool_cap",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_hat_wool_cap": {
+     "bone": "head",
+     "role": "hat"
+    }
+   }
+  },
+  "teeth/pipe": {
+   "name": "Corncob pipe",
+   "category": "teeth",
+   "id": "pipe",
+   "player_slot": "jewelry:mouth (new slot)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 40,
+   "collection": "NN_chr_boss_usa_L02_hook_teeth_pipe",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_teeth_pipe": {
+     "bone": "head",
+     "role": "jwl_mouth"
+    }
+   }
+  },
+  "top/slicker": {
+   "name": "Yellow rain slicker",
+   "category": "top",
+   "id": "slicker",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 712,
+   "collection": "NN_chr_boss_usa_L02_hook_top_slicker",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_top_slicker_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_skirt": {
+     "bone": "hips",
+     "role": "coat_skirt"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_hood": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L02_hook_top_slicker_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/work_pants": {
+   "name": "Canvas work pants",
+   "category": "bottom",
+   "id": "work_pants",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L02_hook_bottom_work_pants",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_bottom_work_pants_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L02_hook_bottom_work_pants_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L02_hook_bottom_work_pants_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L02_hook_bottom_work_pants_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L02_hook_bottom_work_pants_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "shoes/rubber_boots": {
+   "name": "Rubber deck boots",
+   "category": "shoes",
+   "id": "rubber_boots",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [
+    "foot",
+    "shin"
+   ],
+   "tris": 320,
+   "collection": "NN_chr_boss_usa_L02_hook_shoes_rubber_boots",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_shoes_rubber_boots.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L02_hook_shoes_rubber_boots_shaft.L": {
+     "bone": "shin.L",
+     "role": "boot_shaft"
+    },
+    "NN_chr_boss_usa_L02_hook_shoes_rubber_boots.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L02_hook_shoes_rubber_boots_shaft.R": {
+     "bone": "shin.R",
+     "role": "boot_shaft"
+    }
+   }
+  },
+  "prop/cargo_hook": {
+   "name": "Cargo hook + chain",
+   "category": "prop",
+   "id": "cargo_hook",
+   "player_slot": "prop (right hip + chain over the left shoulder)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 276,
+   "collection": "NN_chr_boss_usa_L02_hook_prop_cargo_hook",
+   "meshes": {
+    "NN_chr_boss_usa_L02_hook_prop_cargo_hook": {
+     "bone": "hips",
+     "role": "prop"
+    },
+    "NN_chr_boss_usa_L02_hook_prop_cargo_hook_chain": {
+     "bone": "spine",
+     "role": "prop_strap"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "hat/wool_cap",
+  "teeth/pipe",
+  "top/slicker",
+  "bottom/work_pants",
+  "shoes/rubber_boots",
+  "prop/cargo_hook"
+ ],
+ "glow_meshes": [],
+ "tris": {
+  "file_total": 3304,
+  "dressed_visible": 2276
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (BossBody.knock_off)",
+  "glow": "meshes in glow_meshes carry nn_glow = true: make them unshaded / emissive (their atlas rect is unlit)",
+  "player": "top / bottom / shoes replace the player's item of that category; jewelry and props fit the player's fists / head"
+ },
+ "gimmick": {
+  "name": "Reel in",
+  "how": "from 4-6 m throws the hook at a stance height (yellow tell); a miss-guard yanks you in for a 2-hit follow-up",
+  "counter": "guard the right height; parry = yank him off balance (+40 posture)",
+  "model": "throw a copy of prop/cargo_hook (its mesh NN_chr_boss_usa_L02_hook_prop_cargo_hook); the chain mesh stays on him"
+ },
+ "fly_off_suggested": {
+  "teeth/pipe": "first unblocked hit",
+  "hat/wool_cap": "hit that leaves him at 60 % of the mark",
+  "prop/cargo_hook": "last finisher (loot)"
+ },
+ "curve": {
+  "marks": 2,
+  "windup_ms": [
+   500,
+   720
+  ],
+  "feints": 0.18,
+  "unblockables": 0.12,
+  "hp_per_mark": 170,
+  "damage": 14
+ },
+ "crew": "goons in rain slickers / wool caps / rubber boots (goon kit dress code L02)"
+}

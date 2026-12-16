@@ -51,8 +51,7 @@ func setup(p: FPPlayer) -> void:
 
 func redress() -> void:
 	if body:
-		body.apply_look(GameData.save.get("look", {}))
-		body.apply_jewelry(GameData.save.get("equip", {}))
+		body.redress()                                 # look, jewelry and closet outfit (Dec 16)
 
 
 func _process(_delta: float) -> void:

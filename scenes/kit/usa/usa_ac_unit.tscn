@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_ac_unit.res" id="1_m3twk"]
+
+[node name="usa_ac_unit" type="MeshInstance3D" unique_id=625504486]
+mesh = ExtResource("1_m3twk")
+metadata/extras = {
+"nn_item_id": 103.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall"
+}

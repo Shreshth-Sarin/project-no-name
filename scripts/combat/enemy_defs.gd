@@ -100,6 +100,7 @@ const ARMOR := {
 	vest_plate = { hp = 36.0, heights = [1] }, vest_junk = { hp = 20.0, heights = [1] }, shoulders = { hp = 16.0, heights = [1] },
 	knee_pads = { hp = 12.0, heights = [2] }, shin_guards = { hp = 14.0, heights = [2] },
 	bracers = { hp = 16.0, heights = [], guard = true }, bracers_tape = { hp = 10.0, heights = [], guard = true },
+	welding_mask = { hp = 20.0, heights = [0] },        # L03 dress code (goon kit level_looks armor_swap), Dec 11
 }
 
 ## The USA campaign (Dec 7, replaces the prototype's five retired levels). One new threat per level, so each level
@@ -229,16 +230,79 @@ static func level_melee(level: int, type: String) -> String:
 ## Bosses with their own model, by level ("<country>_L<nn>"); merged over the level's boss numbers (level_alley.gd).
 ## model = res path without extension: <model>.glb + <model>.json (base body + separate items, scripts/chr/boss_body.gd).
 ## fly_off = items knocked off during the fight (Enemy._fly_off_check): on "hp" = the hit that leaves him at that share
-## of the current mark's health or lower, "break" = nth posture break, "finisher" = nth finisher. NOT in the prototype.
+## of the current mark's health or lower, "hit" = nth hit that gets through his guard, "break" = nth posture break,
+## "finisher" = nth finisher. NOT in the prototype.
+## L02-L07 (Dec 11): the numbers are the design sheet's boss difficulty curve (Dec 10): marks, wind-up ms, feints,
+## unblockables, HP per mark (hp), damage (dmg). Posture and speed keep the L01 boss numbers (not on the sheet).
+## Gimmicks: only Sparks' blackout runs (LevelHazards); the others are listed in claude/NN_USA_Campaign_Assets.md.
 const BOSSES := {
+	# L01 (Dec 11): the sheet's curve (2 marks, was 3). With 2 marks the chain and jacket come off at the first
+	# finisher with the grill, so his last mark is still fought in the tank top.
 	"usa_L01": {
 		model = "res://art/chr/NN_chr_boss_usa_L01_ronnie",
+		marks = 2, windup = [520.0, 740.0], feint = 0.15, unblock = 0.1, hp = 160.0, dmg = 13.0,
 		fly_off = [
 			{ item = "face/visor", on = "hp", at = 0.6 },          # shades fly off once he is hurt
 			{ item = "prop/megaphone", on = "break", at = 1 },     # drops the megaphone the first time his guard breaks
-			{ item = "teeth/grill", on = "finisher", at = 1 },     # first mark: the grill
-			{ item = "neck/r_chain", on = "finisher", at = 2 },    # second mark: chain and jacket, last phase in his tank top
-			{ item = "top/puffer", on = "finisher", at = 2 },
+			{ item = "teeth/grill", on = "finisher", at = 1 },     # first mark: grill, chain and jacket
+			{ item = "neck/r_chain", on = "finisher", at = 1 },
+			{ item = "top/puffer", on = "finisher", at = 1 },      # last mark in his tank top
+		],
+	},
+	"usa_L02": {
+		model = "res://art/chr/NN_chr_boss_usa_L02_hook",
+		marks = 2, windup = [500.0, 720.0], feint = 0.18, unblock = 0.12, hp = 170.0, dmg = 14.0,
+		fly_off = [
+			{ item = "teeth/pipe", on = "hit", at = 1 },            # first hit that gets through
+			{ item = "hat/wool_cap", on = "hp", at = 0.6 },
+			{ item = "prop/cargo_hook", on = "finisher", at = 2 },  # last finisher
+		],
+	},
+	"usa_L03": {
+		model = "res://art/chr/NN_chr_boss_usa_L03_sparks",
+		marks = 2, windup = [480.0, 700.0], feint = 0.22, feint_blackout = 0.32, unblock = 0.14, hp = 180.0, dmg = 14.0,
+		fly_off = [
+			{ item = "hat/welding_mask", on = "break", at = 1 },
+			{ item = "gloves/welding", on = "finisher", at = 1 },
+			{ item = "prop/cutting_torch", on = "finisher", at = 2 },
+		],
+	},
+	"usa_L04": {
+		model = "res://art/chr/NN_chr_boss_usa_L04_cashbox",
+		marks = 3, windup = [460.0, 680.0], feint = 0.25, unblock = 0.16, hp = 180.0, dmg = 15.0,
+		fly_off = [
+			{ item = "ear/pencil", on = "hit", at = 1 },
+			{ item = "face/readers", on = "hp", at = 0.6 },
+			{ item = "apron/store_apron", on = "finisher", at = 1 },
+			{ item = "neck/cuban_chain", on = "finisher", at = 2 },
+		],
+	},
+	"usa_L05": {
+		model = "res://art/chr/NN_chr_boss_usa_L05_conductor",
+		marks = 3, windup = [440.0, 660.0], feint = 0.28, unblock = 0.18, hp = 190.0, dmg = 16.0,
+		fly_off = [
+			{ item = "hat/conductor_cap", on = "break", at = 1 },
+			{ item = "neck/whistle", on = "hp", at = 0.6 },
+			{ item = "prop/signal_lantern", on = "finisher", at = 1 },
+		],
+	},
+	"usa_L06": {
+		model = "res://art/chr/NN_chr_boss_usa_L06_vic",
+		marks = 3, windup = [420.0, 640.0], feint = 0.32, unblock = 0.2, hp = 200.0, dmg = 17.0,
+		fly_off = [
+			{ item = "rings/silver", on = "hit", at = 1 },
+			{ item = "outer/overcoat", on = "break", at = 1 },      # the silk shirt shows once the coat is off
+			{ item = "prop/shock_cane", on = "finisher", at = 1 },
+		],
+	},
+	"usa_L07": {
+		model = "res://art/chr/NN_chr_boss_usa_L07_commander",
+		marks = 3, windup = [400.0, 620.0], feint = 0.35, unblock = 0.22, hp = 220.0, dmg = 18.0,
+		fly_off = [
+			{ item = "pin/flag_pin", on = "hit", at = 1 },
+			{ item = "neck/tie", on = "break", at = 1 },
+			{ item = "back/eagle_cape", on = "finisher", at = 1 },
+			{ item = "prop/gold_pen", on = "finisher", at = 2 },
 		],
 	},
 }

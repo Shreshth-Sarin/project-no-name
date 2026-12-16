@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_billboard.res" id="1_k83p5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f83n7"]
+
+[node name="usa_billboard" type="MeshInstance3D" unique_id=1971109360]
+mesh = ExtResource("1_k83p5")
+metadata/extras = {
+"nn_item_id": 123.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "roof"
+}
+
+[node name="NN_env_kit_usa_billboard" type="StaticBody3D" parent="." unique_id=1336808631]
+transform = Transform3D(4, 0, 0, 0, 4.2, 0, 0, 0, 0.6, 0, 2.1, 0.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_billboard" unique_id=900252451]
+shape = SubResource("BoxShape3D_f83n7")

@@ -274,6 +274,8 @@ func _update_held() -> void:
 ## First person: drawn like the arms (no clipping into walls, no wobble) and left out of mirrors. Third person: a
 ## normal world mesh.
 func _view_flags(n: Node, fp: bool) -> void:
+	if fp:
+		preload("res://scripts/render/ps2_vm.gd").adopt(n)   # Dec 14: viewmodel-capable materials (ps2_vm.gd)
 	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
 		mi.set_instance_shader_parameter(&"ps2_viewmodel", 1.0 if fp else 0.0)
 		mi.layers = PlayerBody.VIEWMODEL_LAYER if fp else PlayerBody.WORLD_LAYER

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_floor_planks.res" id="1_dmlo8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cochs"]
+
+[node name="usa_floor_planks" type="MeshInstance3D" unique_id=181752608]
+mesh = ExtResource("1_dmlo8")
+metadata/extras = {
+"nn_item_id": 200.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_usa_floor_planks" type="StaticBody3D" parent="." unique_id=1352381528]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_floor_planks" unique_id=620324214]
+shape = SubResource("BoxShape3D_cochs")

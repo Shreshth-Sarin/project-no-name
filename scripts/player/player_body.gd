@@ -14,6 +14,10 @@ extends Node3D
 ##    layer 2, which the FP camera's cull mask leaves out. Third person (first_person = false): all on layer 1.
 ##  - First-person arm length: FPArmRig (added by FPArms) stretches the skinned arms; nothing to do here but switch it.
 ## Game only (not @tool): in the editor every piece shows at once.
+## Dec 16: closet pieces. Boss and goon outfit pieces the player owns can be worn too (GameData.save["outfit"]:
+## closet slot -> item key, see scripts/chr/closet.gd). Closet.build_piece() copies their meshes onto this skeleton;
+## a piece in a kit slot (top, bottom, shoes, hands, hair) replaces the kit item there, one in neck / face / head /
+## rings replaces the shop jewelry of that slot. redress() re-reads look, jewelry and outfit from the save.
 
 const KIT_JSON := "res://art/chr/NN_chr_player_v2_kit.json"
 const LAYER_DIR := "res://art/chr/player_kit_v2"
@@ -52,6 +56,12 @@ var _meshes := {}                # Godot node name -> MeshInstance3D
 var _mats := {}                  # material key ("arm", "skin_body", "cloth_arm", "cloth_body", "head") -> ShaderMaterial (own copy)
 var _fp_names := {}              # mesh node names the first-person camera may see
 var _layers_override := 0        # MirrorDouble / portraits: every mesh on these layers
+var outfit: Dictionary = {}      # closet slot -> boss / goon item key (Dec 16)
+var try_on := false              # shop / closet portrait: closet pieces not bought yet may be worn too
+var _ext := {}                   # item key -> Closet.build_piece() result (built once, then shown / hidden)
+
+
+const PS2VM := preload("res://scripts/render/ps2_vm.gd")
 
 
 func _ready() -> void:
@@ -71,11 +81,28 @@ func _ready() -> void:
 		var key := String(src.resource_name).trim_prefix(MAT)
 		if not _mats.has(key):
 			_mats[key] = src.duplicate()
+			PS2VM.convert(_mats[key])               # Dec 14: viewmodel-capable shader (see scripts/render/ps2_vm.gd)
 		mi.set_surface_override_material(0, _mats[key])
+	PS2VM.adopt(self)                                # surfaces the loop above didn't cover (extra surfaces)
 	_collect_fp_names()
 	equip = (GameData.save.get("equip", {}) as Dictionary).duplicate()
+	outfit = (GameData.save.get("outfit", {}) as Dictionary).duplicate()
 	apply_look(GameData.save.get("look", {}))
 	_apply_view()
+
+
+## Look, jewelry and closet outfit from the save (after a change in the hideout).
+func redress() -> void:
+	equip = (GameData.save.get("equip", {}) as Dictionary).duplicate()
+	outfit = (GameData.save.get("outfit", {}) as Dictionary).duplicate()
+	apply_look(GameData.save.get("look", {}))
+
+
+## Closet pieces worn (slot -> item key). Keys that aren't owned boss / goon pieces are ignored.
+func apply_outfit(new_outfit: Dictionary) -> void:
+	outfit = new_outfit.duplicate()
+	if not look.is_empty():
+		_dress()
 
 
 ## look = DEFAULT_LOOK shape. Missing keys fall back to DEFAULT_LOOK; unknown item ids fall back too.
@@ -121,15 +148,33 @@ func _colors(slot: String) -> Dictionary:
 
 
 func _dress() -> void:
-	# clothes: one item per slot; the body regions they cover are hidden
+	var ext := _ext_worn()
+	# clothes: one item per slot; the body regions they cover are hidden. A closet piece takes the slot over.
 	var hidden := {}
 	for slot in SLOTS:
-		var chosen: String = look[slot].id
+		var chosen: String = "" if ext.has(slot) else look[slot].id
 		var items := _slot(slot)
 		for id in items:
 			for m in items[id].meshes:
 				_show(m, id == chosen)
-		for r in items[chosen].get("hides", []):
+		if chosen != "":
+			for r in items[chosen].get("hides", []):
+				hidden[r] = true
+	# closet pieces (Dec 16)
+	var built_new := false
+	for key in _ext:
+		if not ext.values().has(key):
+			for mi: MeshInstance3D in _ext[key].get("meshes", []):
+				mi.visible = false
+	for slot in ext:
+		var key: String = ext[slot]
+		if not _ext.has(key):
+			_ext[key] = Closet.build_piece(key, skeleton, look.get("skin", DEFAULT_LOOK.skin))
+			_register_ext(_ext[key])
+			built_new = true
+		for mi: MeshInstance3D in _ext[key].get("meshes", []):
+			mi.visible = true
+		for r in _ext[key].get("hides", []):
 			hidden[r] = true
 	for r in manifest.regions:
 		for m in manifest.regions[r]:
@@ -138,7 +183,7 @@ func _dress() -> void:
 	var jw := _slot("jewelry")
 	var hat := ""
 	for id in jw:
-		var on: bool = equip.get(jw[id].jslot) == id
+		var on: bool = equip.get(jw[id].jslot) == id and not ext.has(jw[id].jslot)
 		for m in jw[id].meshes:
 			_show(m, on)
 		if on and jw[id].jslot == "head":
@@ -147,31 +192,59 @@ func _dress() -> void:
 			for m in jw[id].meshes:
 				var mi: MeshInstance3D = _meshes.get(String(m).replace(".", "_"))
 				if mi and mi.get_blend_shape_count() > 0:
-					mi.set_blend_shape_value(0, float(_worn("top").get("chain_bulk", 0.0)))
-	# hair: shell meshes hide under a hat
+					mi.set_blend_shape_value(0, 0.6 if ext.has("top") else float(_worn("top").get("chain_bulk", 0.0)))
+	# hair: shell meshes hide under a hat (a closet hat or closet hair too)
 	var hairs := _slot("hair")
 	for id in hairs:
 		for m in hairs[id].meshes:
-			_show(m, id == look.hair.id and hat == "")
-	_bake(hat)
+			_show(m, id == look.hair.id and hat == "" and not ext.has("head") and not ext.has("hair"))
+	_bake(hat, ext)
+	if built_new:
+		_apply_view()
 
 
-func _bake(hat: String) -> void:
+## Worn closet pieces that can be shown: slot -> key (owned boss / goon pieces only).
+func _ext_worn() -> Dictionary:
+	var out := {}
+	for slot in outfit:
+		var key: String = outfit[slot]
+		if key.begins_with("kit:") or Closet.item(key).is_empty():
+			continue
+		if Closet.state(key) != "owned" and not try_on:
+			continue                              # only the portrait tries on pieces you haven't bought
+		if _ext.has(key) and _ext[key].is_empty():
+			continue                              # tried before and couldn't be built
+		out[slot] = key
+	return out
+
+
+## A built closet piece joins the body's meshes: render layers and first-person rules like the kit's own items.
+func _register_ext(piece: Dictionary) -> void:
+	for mi: MeshInstance3D in piece.get("meshes", []):
+		_meshes[String(mi.name) + "#" + str(mi.get_instance_id())] = mi
+	for mi: MeshInstance3D in piece.get("fp", []):
+		_fp_names[String(mi.name) + "#" + str(mi.get_instance_id())] = true
+
+
+func _bake(hat: String, ext := {}) -> void:
 	var skin: String = look.get("skin", DEFAULT_LOOK.skin)
 	var top := _worn("top")
 	var hands := _worn("hands")
-	var hl: Dictionary = hands.get("layers", {})
-	var tl: Dictionary = top.get("layers", {})
+	var hl: Dictionary = {} if ext.has("hands") else hands.get("layers", {})
+	var tl: Dictionary = {} if ext.has("top") else top.get("layers", {})
+	var bl: Dictionary = {} if ext.has("bottom") else _worn("bottom").layers
+	var sl: Dictionary = {} if ext.has("shoes") else _worn("shoes").layers
 	var none := {}
 	_set_atlas("skin_body", [["base/skin_body", none]], skin)
 	_set_atlas("arm", [["base/skin_arm", none], [hl.get("skin_arm", ""), _colors("hands")]], skin)
 	_set_atlas("cloth_arm", [[tl.get("arm", ""), _colors("top")], [hl.get("arm", ""), _colors("hands")], ["base/jewelry_arm", none]], skin)
-	_set_atlas("cloth_body", [[tl.get("body", ""), _colors("top")], [_worn("bottom").layers.get("body", ""), _colors("bottom")],
-			[_worn("shoes").layers.get("body", ""), _colors("shoes")]], skin)
+	_set_atlas("cloth_body", [[tl.get("body", ""), _colors("top")], [bl.get("body", ""), _colors("bottom")],
+			[sl.get("body", ""), _colors("shoes")]], skin)
 	var face: Dictionary = look.face
 	var mood: String = face.get("mood", "calm")
 	var hair_col := { "R": look.hair.get("color", "#0d0b0a") }
-	var head := [["base/skin_head", none], [_slot("hair")[look.hair.id].get("layers", {}).get("head", ""), hair_col]]
+	var hair_id: String = "bald" if ext.has("hair") and _slot("hair").has("bald") else look.hair.id   # closet hair: no painted scalp under it
+	var head := [["base/skin_head", none], [_slot("hair")[hair_id].get("layers", {}).get("head", ""), hair_col]]
 	if face.get("facial_hair", "none") != "none":
 		head.append(["face/fhair_%s" % face.facial_hair, hair_col])
 	head.append(["face/eyes_%s_%s" % [face.get("eyes", "default"), mood], none])

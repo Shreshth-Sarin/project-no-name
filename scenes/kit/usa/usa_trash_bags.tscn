@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_trash_bags.res" id="1_xw535"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vn7nx"]
+
+[node name="usa_trash_bags" type="MeshInstance3D" unique_id=173506343]
+mesh = ExtResource("1_xw535")
+metadata/extras = {
+"nn_item_id": 127.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_trash_bags" type="StaticBody3D" parent="." unique_id=542318215]
+transform = Transform3D(1.2, 0, 0, 0, 0.5, 0, 0, 0, 0.95, -0.049999982, 0.25, 0.025000006)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_trash_bags" unique_id=926489578]
+shape = SubResource("BoxShape3D_vn7nx")

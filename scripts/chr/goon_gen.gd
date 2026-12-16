@@ -138,6 +138,110 @@ static func generate(arch_id: String, seed_value: int, m: Dictionary = {}) -> Di
 	return look
 
 
+## A goon of an archetype dressed in a level's look pool (manifest level_looks, written by goon_gear_usa.py): port of
+## goon_gen.py generate_level(). level = "usa_L03" etc.; role = a sub-pool ("bodyguards" in usa_L06: always applied).
+## The archetype's armor stays (armor_swap can change a piece: L03 helmets become welding masks); the level's gear
+## wins its slot over the archetype's own gear. Same determinism rule as generate(): Godot's RNG, own seed string.
+static func generate_level(arch_id: String, seed_value: int, level: String, role := "", m: Dictionary = {}) -> Dictionary:
+	if m.is_empty():
+		m = manifest()
+	var look := generate(arch_id, seed_value, m)
+	var LL: Dictionary = m.get("level_looks", {}).get(level, {})
+	if LL.is_empty():
+		return look
+	if role != "" and LL.has(role):
+		LL = LL.duplicate()
+		LL.merge(LL[role], true)
+		LL.p = 1.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%d:%s" % [arch_id, seed_value, level])
+	var cats: Dictionary = m.categories
+	if rng.randf() > float(LL.get("p", 0.0)):
+		return look
+	var cols: Dictionary = LL.get("colors", {})
+	for cat in ["top", "bottom", "shoes"]:
+		if not (LL.get(cat, []) as Array).is_empty():
+			var iid: String = _choice(rng, LL[cat])
+			look[cat] = { id = iid, colors = _cols(rng, cats[cat][iid], cols.get(cat, {}), m) }
+	if LL.get("match_bottom_to_top", false):
+		look.bottom.colors = (look.top.colors as Dictionary).duplicate()
+	if not (LL.get("hands", []) as Array).is_empty():
+		var hid: String = _choice(rng, LL.hands)
+		look.hands = { id = hid, colors = _cols(rng, cats.hands[hid], {}, m) }
+	var swap: Dictionary = LL.get("armor_swap", {})
+	for a in look.armor:
+		if swap.has(a.id):
+			var sw: String = swap[a.id]
+			a.id = sw
+			var keep := {}
+			for k in a.colors:
+				if cats.armor[sw].channels.has(k):
+					keep[k] = a.colors[k]
+			a.colors = keep
+	var taken := _slots_taken(look, cats)
+	var level_gear := []
+	for entry: Dictionary in LL.get("gear", []):
+		if rng.randf() > float(entry.get("p", 1.0)):
+			continue
+		var opts := []
+		for i: String in entry.pick:
+			var free := true
+			for sl in cats.gear[i].slots:
+				if taken.has(sl):
+					free = false
+			if free:
+				opts.append(i)
+		if opts.is_empty():                              # the level look wins over the archetype's own gear in that slot
+			opts = (entry.pick as Array).duplicate()
+			var want := {}
+			for i in opts:
+				for sl in cats.gear[i].slots:
+					want[sl] = true
+			look.gear = (look.gear as Array).filter(func(w):
+				for sl in cats.gear[w.id].slots:
+					if want.has(sl):
+						return false
+				return true)
+			var blocked := false
+			for w in look.armor:
+				for sl in cats.armor[w.id].slots:
+					if want.has(sl):
+						blocked = true
+			if blocked:
+				continue
+			taken = _slots_taken(look, cats)
+		var iid: String = _choice(rng, opts)
+		for sl in cats.gear[iid].slots:
+			taken[sl] = true
+		level_gear.append({ id = iid, colors = _cols(rng, cats.gear[iid], cols.get(iid, {}), m) })
+	look.gear += level_gear
+	var excl := {}
+	for cat in ["gear", "armor"]:
+		for w in look[cat]:
+			for t in cats[cat][w.id].get("excludes_tops", []):
+				excl[t] = true
+	if excl.has(look.top.id):
+		var src: Array = LL.get("top", [])
+		if src.is_empty():
+			src = m.archetypes[arch_id].top
+		var pool := src.filter(func(t): return not excl.has(t))
+		if pool.is_empty():
+			pool = ["tee"]
+		var iid: String = _choice(rng, pool)
+		look.top = { id = iid, colors = _cols(rng, cats.top[iid], cols.get("top", {}), m) }
+	look.level = level
+	return look
+
+
+static func _slots_taken(look: Dictionary, cats: Dictionary) -> Dictionary:
+	var taken := {}
+	for c in ["gear", "armor"]:
+		for w in look[c]:
+			for sl in cats[c][w.id].slots:
+				taken[sl] = true
+	return taken
+
+
 ## Mesh names to show for this look (goon_visible()). Returned as a set: {name: true}.
 static func visible(look: Dictionary, m: Dictionary = {}) -> Dictionary:
 	if m.is_empty():

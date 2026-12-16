@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_crossing_arm.res" id="1_px4f2"]
+
+[node name="usa_crossing_arm" type="MeshInstance3D" unique_id=149795994]
+mesh = ExtResource("1_px4f2")
+metadata/extras = {
+"nn_item_id": 234.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "attach",
+"nn_tags": "train,animated"
+}

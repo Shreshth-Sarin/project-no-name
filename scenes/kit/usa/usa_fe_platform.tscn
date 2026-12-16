@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_fe_platform.res" id="1_tsc51"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_745pa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3ggm"]
+
+[node name="usa_fe_platform" type="MeshInstance3D" unique_id=2120493621]
+mesh = ExtResource("1_tsc51")
+metadata/extras = {
+"nn_item_id": 100.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "walkable,ambush"
+}
+
+[node name="NN_env_kit_usa_fe_platform_c0" type="StaticBody3D" parent="." unique_id=1681441627]
+transform = Transform3D(2, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, -0.04, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_fe_platform_c0" unique_id=855083376]
+shape = SubResource("BoxShape3D_745pa")
+
+[node name="NN_env_kit_usa_fe_platform_c1" type="StaticBody3D" parent="." unique_id=1273553917]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 0.099999905, 0, 0.5, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_fe_platform_c1" unique_id=674783147]
+shape = SubResource("BoxShape3D_r3ggm")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_pier_edge.res" id="1_3g6la"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y0kl7"]
+
+[node name="usa_pier_edge" type="MeshInstance3D" unique_id=304313081]
+mesh = ExtResource("1_3g6la")
+metadata/extras = {
+"nn_item_id": 205.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "edge"
+}
+
+[node name="NN_env_kit_usa_pier_edge" type="StaticBody3D" parent="." unique_id=1400825643]
+transform = Transform3D(2, 0, 0, 0, 1.2800001, 0, 0, 0, 0.38000005, 0, -0.56, 1.01)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_pier_edge" unique_id=1852148255]
+shape = SubResource("BoxShape3D_y0kl7")

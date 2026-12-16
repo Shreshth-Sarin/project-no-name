@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_hazard_fan.res" id="1_gbtp5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2qgml"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x1di7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwhe8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5fgn1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lb0q"]
+
+[node name="usa_hazard_fan" type="MeshInstance3D" unique_id=540669077]
+mesh = ExtResource("1_gbtp5")
+metadata/extras = {
+"nn_item_id": 139.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "edge",
+"nn_tags": "hazard,kill"
+}
+
+[node name="NN_env_kit_usa_hazard_fan_c0" type="StaticBody3D" parent="." unique_id=321696933]
+transform = Transform3D(0.19999999, 0, 0, 0, 3, 0, 0, 0, 0.3, -0.9, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hazard_fan_c0" unique_id=1475337739]
+shape = SubResource("BoxShape3D_2qgml")
+
+[node name="NN_env_kit_usa_hazard_fan_c1" type="StaticBody3D" parent="." unique_id=781103808]
+transform = Transform3D(0.19999999, 0, 0, 0, 3, 0, 0, 0, 0.3, 0.9, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hazard_fan_c1" unique_id=372028024]
+shape = SubResource("BoxShape3D_x1di7")
+
+[node name="NN_env_kit_usa_hazard_fan_c2" type="StaticBody3D" parent="." unique_id=1159273084]
+transform = Transform3D(1.6, 0, 0, 0, 1.1, 0, 0, 0, 0.3, 0, 2.45, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hazard_fan_c2" unique_id=1328138749]
+shape = SubResource("BoxShape3D_mwhe8")
+
+[node name="NN_env_kit_usa_hazard_fan_c3" type="StaticBody3D" parent="." unique_id=542290189]
+transform = Transform3D(1.6, 0, 0, 0, 0.5, 0, 0, 0, 0.3, 0, 0.25, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hazard_fan_c3" unique_id=1515161953]
+shape = SubResource("BoxShape3D_5fgn1")
+
+[node name="NN_env_kit_usa_hazard_fan_c4" type="StaticBody3D" parent="." unique_id=2044401651]
+transform = Transform3D(1.6, 0, 0, 0, 1.4, 0, 0, 0, 0.100000024, 0, 1.2, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hazard_fan_c4" unique_id=12827210]
+shape = SubResource("BoxShape3D_8lb0q")

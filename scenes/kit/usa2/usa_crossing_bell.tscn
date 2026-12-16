@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_crossing_bell.res" id="1_qyya1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hhqyp"]
+
+[node name="usa_crossing_bell" type="MeshInstance3D" unique_id=1313848898]
+mesh = ExtResource("1_qyya1")
+metadata/extras = {
+"nn_item_id": 235.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "train,light"
+}
+
+[node name="NN_env_kit_usa_crossing_bell" type="StaticBody3D" parent="." unique_id=1031444545]
+transform = Transform3D(0.2, 0, 0, 0, 4.2, 0, 0, 0, 0.2, 0, 2.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crossing_bell" unique_id=1672744571]
+shape = SubResource("BoxShape3D_hhqyp")

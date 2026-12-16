@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_bd_obelisk.res" id="1_dr2uo"]
+
+[node name="usa_bd_obelisk" type="MeshInstance3D" unique_id=617603717]
+mesh = ExtResource("1_dr2uo")
+metadata/extras = {
+"nn_item_id": 256.0,
+"nn_kit": "usa2",
+"nn_layer": "backdrop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "backdrop"
+}

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_crate.res" id="1_wmu3i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_meqca"]
+
+[node name="usa_crate" type="MeshInstance3D" unique_id=4192550]
+mesh = ExtResource("1_wmu3i")
+metadata/extras = {
+"nn_item_id": 129.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "breakable"
+}
+
+[node name="NN_env_kit_usa_crate" type="StaticBody3D" parent="." unique_id=1563869622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crate" unique_id=1460921064]
+shape = SubResource("BoxShape3D_meqca")

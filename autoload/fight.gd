@@ -67,6 +67,13 @@ var spawns_left := 0               ## enemies still to come in the current wave 
 ## Arena walls and props as XZ rectangles (Rect2: x→world x, y→world z), for enemies, which move without physics
 ## (prototype colliders + collide()). The level fills this; the player uses real StaticBody3D walls.
 var boxes: Array[Rect2] = []
+## Height band of each box (x = bottom, y = top, world metres), same order as boxes (Dec 11, multi-storey levels).
+## Empty = no bands (Spar, hideout): every box counts, like the prototype. With bands, a box only blocks a body
+## whose feet are below its top - 0.35 and above its bottom - 1.8 (kerbs and upper storeys don't block).
+var box_y: PackedVector2Array = PackedVector2Array()
+## The level's floor query (level_alley.gd): fn(x, z, ref_y) -> floor height under (x, z) near ref_y.
+## Not set = flat floor at 0 (Spar, hideout).
+var ground_fn := Callable()
 ## Breakable props (Breakable nodes) that the player's punches hit like enemies.
 var breakables: Array = []
 ## The level's HordeDirector (attack tokens) or null (Spar, hideout).
@@ -182,9 +189,24 @@ func wrap_angle(a: float) -> float:
 	return wrapf(a, -PI, PI)
 
 
+## Floor height under (x, z) for a body standing at ref (enemies, loot): 0 on flat levels. Steps up to 0.6 m are
+## taken (stairs, the stage deck); anything higher is a wall and returns ref. Drops of any height are returned.
+func ground_at(x: float, z: float, ref: float) -> float:
+	if not ground_fn.is_valid():
+		return 0.0
+	return ground_fn.call(x, z, ref)
+
+
 ## Prototype collide() / pushOut(): push a circle of radius r out of every box (closest-point test).
-func collide(pos: Vector3, r: float) -> Vector3:
-	for b in boxes:
+## foot: the body's floor height; boxes outside its height band are ignored (see box_y). NAN = every box.
+func collide(pos: Vector3, r: float, foot := NAN) -> Vector3:
+	var banded := not is_nan(foot) and box_y.size() == boxes.size()
+	for bi in boxes.size():
+		var b := boxes[bi]
+		if banded:
+			var by := box_y[bi]
+			if by.y < foot + 0.35 or by.x > foot + 1.8:
+				continue
 		var cx := clampf(pos.x, b.position.x, b.end.x)
 		var cz := clampf(pos.z, b.position.y, b.end.y)
 		var dx := pos.x - cx

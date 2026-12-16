@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/wall_g_breach.res" id="1_dxeb6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p5nu0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6231"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0biua"]
+
+[node name="wall_g_breach" type="MeshInstance3D" unique_id=746284238]
+mesh = ExtResource("1_dxeb6")
+metadata/extras = {
+"nn_item_id": 14.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "edge"
+}
+
+[node name="NN_env_kit_wall_g_breach_c0" type="StaticBody3D" parent="." unique_id=1677376518]
+transform = Transform3D(0.19999999, 0, 0, 0, 3, 0, 0, 0, 0.3, -0.9, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_g_breach_c0" unique_id=751849592]
+shape = SubResource("BoxShape3D_p5nu0")
+
+[node name="NN_env_kit_wall_g_breach_c1" type="StaticBody3D" parent="." unique_id=1026423084]
+transform = Transform3D(0.19999999, 0, 0, 0, 3, 0, 0, 0, 0.3, 0.9, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_g_breach_c1" unique_id=1111736063]
+shape = SubResource("BoxShape3D_d6231")
+
+[node name="NN_env_kit_wall_g_breach_c2" type="StaticBody3D" parent="." unique_id=495346325]
+transform = Transform3D(1.6, 0, 0, 0, 0.5999999, 0, 0, 0, 0.3, 0, 2.7, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_g_breach_c2" unique_id=1113250515]
+shape = SubResource("BoxShape3D_0biua")

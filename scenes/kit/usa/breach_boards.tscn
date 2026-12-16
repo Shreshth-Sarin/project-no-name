@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/breach_boards.res" id="1_edhvx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lww8q"]
+
+[node name="breach_boards" type="MeshInstance3D" unique_id=1478604544]
+mesh = ExtResource("1_edhvx")
+metadata/extras = {
+"nn_item_id": 32.0,
+"nn_layer": "gameplay",
+"nn_region": "core",
+"nn_snap": "edge",
+"nn_tags": "breakable"
+}
+
+[node name="NN_env_kit_breach_boards" type="StaticBody3D" parent="." unique_id=1709225076]
+transform = Transform3D(1.6, 0, 0, 0, 2.4, 0, 0, 0, 0.08000004, 0, 1.2, 1.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_breach_boards" unique_id=69756389]
+shape = SubResource("BoxShape3D_lww8q")

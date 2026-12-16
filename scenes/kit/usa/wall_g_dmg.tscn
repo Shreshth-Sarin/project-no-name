@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/wall_g_dmg.res" id="1_4vdk2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_efoo1"]
+
+[node name="wall_g_dmg" type="MeshInstance3D" unique_id=1407692846]
+mesh = ExtResource("1_4vdk2")
+metadata/extras = {
+"nn_item_id": 7.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "edge"
+}
+
+[node name="NN_env_kit_wall_g_dmg" type="StaticBody3D" parent="." unique_id=1788771769]
+transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 0.3, 0, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_g_dmg" unique_id=1397617892]
+shape = SubResource("BoxShape3D_efoo1")

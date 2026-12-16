@@ -125,7 +125,7 @@ func open_dead(info: Dictionary) -> void:
 	retry.grab_focus.call_deferred()
 
 
-## info: { title, sub, cash }
+## info: { title, sub, cash, loot (names of pieces new in the closet, Dec 16) }
 func open_result(info: Dictionary) -> void:
 	screen = "result"
 	var cc := _frame()
@@ -137,6 +137,15 @@ func open_result(info: Dictionary) -> void:
 	v.add_child(UIKit.label(info.get("sub", ""), 15, UIKit.GOOD))
 	v.add_child(UIKit.stats_grid())
 	v.add_child(UIKit.label("Cash on you: $%d" % int(GameData.save.get("cash", 0)), 15, UIKit.PAPER))
+	var loot: Array = info.get("loot", [])                # Dec 16: what turned up in the hideout closet
+	if not loot.is_empty():
+		var names := ", ".join(PackedStringArray(loot.slice(0, 6)))
+		if loot.size() > 6:
+			names += " and %d more" % (loot.size() - 6)
+		var l := UIKit.label("NEW IN YOUR CLOSET: %s" % names, 14, UIKit.CYAN)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 500
+		v.add_child(l)
 	var b := UIKit.hbox()
 	var go := UIKit.button("CONTINUE", func(): continue_on.emit())
 	b.add_child(go)

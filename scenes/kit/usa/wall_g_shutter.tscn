@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/wall_g_shutter.res" id="1_utgi6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xe3iw"]
+
+[node name="wall_g_shutter" type="MeshInstance3D" unique_id=2125918218]
+mesh = ExtResource("1_utgi6")
+metadata/extras = {
+"nn_item_id": 10.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "edge"
+}
+
+[node name="NN_env_kit_wall_g_shutter" type="StaticBody3D" parent="." unique_id=1944866321]
+transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 0.3, 0, 1.5, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_g_shutter" unique_id=58497016]
+shape = SubResource("BoxShape3D_xe3iw")

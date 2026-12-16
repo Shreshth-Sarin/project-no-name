@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/fence_chain.res" id="1_bp60d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_66s7g"]
+
+[node name="fence_chain" type="MeshInstance3D" unique_id=737245016]
+mesh = ExtResource("1_bp60d")
+metadata/extras = {
+"nn_item_id": 29.0,
+"nn_layer": "gameplay",
+"nn_region": "core",
+"nn_snap": "edge",
+"nn_tags": "gate"
+}
+
+[node name="NN_env_kit_fence_chain" type="StaticBody3D" parent="." unique_id=863147049]
+transform = Transform3D(2, 0, 0, 0, 3.4, 0, 0, 0, 0.099999964, 0, 1.7, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_fence_chain" unique_id=448416133]
+shape = SubResource("BoxShape3D_66s7g")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_tires.res" id="1_6i7kp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqbah"]
+
+[node name="usa_tires" type="MeshInstance3D" unique_id=1925561523]
+mesh = ExtResource("1_6i7kp")
+metadata/extras = {
+"nn_item_id": 136.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_tires" type="StaticBody3D" parent="." unique_id=1443483385]
+transform = Transform3D(0.7, 0, 0, 0, 0.69, 0, 0, 0, 0.7, 0, 0.345, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_tires" unique_id=427548086]
+shape = SubResource("BoxShape3D_hqbah")

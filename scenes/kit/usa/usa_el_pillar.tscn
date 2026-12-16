@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_el_pillar.res" id="1_vl3w8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7gq7"]
+
+[node name="usa_el_pillar" type="MeshInstance3D" unique_id=581658566]
+mesh = ExtResource("1_vl3w8")
+metadata/extras = {
+"nn_item_id": 143.0,
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_el_pillar" type="StaticBody3D" parent="." unique_id=738775080]
+transform = Transform3D(0.6, 0, 0, 0, 6, 0, 0, 0, 0.6, 0, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_el_pillar" unique_id=662565827]
+shape = SubResource("BoxShape3D_u7gq7")

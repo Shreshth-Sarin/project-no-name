@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_bd_refinery.res" id="1_b24md"]
+
+[node name="usa_bd_refinery" type="MeshInstance3D" unique_id=18610049]
+mesh = ExtResource("1_b24md")
+metadata/extras = {
+"nn_item_id": 231.0,
+"nn_kit": "usa2",
+"nn_layer": "backdrop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "backdrop"
+}

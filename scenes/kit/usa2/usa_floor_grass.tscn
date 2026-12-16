@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_floor_grass.res" id="1_s4qmx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_irnug"]
+
+[node name="usa_floor_grass" type="MeshInstance3D" unique_id=1740870948]
+mesh = ExtResource("1_s4qmx")
+metadata/extras = {
+"nn_item_id": 203.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_usa_floor_grass" type="StaticBody3D" parent="." unique_id=1016286868]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_floor_grass" unique_id=1422284331]
+shape = SubResource("BoxShape3D_irnug")

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b77yx0kmoe64c"
+path="res://.godot/imported/store_apron.png-b108bb52e9b7b24a8514c7beb3a6e712.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/gear/store_apron.png"
+dest_files=["res://.godot/imported/store_apron.png-b108bb52e9b7b24a8514c7beb3a6e712.image"]
+
+[params]
+

@@ -826,6 +826,30 @@ func take_bullet(dmg: float, why: String, shotgun: bool) -> void:
 		_die()
 
 
+## Hurt by the level (Dec 11): the L05 train, the L03 car, a live fence. Like a bullet hit without the gun stats.
+func take_env_hit(dmg: float, why: String, push := Vector3.ZERO) -> void:
+	if dead:
+		return
+	if Fight.mode != "practice":
+		hp -= dmg
+	flinch_until = now() + 450.0
+	Fight.combo_break()
+	action = {}
+	buffer = {}
+	last_post_hit_t = now()
+	Fight.hurt = 1.0
+	Fight.shake(0.9)
+	Fight.hitstop(90.0)
+	Fight.glitch(0.8)
+	Fight.play("hurt")
+	Fight.screen_splat.emit(0.4)
+	Fight.readout(why, "bad")
+	if player and push != Vector3.ZERO:
+		player.global_position += push
+	if hp <= 0.0:
+		_die()
+
+
 func _on_slip(e, a: Dictionary) -> void:
 	Fight.stats.slips += 1
 	if a.unblockable:

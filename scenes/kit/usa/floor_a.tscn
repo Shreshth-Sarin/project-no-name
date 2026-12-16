@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/floor_a.res" id="1_4iuiv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3p6fl"]
+
+[node name="floor_a" type="MeshInstance3D" unique_id=1245144934]
+mesh = ExtResource("1_4iuiv")
+metadata/extras = {
+"nn_item_id": 0.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_floor_a" type="StaticBody3D" parent="." unique_id=1368032820]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_floor_a" unique_id=1706355541]
+shape = SubResource("BoxShape3D_3p6fl")

@@ -11,7 +11,9 @@ extends PanelContainer
 @export var view: PS2View
 
 ## Uniforms that gameplay code drives every frame: shown nowhere, never saved from here.
-const RUNTIME_UNIFORMS := ["glitch_amount", "blur_amount", "tint_color"]
+## Set by code every frame (PS2View FX, PlanarMirror's full-res composite, Dec 16): no slider, never saved.
+const RUNTIME_UNIFORMS := ["glitch_amount", "blur_amount", "tint_color", "mirror_on", "mirror_tex", "mirror_inv_vp",
+		"mirror_cam", "mirror_center", "mirror_right", "mirror_up", "mirror_size"]
 
 var _box: VBoxContainer
 

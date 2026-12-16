@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_newsbox.res" id="1_3wwr2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6perr"]
+
+[node name="usa_newsbox" type="MeshInstance3D" unique_id=808800938]
+mesh = ExtResource("1_3wwr2")
+metadata/extras = {
+"nn_item_id": 133.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_newsbox" type="StaticBody3D" parent="." unique_id=557755477]
+transform = Transform3D(0.5, 0, 0, 0, 1.05, 0, 0, 0, 0.44, 0, 0.525, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_newsbox" unique_id=1263291246]
+shape = SubResource("BoxShape3D_6perr")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_hydrant.res" id="1_14fy8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnnjl"]
+
+[node name="usa_hydrant" type="MeshInstance3D" unique_id=1692395152]
+mesh = ExtResource("1_14fy8")
+metadata/extras = {
+"nn_item_id": 132.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_hydrant" type="StaticBody3D" parent="." unique_id=574130794]
+transform = Transform3D(0.3, 0, 0, 0, 0.8, 0, 0, 0, 0.3, 0, 0.4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_hydrant" unique_id=925311988]
+shape = SubResource("BoxShape3D_hnnjl")

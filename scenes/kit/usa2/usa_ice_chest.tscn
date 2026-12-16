@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_ice_chest.res" id="1_0cndi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqiuo"]
+
+[node name="usa_ice_chest" type="MeshInstance3D" unique_id=574639978]
+mesh = ExtResource("1_0cndi")
+metadata/extras = {
+"nn_item_id": 230.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "cover"
+}
+
+[node name="NN_env_kit_usa_ice_chest" type="StaticBody3D" parent="." unique_id=274063127]
+transform = Transform3D(1.4, 0, 0, 0, 1.1, 0, 0, 0, 0.8, 0, 0.55, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_ice_chest" unique_id=663991992]
+shape = SubResource("BoxShape3D_kqiuo")

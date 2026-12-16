@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_trash_bag.res" id="1_xe8xb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmlgp"]
+
+[node name="usa_trash_bag" type="MeshInstance3D" unique_id=1755404864]
+mesh = ExtResource("1_xe8xb")
+metadata/extras = {
+"nn_item_id": 126.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "light_physics"
+}
+
+[node name="NN_env_kit_usa_trash_bag" type="StaticBody3D" parent="." unique_id=1480684224]
+transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, 0, 0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_trash_bag" unique_id=1241944103]
+shape = SubResource("BoxShape3D_hmlgp")

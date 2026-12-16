@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 				e.break_enemy()
 			queue_free()
 			return
-	var pushed := Fight.collide(pos, 0.1)
+	var pushed := Fight.collide(pos, 0.1, pos.y - 1.0)
 	if pos.y < 0.1 or pushed.distance_to(pos) > 0.0001 or Fight.now - t0 > 2500.0:
 		Fight.play("block", [Fight.pan_for(self)])
 		queue_free()

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/wall_cap.res" id="1_tvx5x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tdubi"]
+
+[node name="wall_cap" type="MeshInstance3D" unique_id=1498814760]
+mesh = ExtResource("1_tvx5x")
+metadata/extras = {
+"nn_item_id": 20.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "edge"
+}
+
+[node name="NN_env_kit_wall_cap" type="StaticBody3D" parent="." unique_id=1857728104]
+transform = Transform3D(2, 0, 0, 0, 0.7, 0, 0, 0, 0.3, 0, 0.35, 0.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_wall_cap" unique_id=207546016]
+shape = SubResource("BoxShape3D_tdubi")

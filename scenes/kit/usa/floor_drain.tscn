@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/floor_drain.res" id="1_gcx54"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e1wu4"]
+
+[node name="floor_drain" type="MeshInstance3D" unique_id=2088312105]
+mesh = ExtResource("1_gcx54")
+metadata/extras = {
+"nn_item_id": 2.0,
+"nn_layer": "structure",
+"nn_region": "core",
+"nn_snap": "floor"
+}
+
+[node name="NN_env_kit_floor_drain" type="StaticBody3D" parent="." unique_id=732216279]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_floor_drain" unique_id=767287555]
+shape = SubResource("BoxShape3D_e1wu4")

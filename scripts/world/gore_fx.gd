@@ -59,12 +59,13 @@ func _ready() -> void:
 
 ## Prototype sparks(pos, color, n, spd, grav): hit / parry / block sparks.
 func sparks(pos: Vector3, color: Color, n: int, spd := 3.0, grav := 9.0) -> void:
+	var fy := Fight.ground_at(pos.x, pos.z, pos.y - 1.2) + 0.02
 	for i in n:
 		if _parts.size() >= MAX_PARTS:
 			return
 		var v := Vector3(randf_range(-1, 1), randf_range(-0.3, 1), randf_range(-1, 1)).normalized() * spd * randf_range(0.4, 1.2)
 		var life := randf_range(0.25, 0.6)
-		_parts.append({ pos = pos, vel = v, life = life, max = life, g = grav, s = randf_range(0.6, 1.6), blood = false, landed = false, col = color })
+		_parts.append({ pos = pos, vel = v, life = life, max = life, g = grav, s = randf_range(0.6, 1.6), blood = false, landed = false, col = color, fy = fy })
 
 
 ## Prototype bloodBurst(pos, dir, n, spd): blood that flies out along dir, falls and splats.
@@ -73,12 +74,13 @@ func burst(pos: Vector3, dir: Vector3, n: int, spd: float) -> void:
 		@warning_ignore("integer_division")
 		sparks(pos, Color("#f2ead8"), maxi(2, n / 3), spd)
 		return
+	var fy := Fight.ground_at(pos.x, pos.z, pos.y - 1.2) + 0.02
 	for i in n:
 		if _parts.size() >= MAX_PARTS:
 			return
 		var v := Vector3(dir.x * spd * randf_range(0.3, 1.2) + randf_range(-1.2, 1.2), randf_range(0.5, 3.5), dir.z * spd * randf_range(0.3, 1.2) + randf_range(-1.2, 1.2))
 		var life := randf_range(0.6, 1.2)
-		_parts.append({ pos = pos, vel = v, life = life, max = life, g = 14.0, s = randf_range(0.8, 1.8), blood = true, landed = false, col = BLOOD.pick_random() })
+		_parts.append({ pos = pos, vel = v, life = life, max = life, g = 14.0, s = randf_range(0.8, 1.8), blood = true, landed = false, col = BLOOD.pick_random(), fy = fy })
 
 
 func floor_splat(x: float, z: float, size := 0.8) -> void:
@@ -86,7 +88,13 @@ func floor_splat(x: float, z: float, size := 0.8) -> void:
 		return
 	var q := _quad(size * randf_range(1.0, 1.6), randi() % 3)
 	q.rotation = Vector3(-PI / 2.0, 0.0, randf() * TAU)
-	q.global_position = Vector3(x, 0.017 + randf() * 0.004, z)
+	q.global_position = Vector3(x, _floor(x, z) + 0.017 + randf() * 0.004, z)
+
+
+## Floor height for a decal at (x, z): the floor the fight is on (multi-storey levels, Dec 11). 0 on flat levels.
+func _floor(x: float, z: float) -> float:
+	var ref: float = Fight.player.global_position.y if Fight.player else 0.0
+	return Fight.ground_at(x, z, ref)
 
 
 ## Prototype wallSplat(pos, n, size): n = the wall's outward normal.
@@ -106,7 +114,7 @@ func pool(x: float, z: float, size := 1.1) -> void:
 		return
 	var q := _quad(1.0, 3)
 	q.rotation = Vector3(-PI / 2.0, 0.0, randf() * TAU)
-	q.global_position = Vector3(x, 0.014, z)
+	q.global_position = Vector3(x, _floor(x, z) + 0.014, z)
 	q.scale = Vector3.ONE * 0.05
 	_grow.append({ node = q, t0 = Fight.now, to = size })
 
@@ -139,8 +147,8 @@ func _process(delta: float) -> void:
 			continue
 		p.vel.y -= p.g * dt
 		p.pos += p.vel * dt
-		if p.pos.y < 0.02:
-			p.pos.y = 0.02
+		if p.pos.y < p.fy:
+			p.pos.y = p.fy
 			p.vel *= 0.4
 			if p.blood and not p.landed:
 				p.landed = true
@@ -169,7 +177,7 @@ func _landed(pos: Vector3) -> void:
 	_budget -= 1
 	var q := _quad(randf_range(0.08, 0.24), randi() % 3)
 	q.rotation = Vector3(-PI / 2.0, 0.0, randf() * TAU)
-	q.global_position = Vector3(pos.x, 0.016 + randf() * 0.002, pos.z)
+	q.global_position = Vector3(pos.x, pos.y - 0.02 + 0.016 + randf() * 0.002, pos.z)
 
 
 ## Splat textures: clusters of droplets (32 px, PS2 sized), the last one a round pool.

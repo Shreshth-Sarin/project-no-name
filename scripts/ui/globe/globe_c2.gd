@@ -30,6 +30,7 @@ var clouds: Array[Node3D] = []
 var water_mat: ShaderMaterial
 var atmo_mat: ShaderMaterial
 var country_mats := {}
+var country_meshes := {}                             # country id -> its voxel MeshInstance3D (region takeover space)
 var sun: DirectionalLight3D
 var spot: SpotLight3D
 var manifest := {}
@@ -91,6 +92,7 @@ func attach(globe_root: Node3D) -> void:
 				sm.set_shader_parameter("takeover", info.get("takeover", false))
 				sm.set_shader_parameter("locked", 0.0 if info.get("state", "") == "playable" else 1.0)
 				country_mats[cid] = sm
+				country_meshes[cid] = m
 			m.material_override = sm
 			if is_cloud:
 				clouds.append(m)
@@ -136,9 +138,21 @@ func turn_to(lon_deg: float, lat_deg: float, dur := 1.1) -> Tween:
 	var q0 := spin.basis.get_rotation_quaternion()
 	var q1 := (Basis(Vector3.RIGHT, deg_to_rad(lat_deg)) * Basis(Vector3.UP, deg_to_rad(-lon_deg))).get_rotation_quaternion()
 	if _turn_tween: _turn_tween.kill()
+	_turn_target = q1
 	_turn_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_turn_tween.tween_method(func(t: float): spin.basis = Basis(q0.slerp(q1, t)), 0.0, 1.0, dur)
 	return _turn_tween
+
+
+var _turn_target := Quaternion.IDENTITY
+
+
+## End a running turn_to() at its target now (a long frame can leave the last step for later).
+func finish_turn() -> void:
+	if _turn_tween and _turn_tween.is_running():
+		_turn_tween.kill()
+		spin.basis = Basis(_turn_target)
+		omega = Vector3.ZERO
 
 
 ## Screen point -> [lon, lat] on the globe (spin space), or [] when the ray misses the globe.
@@ -217,6 +231,45 @@ func flick(pixels_per_sec: Vector2) -> void:
 func set_progress(cid: String, p: float) -> void:
 	if country_mats.has(cid):
 		(country_mats[cid] as ShaderMaterial).set_shader_parameter("progress", p)
+
+
+## Region takeover (Dec 15): one region per level city (lon/lat degrees, up to 8). Replaces the baked claim-time
+## takeover for this country; set_region_claims() then says how much of each region is yours (0..1).
+func set_regions(cid: String, lonlats: Array) -> void:
+	if not country_mats.has(cid):
+		return
+	var mesh_xf := _spin_to_mesh(country_meshes[cid])
+	var dirs := PackedVector3Array()
+	for ll in lonlats:
+		dirs.append((mesh_xf.basis * lonlat_dir(float(ll.x), float(ll.y))).normalized())
+	while dirs.size() < 8:
+		dirs.append(Vector3.UP)
+	var sm := country_mats[cid] as ShaderMaterial
+	sm.set_shader_parameter("takeover", true)
+	sm.set_shader_parameter("region_dir", dirs)
+	sm.set_shader_parameter("region_count", mini(lonlats.size(), 8))
+	if sm.get_shader_parameter("region_claim") == null:
+		set_region_claims(cid, [])
+
+
+func set_region_claims(cid: String, claims: Array) -> void:
+	if not country_mats.has(cid):
+		return
+	var c := PackedFloat32Array()
+	for i in 8:
+		c.append(float(claims[i]) if i < claims.size() else 0.0)
+	(country_mats[cid] as ShaderMaterial).set_shader_parameter("region_claim", c)
+
+
+## spin space -> the mesh's local space (the country meshes sit under spin, normally with no transform of their own)
+func _spin_to_mesh(m: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var n: Node = m
+	while n != null and n != spin:
+		if n is Node3D:
+			t = (n as Node3D).transform * t
+		n = n.get_parent()
+	return t.affine_inverse()
 
 
 func select_country(cid: String, on := true) -> void:
@@ -476,6 +529,128 @@ func _lock_holo(info: Dictionary, col: Color, label: String) -> Node3D:
 	return holo
 
 
+## Crown hologram for a country's finale pin (Dec 15): same beam + floating billboard as the country locks, sized for
+## the country view. state: "locked" (dim gold, label says what is left), "open" (bright gold), "taken" (crew red).
+## pin: the pin node it floats above (parented to it, so it follows the pin's pop-in scale).
+func make_crown(pin: Node3D, state: String, label := "") -> Node3D:
+	var col := Color("#ffd166")
+	var energy := 2.4
+	if state == "locked":
+		energy = 1.1
+	elif state == "taken":
+		col = Color("#ff2d55")
+	var mi := pin as MeshInstance3D
+	var top := 0.03
+	if mi and mi.mesh:
+		var ab: AABB = mi.mesh.get_aabb()
+		top = ab.position.y + ab.size.y
+	var size := 0.04
+	var h := 0.075
+	var holo := Node3D.new()
+	holo.name = "Crown"
+	var beam := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = size * 0.1
+	cyl.bottom_radius = size * 0.3
+	cyl.height = h
+	cyl.radial_segments = 12
+	cyl.cap_top = false
+	cyl.cap_bottom = false
+	beam.mesh = cyl
+	beam.position = Vector3(0, top + h * 0.5, 0)
+	var bm := _additive(col, 0.35)
+	_overlay_mats.erase(bm)                              # crowns come and go with the country view: pulsed below instead
+	bm.vertex_color_use_as_albedo = false
+	beam.material_override = bm
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holo.add_child(beam)
+	var icon := MeshInstance3D.new()
+	icon.name = "Icon"
+	var q := QuadMesh.new()
+	q.size = Vector2(size, size)
+	icon.mesh = q
+	var im := _additive(col, energy)
+	_overlay_mats.erase(im)
+	im.vertex_color_use_as_albedo = false
+	im.albedo_texture = _crown_texture()
+	im.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	im.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	icon.material_override = im
+	icon.position = Vector3(0, top + h + size * 0.5, 0)
+	icon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holo.add_child(icon)
+	if label != "":
+		var lb := Label3D.new()
+		lb.name = "Label"
+		lb.text = label
+		lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		lb.font_size = 40
+		lb.outline_size = 10
+		lb.pixel_size = 0.00026
+		lb.modulate = Color(col.r * 1.3, col.g * 1.3, col.b * 1.3)
+		lb.outline_modulate = Color(0, 0, 0, 0.85)
+		lb.position = icon.position
+		lb.offset = Vector2(0, (size * 0.75) / lb.pixel_size)      # above the crown
+		lb.no_depth_test = true
+		lb.render_priority = 2
+		holo.add_child(lb)
+	holo.set_meta("icon_y", icon.position.y)
+	holo.set_meta("mats", [bm, im])
+	holo.set_meta("pulse", state == "open")
+	pin.add_child(holo)
+	_crowns.append(holo)
+	return holo
+
+
+var _crowns: Array[Node3D] = []
+var _crown_tex: ImageTexture
+
+
+func _crown_texture() -> ImageTexture:
+	if _crown_tex:
+		return _crown_tex
+	var s := 128
+	var img := Image.create(s, s, true, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var tips := [[22.0, 40.0], [43.0, 30.0], [64.0, 20.0], [85.0, 30.0], [106.0, 40.0]]
+	for y in s:
+		for x in s:
+			var fx := float(x)
+			var fy := float(y)
+			var band := x >= 20 and x <= 108 and y >= 92 and y <= 110
+			var body := false
+			if x >= 20 and x <= 108 and y >= 40 and y < 92:
+				var top := 92.0                                 # zig-zag top edge through the five tips
+				for i in 4:
+					var a: Array = tips[i]
+					var b: Array = tips[i + 1]
+					var ax: float = a[0]
+					var ay: float = a[1]
+					var bx: float = b[0]
+					var by: float = b[1]
+					if fx >= ax and fx <= bx:
+						var mid := (ax + bx) * 0.5
+						var dip := 70.0
+						top = lerpf(ay, dip, (fx - ax) / (mid - ax)) if fx <= mid else lerpf(dip, by, (fx - mid) / (bx - mid))
+				body = fy >= top
+			var jewel := false
+			for t in tips:
+				if Vector2(fx - float(t[0]), fy - (float(t[1]) - 6.0)).length() <= 6.5:
+					jewel = true
+			var gem_hole := Vector2(fx - 64.0, fy - 101.0).length() <= 5.0 or Vector2(fx - 38.0, fy - 101.0).length() <= 4.0 \
+				or Vector2(fx - 90.0, fy - 101.0).length() <= 4.0
+			var a2 := 0.0
+			if ((band and not gem_hole) or body or jewel):
+				a2 = 1.0 if y % 4 != 0 else 0.55               # scanlines, like the lock
+			if band and not gem_hole and (y <= 94 or y >= 108 or x <= 22 or x >= 106):
+				a2 = 1.0
+			if a2 > 0.0:
+				img.set_pixel(x, y, Color(1, 1, 1, a2))
+	img.generate_mipmaps()
+	_crown_tex = ImageTexture.create_from_image(img)
+	return _crown_tex
+
+
 func _lock_texture() -> ImageTexture:
 	if _lock_tex:
 		return _lock_tex
@@ -522,6 +697,22 @@ func _animate_overlays(delta: float) -> void:
 			var lb := lk.get_node_or_null("Label") as Node3D
 			if lb:
 				lb.position.y = ic.position.y
+	var live: Array[Node3D] = []
+	for cr in _crowns:
+		if not is_instance_valid(cr):
+			continue
+		live.append(cr)
+		var ci := cr.get_node_or_null("Icon") as Node3D
+		var dy := sin(_t * 1.8) * 0.004
+		ci.position.y = float(cr.get_meta("icon_y")) + dy
+		var cl := cr.get_node_or_null("Label") as Node3D
+		if cl:
+			cl.position.y = ci.position.y
+		var k := (0.75 + 0.25 * sin(_t * 3.0)) if cr.get_meta("pulse") else 1.0
+		for m in cr.get_meta("mats"):
+			var b: Color = (m as StandardMaterial3D).get_meta("base")
+			(m as StandardMaterial3D).albedo_color = Color(b.r * k, b.g * k, b.b * k, b.a)
+	_crowns = live
 
 
 func _tex(file: String) -> Texture2D:

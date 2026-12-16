@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c4ognq11mrhoi"
+path="res://.godot/imported/suit_jacket.png-8349fe1859c91ca7b7e244b066d90d86.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/top/suit_jacket.png"
+dest_files=["res://.godot/imported/suit_jacket.png-8349fe1859c91ca7b7e244b066d90d86.image"]
+
+[params]
+

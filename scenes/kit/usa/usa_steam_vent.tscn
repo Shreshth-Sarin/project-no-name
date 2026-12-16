@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_steam_vent.res" id="1_27m05"]
+
+[node name="usa_steam_vent" type="MeshInstance3D" unique_id=631135330]
+mesh = ExtResource("1_27m05")
+metadata/extras = {
+"nn_item_id": 138.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "floor",
+"nn_tags": "fx_steam"
+}

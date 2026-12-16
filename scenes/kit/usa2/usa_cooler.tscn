@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_cooler.res" id="1_ypmfb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xphr"]
+
+[node name="usa_cooler" type="MeshInstance3D" unique_id=943369797]
+mesh = ExtResource("1_ypmfb")
+metadata/extras = {
+"nn_item_id": 226.0,
+"nn_kit": "usa2",
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "breakable,glass,light"
+}
+
+[node name="NN_env_kit_usa_cooler" type="StaticBody3D" parent="." unique_id=455776013]
+transform = Transform3D(2, 0, 0, 0, 2.3, 0, 0, 0, 0.79999995, 0, 1.15, 1.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_cooler" unique_id=1346669468]
+shape = SubResource("BoxShape3D_7xphr")

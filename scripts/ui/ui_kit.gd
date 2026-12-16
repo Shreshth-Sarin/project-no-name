@@ -51,7 +51,8 @@ static func button(text: String, cb: Callable, size := 20, accent := CYAN) -> Bu
 		b.add_theme_stylebox_override(st, s)
 	b.pressed.connect(func():
 		Fight.play("ui")
-		cb.call())
+		if cb.is_valid():                            # Dec 14: buttons wired later (RESET PROGRESS) pass Callable(); calling it crashed
+			cb.call())
 	return b
 
 

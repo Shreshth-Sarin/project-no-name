@@ -106,7 +106,7 @@ func _on_level_finished(r: Dictionary) -> void:
 	_last_result = r
 	_pause()
 	if r.get("won", false):
-		menus.open_result({ title = r.get("title", "LEVEL CLEARED"), sub = r.get("sub", "") })
+		menus.open_result({ title = r.get("title", "LEVEL CLEARED"), sub = r.get("sub", ""), loot = r.get("loot", []) })
 	else:
 		_deaths += 1
 		Fight.stats["deaths"] = _deaths
@@ -166,6 +166,9 @@ func _unload() -> void:
 	content = null
 	Fight.enemies.clear()
 	Fight.boxes.clear()
+	Fight.box_y.clear()
+	Fight.ground_fn = Callable()
+	Fight.hazards.clear()
 	Fight.player = null
 	Fight.combat = null
 	Fight.cinematic = false

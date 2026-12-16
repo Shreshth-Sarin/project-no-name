@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_crowd_card_b.res" id="1_v7pcv"]
+
+[node name="usa_crowd_card_b" type="MeshInstance3D" unique_id=928672400]
+mesh = ExtResource("1_v7pcv")
+metadata/extras = {
+"nn_item_id": 119.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "crowd"
+}

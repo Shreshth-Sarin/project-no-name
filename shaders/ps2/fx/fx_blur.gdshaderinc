@@ -9,6 +9,6 @@ vec3 fx_blur(vec3 c, sampler2D tex, vec2 uv, vec2 res) {
 	vec3 b = vec3(0.0);
 	for (int i = -2; i <= 2; i++)
 		for (int j = -2; j <= 2; j++)
-			b += texture(tex, uv + vec2(float(i), float(j)) * blur_step_px / res).rgb;
+			b += ps2_tex(tex, uv + vec2(float(i), float(j)) * blur_step_px / res);
 	return mix(c, b / 25.0, blur_amount);
 }

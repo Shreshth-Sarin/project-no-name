@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_glass_rail.res" id="1_pjvbt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tt1b2"]
+
+[node name="usa_glass_rail" type="MeshInstance3D" unique_id=1745480832]
+mesh = ExtResource("1_pjvbt")
+metadata/extras = {
+"nn_item_id": 243.0,
+"nn_kit": "usa2",
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "edge",
+"nn_tags": "glass,breakable"
+}
+
+[node name="NN_env_kit_usa_glass_rail" type="StaticBody3D" parent="." unique_id=914509101]
+transform = Transform3D(2, 0, 0, 0, 1.12, 0, 0, 0, 0.099999964, 0, 0.56, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_glass_rail" unique_id=1424347788]
+shape = SubResource("BoxShape3D_tt1b2")

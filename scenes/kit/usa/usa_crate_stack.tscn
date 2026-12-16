@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_crate_stack.res" id="1_73gyp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dcbrw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pr0ak"]
+
+[node name="usa_crate_stack" type="MeshInstance3D" unique_id=1930048313]
+mesh = ExtResource("1_73gyp")
+metadata/extras = {
+"nn_item_id": 130.0,
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free"
+}
+
+[node name="NN_env_kit_usa_crate_stack_c0" type="StaticBody3D" parent="." unique_id=13950605]
+transform = Transform3D(1.9, 0, 0, 0, 1, 0, 0, 0, 1, -0.050000012, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crate_stack_c0" unique_id=819465642]
+shape = SubResource("BoxShape3D_dcbrw")
+
+[node name="NN_env_kit_usa_crate_stack_c1" type="StaticBody3D" parent="." unique_id=2017239564]
+transform = Transform3D(0.85, 0, 0, 0, 0.79999995, 0, 0, 0, 0.8, -0.425, 1.4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_crate_stack_c1" unique_id=595926030]
+shape = SubResource("BoxShape3D_pr0ak")

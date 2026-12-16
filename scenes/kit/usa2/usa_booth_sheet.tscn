@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_booth_sheet.res" id="1_xe1k3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ai0j"]
+
+[node name="usa_booth_sheet" type="MeshInstance3D" unique_id=1247868828]
+mesh = ExtResource("1_xe1k3")
+metadata/extras = {
+"nn_item_id": 221.0,
+"nn_kit": "usa2",
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "edge",
+"nn_tags": "glass,cover"
+}
+
+[node name="NN_env_kit_usa_booth_sheet" type="StaticBody3D" parent="." unique_id=970673196]
+transform = Transform3D(2, 0, 0, 0, 2.9, 0, 0, 0, 0.119999945, 0, 1.45, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_booth_sheet" unique_id=186397487]
+shape = SubResource("BoxShape3D_4ai0j")

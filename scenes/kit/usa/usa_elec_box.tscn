@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_elec_box.res" id="1_entos"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fjqsq"]
+
+[node name="usa_elec_box" type="MeshInstance3D" unique_id=370798093]
+mesh = ExtResource("1_entos")
+metadata/extras = {
+"nn_item_id": 116.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "hazard_source"
+}
+
+[node name="NN_env_kit_usa_elec_box" type="StaticBody3D" parent="." unique_id=1986364095]
+transform = Transform3D(0.6, 0, 0, 0, 0.8, 0, 0, 0, 0.25, 0, 0.4, 1.125)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_elec_box" unique_id=1186242873]
+shape = SubResource("BoxShape3D_fjqsq")

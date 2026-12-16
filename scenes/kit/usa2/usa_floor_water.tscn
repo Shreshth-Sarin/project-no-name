@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_floor_water.res" id="1_ogb0q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k1m00"]
+
+[node name="usa_floor_water" type="MeshInstance3D" unique_id=1465207887]
+mesh = ExtResource("1_ogb0q")
+metadata/extras = {
+"nn_item_id": 204.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "floor",
+"nn_tags": "water,blocking"
+}
+
+[node name="NN_env_kit_usa_floor_water" type="StaticBody3D" parent="." unique_id=1682904864]
+transform = Transform3D(2, 0, 0, 0, 2.8000002, 0, 0, 0, 2, 0, 0.19999999, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_floor_water" unique_id=473528808]
+shape = SubResource("BoxShape3D_k1m00")

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_fe_ladder.res" id="1_g76so"]
+
+[node name="usa_fe_ladder" type="MeshInstance3D" unique_id=168620156]
+mesh = ExtResource("1_g76so")
+metadata/extras = {
+"nn_item_id": 101.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall"
+}

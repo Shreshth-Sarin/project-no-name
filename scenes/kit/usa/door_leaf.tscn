@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/door_leaf.res" id="1_2wyhx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ftvd1"]
+
+[node name="door_leaf" type="MeshInstance3D" unique_id=558841905]
+mesh = ExtResource("1_2wyhx")
+metadata/extras = {
+"nn_item_id": 31.0,
+"nn_layer": "gameplay",
+"nn_region": "core",
+"nn_snap": "attach",
+"nn_tags": "door"
+}
+
+[node name="NN_env_kit_door_leaf" type="StaticBody3D" parent="." unique_id=850791974]
+transform = Transform3D(1.2, 0, 0, 0, 2.28, 0, 0, 0, 0.06, 0.6, 1.14, 0.03)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_door_leaf" unique_id=912162447]
+shape = SubResource("BoxShape3D_ftvd1")

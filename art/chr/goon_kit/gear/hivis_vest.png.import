@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bgxb1tiiwxgfy"
+path="res://.godot/imported/hivis_vest.png-78089bb6bcacd3497ee2a6dc5164a3ac.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/gear/hivis_vest.png"
+dest_files=["res://.godot/imported/hivis_vest.png-78089bb6bcacd3497ee2a6dc5164a3ac.image"]
+
+[params]
+

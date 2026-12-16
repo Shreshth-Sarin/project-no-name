@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa/meshes/usa_sign_24h.res" id="1_hblep"]
+
+[node name="usa_sign_24h" type="MeshInstance3D" unique_id=2013425255]
+mesh = ExtResource("1_hblep")
+metadata/extras = {
+"nn_item_id": 108.0,
+"nn_layer": "addon",
+"nn_region": "usa",
+"nn_snap": "wall",
+"nn_tags": "neon"
+}

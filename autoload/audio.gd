@@ -16,10 +16,21 @@ extends Node
 ## render_music.py (same code, numpy). Re-run them to tweak; your own files can replace any of them.
 ## Godot notes: AudioStreamPlayer = Unity AudioSource; a bus = an AudioMixer group; AudioStreamPlayer2D is used for
 ## SFX only so they can be panned (placed left / right of the screen centre).
+##
+## Dec 16 (start-up hitch): music_play() used to start every intensity loop at 0 dB in the same frame that loaded the
+## scene. Their real volumes were only set in the next _process, so all the loops blared together through the long
+## loading frame(s) - the big glitch at game start (and a smaller one on every scene change). Now a new track's
+## players start silent, wait until the game has drawn a frame and the frame time has settled (SETTLE_*), and then
+## fade in (fade_in seconds).
 
 const SFX_DIR := "res://data/audio/sfx/"
 const VOICE_POOL := 24
 const DEFAULT_LP := 20000.0
+const FADE_IN_S := 1.2           ## default music fade-in after a track starts (s)
+const SETTLE_FRAMES := 3         ## frames in a row that must be quicker than SETTLE_MS before the music starts
+const SETTLE_MS := 50.0
+const SETTLE_MAX_MS := 2500.0    ## start anyway after this long
+const SILENT_DB := -80.0
 
 var events := {}                 ## name -> SfxEvent
 var heat := 0.0                  ## prototype G.heat (0..5)
@@ -46,6 +57,9 @@ var _lp_target := DEFAULT_LP
 var _lp_hold_until := -1e9
 var _lp := DEFAULT_LP
 var _lp_fx: AudioEffectLowPassFilter
+var _start_token := 0            ## the pending start of the current track (music_play / music_stop cancel older ones)
+var _gain_fade := []             ## [from, to, t0_ms, secs] for _music_gain, or []
+var _started := false            ## the current track's loops are playing
 
 
 func _ready() -> void:
@@ -167,23 +181,28 @@ func add_heat(a: float) -> void:
 # ───────────── music ─────────────
 
 ## Start a track (MusicTrack or a path to one). Same track already playing: nothing changes.
-func music_play(t, intensity := 0) -> void:
+## The loops start once the game has drawn a frame and runs smoothly again, then fade in over fade_in seconds.
+func music_play(t, intensity := 0, fade_in := FADE_IN_S) -> void:
 	if t is String:
 		t = load(t)
 	if t == null or t == track:
 		return
 	music_stop(0.0)
 	track = t
-	_music_gain = 1.0
+	_music_gain = 0.0
+	_gain_fade = []
+	_started = false
 	_in_boss = false
 	for s in track.layers:
 		var p := AudioStreamPlayer.new()
 		p.stream = _looping(s)
 		p.bus = &"Music"
+		p.volume_db = SILENT_DB
 		add_child(p)
 		_layers.append(p)
 	_boss = AudioStreamPlayer.new()
 	_boss.bus = &"Music"
+	_boss.volume_db = SILENT_DB
 	if track.boss:
 		_boss.stream = _looping(track.boss)
 	add_child(_boss)
@@ -191,7 +210,28 @@ func music_play(t, intensity := 0) -> void:
 	_target = _level
 	for i in _layers.size():
 		_set_lin(_layers[i], 1.0 if i == _level else 0.0)
-		_layers[i].play()
+	_start_token += 1
+	_start_when_settled(_start_token, fade_in)
+
+
+## Waits for a drawn frame and SETTLE_FRAMES quick frames in a row (scene loads and shader compiles are over), then
+## starts the loops together and fades the track in.
+func _start_when_settled(token: int, fade_in: float) -> void:
+	await RenderingServer.frame_post_draw
+	var t0 := Time.get_ticks_msec()
+	var last := t0
+	var good := 0
+	while good < SETTLE_FRAMES and Time.get_ticks_msec() - t0 < SETTLE_MAX_MS:
+		await get_tree().process_frame
+		var now := Time.get_ticks_msec()
+		good = good + 1 if now - last < SETTLE_MS else 0
+		last = now
+	if token != _start_token or track == null:
+		return
+	for p in _layers:
+		p.play()
+	_started = true
+	_gain_fade = [0.0, 1.0, Fight.real_ms(), maxf(fade_in, 0.01)]
 
 
 func music_stop(fade_s := 0.6) -> void:
@@ -199,6 +239,8 @@ func music_stop(fade_s := 0.6) -> void:
 		return
 	var old: Array = _layers.duplicate()
 	old.append(_boss)
+	_start_token += 1                              # a start still waiting for the frame rate is cancelled
+	_started = false
 	track = null
 	_layers.clear()
 	_boss = null
@@ -215,7 +257,7 @@ func music_stop(fade_s := 0.6) -> void:
 
 ## Boss fight: the boss loop starts now (not on the bar), with a crash on the one (prototype music.bossDrop()).
 func music_boss_drop() -> void:
-	if track == null or _boss == null or _boss.stream == null or _in_boss:
+	if track == null or _boss == null or _boss.stream == null or _in_boss or not _started:
 		return
 	_in_boss = true
 	for p in _layers:
@@ -314,6 +356,12 @@ func _process(_delta: float) -> void:
 		p.set_meta(&"lin", lerpf(f[0], f[1], k))
 		if k >= 1.0:
 			_fade.erase(p)
+	# track fade-in (Dec 16)
+	if not _gain_fade.is_empty():
+		var gk := clampf((rn - float(_gain_fade[2])) / (float(_gain_fade[3]) * 1000.0), 0.0, 1.0)
+		_music_gain = lerpf(_gain_fade[0], _gain_fade[1], gk * gk * (3.0 - 2.0 * gk))
+		if gk >= 1.0:
+			_gain_fade = []
 	# duck
 	var dk := (rn - _duck_t0) / maxf(_duck_ms, 1.0)
 	_duck = 1.0 if dk >= 1.0 else lerpf(_duck_amt, 1.0, clampf(dk, 0.0, 1.0))

@@ -1,13 +1,16 @@
 class_name HideoutMenu
 extends CanvasLayer
-## The hideout's shop / wardrobe / tape player (prototype renderHideout()): buy jewelry with the cash from fights,
-## wear it (each worn piece = +4 % rep, "drip"; it shows on your arms in first person and on the body in the mirror),
-## and play the tapes you found. Opened with F at the shop counter, the mirror, the clothes rack or the tape player.
-## The tree pauses while it is open; Esc or LEAVE closes it.
+## The hideout's menus (prototype renderHideout()). The tree pauses while one is open; Esc or LEAVE closes it.
 ##
-## Dec 7: a character portrait on the left (its own little 3D world in a SubViewport: the player kit, lit like a shop
-## window, drag to turn it). Picking an item puts it on the portrait first (try-on, the camera moves in on that slot),
-## then you confirm: BUY / CANCEL for an item you don't own, WEAR / TAKE OFF / CANCEL for one you do.
+## Dec 16: three separate menus instead of one menu with JEWELRY / TAPES tabs, each opened at its own spot:
+##   shop    the shop counter: buy jewelry with the cash from fights and wear it (each worn piece = +4 % rep, "drip").
+##   closet  the clothes rack and the mirror: the player kit's clothes plus the boss and goon pieces that turned up
+##           after your runs (scripts/chr/closet.gd). Found pieces are bought here, then worn like the rest.
+##   tapes   the radio / TV corner (the boombox): the tapes you found, one per level. Nothing else lives there.
+## Shop and closet show a character portrait on the left (its own little 3D world in a SubViewport: the player kit,
+## lit like a shop window, drag to turn it). Picking an item tries it on the portrait first (the camera moves in on
+## that slot), then you confirm.
+## Dec 16: the list keeps its scroll position when you click something (it used to rebuild and jump to the top).
 
 signal closed
 
@@ -42,15 +45,27 @@ const SHOTS := {
 	neck = [Vector3(0.0, 1.5, 1.15), Vector3(0.0, 1.38, 0.0), 34.0],
 	hands = [Vector3(0.0, 1.05, 2.45), Vector3(0.0, 0.95, 0.0), 36.0],
 }
-const SLOT_SHOT := { neck = "neck", face = "head", head = "head", wristL = "hands", wristR = "hands", rings = "hands" }
+## Which shot a slot gets (shop jewelry slots and closet slots).
+const SLOT_SHOT := { neck = "neck", face = "head", head = "head", wristL = "hands", wristR = "hands", rings = "hands",
+		hair = "head", mouth = "head", ear = "head", pin = "neck", hands = "hands", arms = "hands" }
+const TITLES := { shop = "THE STASH", closet = "THE CLOSET", tapes = "TAPE DECK" }
+const HINTS := {
+	shop = "Jewelry. Every piece you wear: +4 % rep.",
+	closet = "What you wear. Bosses and goons leave theirs behind: it turns up here after the run.",
+	tapes = "One tape is hidden in every level. Pick what plays in the hideout.",
+}
 
 var body                      ## PlayerBody in the hideout, re-dressed after a change
 var extra_bodies: Array = []  ## more things to re-dress (the MirrorDouble): anything with redress()
-var tab := "jewelry"
+var mode := "shop"            ## "shop" | "closet" | "tapes"
 var _root: Control
-var _right: VBoxContainer
+var _cash: Label
+var _scroll: ScrollContainer
+var _list: VBoxContainer
+var _detail_slot: Control     ## where the confirm bar goes
 var _cap: Label
-var _sel := {}                ## the item being tried on ({} = none)
+var _sel := {}                ## the item being tried on ({} = none): a JEWELRY entry (shop) or a Closet item (closet)
+var _scroll_mem := {}         ## mode -> scroll position, kept while the hideout is loaded
 var _portrait: PlayerBody
 var _pivot: Node3D
 var _pcam: Camera3D
@@ -67,8 +82,9 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-func open(which := "jewelry") -> void:
-	tab = which
+## which: "shop" | "closet" | "tapes" ("jewelry" = "shop", the old name).
+func open(which := "shop") -> void:
+	mode = "shop" if which == "jewelry" else which
 	_sel = {}
 	_shot = "full"
 	get_tree().paused = true
@@ -78,11 +94,15 @@ func open(which := "jewelry") -> void:
 
 func close() -> void:
 	if _root:
+		if _scroll:
+			_scroll_mem[mode] = _scroll.scroll_vertical
 		_root.queue_free()
 		_root = null
 		_portrait = null
 		_pcam = null
 		_cap = null
+		_scroll = null
+		_list = null
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
@@ -94,69 +114,96 @@ func is_open() -> bool:
 
 # ───────────── layout ─────────────
 
+## Builds the frame once per open; _refresh() only swaps the list rows and the confirm bar, so the scroll stays put.
 func _build() -> void:
-	if _root == null:
-		_root = Control.new()
-		_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		add_child(_root)
-		_root.add_child(UIKit.shade())
-		var cc := CenterContainer.new()
-		cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_root.add_child(cc)
-		var p := UIKit.panel(Vector2(1060, 600))
-		cc.add_child(p)
-		var row := UIKit.hbox(22)
-		p.add_child(row)
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_root)
+	_root.add_child(UIKit.shade())
+	var cc := CenterContainer.new()
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(cc)
+	var tapes := mode == "tapes"
+	var p := UIKit.panel(Vector2(640, 460) if tapes else Vector2(1060, 600))
+	cc.add_child(p)
+	var row := UIKit.hbox(22)
+	p.add_child(row)
+	if not tapes:
 		row.add_child(_build_portrait())
-		_right = UIKit.vbox(10)
-		_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(_right)
-	for c in _right.get_children():
-		c.queue_free()
-	var v := _right
+	var v := UIKit.vbox(10)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(v)
 	var head := UIKit.hbox()
-	head.add_child(UIKit.label("THE HIDEOUT", 34, UIKit.PAPER, 6))
+	head.add_child(UIKit.label(TITLES.get(mode, "THE HIDEOUT"), 34, UIKit.PAPER, 6))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
-	var cash := int(GameData.save.get("cash", 0))
-	head.add_child(UIKit.label("$%s · DRIP +%d%% REP" % [_thousands(cash), roundi(drip_bonus() * 100.0)], 16, UIKit.GOOD))
+	_cash = UIKit.label("", 16, UIKit.GOOD)
+	head.add_child(_cash)
 	v.add_child(head)
-	var tabs := UIKit.hbox(8)
-	tabs.add_child(UIKit.button("JEWELRY", func(): _switch("jewelry"), 16, UIKit.CYAN if tab == "jewelry" else UIKit.DIM))
-	tabs.add_child(UIKit.button("TAPES", func(): _switch("tapes"), 16, UIKit.CYAN if tab == "tapes" else UIKit.DIM))
-	v.add_child(tabs)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = 330
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
-	var list := UIKit.vbox(4)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	if tab == "jewelry":
-		_jewelry(list)
-		v.add_child(_build_detail(cash))
-	else:
-		_tapes(list)
+	var hint := UIKit.label(HINTS.get(mode, ""), 13, UIKit.DIM)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(hint)
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.custom_minimum_size.y = 300 if tapes else 330
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(_scroll)
+	_list = UIKit.vbox(4)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_list)
+	_detail_slot = UIKit.vbox(0)
+	v.add_child(_detail_slot)
 	var foot := UIKit.hbox()
 	foot.add_child(UIKit.button("LEAVE  (Esc)", close, 16))
-	foot.add_child(UIKit.button("+$1,000 (PLAYTEST)", func():
-		GameData.save["cash"] = int(GameData.save.get("cash", 0)) + 1000
-		GameData.save_soon()
-		Fight.play("cash")
-		_build(), 14, UIKit.DIM))
+	if not tapes:
+		foot.add_child(UIKit.button("+$1,000 (PLAYTEST)", func():
+			GameData.save["cash"] = int(GameData.save.get("cash", 0)) + 1000
+			GameData.save_soon()
+			Fight.play("cash")
+			_refresh(), 14, UIKit.DIM))
 	v.add_child(foot)
+	_refresh()
+	_restore_scroll(int(_scroll_mem.get(mode, 0)))
+
+
+## Rebuilds the rows and the confirm bar in place. The ScrollContainer stays, and its position is put back.
+func _refresh() -> void:
+	if _list == null:
+		return
+	var keep := _scroll.scroll_vertical
+	for c in _list.get_children():
+		_list.remove_child(c)                       # out of the layout now (the button being clicked is one of them)
+		c.queue_free()
+	for c in _detail_slot.get_children():
+		_detail_slot.remove_child(c)
+		c.queue_free()
+	var cash := int(GameData.save.get("cash", 0))
+	_cash.text = "$%s · DRIP +%d%% REP" % [_thousands(cash), roundi(drip_bonus() * 100.0)]
+	match mode:
+		"shop":
+			_jewelry(_list)
+			_detail_slot.add_child(_shop_detail(cash))
+		"closet":
+			_closet(_list)
+			_detail_slot.add_child(_closet_detail(cash))
+		_:
+			_tapes(_list)
 	if _cap:
 		_cap.text = _portrait_caption()
 	_dress_portrait()
+	_restore_scroll(keep)
 
 
-func _switch(t: String) -> void:
-	tab = t
-	_sel = {}
-	_set_shot("full")
-	_build()
+## Put the scroll back once the new rows are laid out (the container sorts them at the end of the frame).
+func _restore_scroll(v: int) -> void:
+	if _scroll == null:
+		return
+	_scroll.scroll_vertical = v
+	var sc := _scroll
+	await get_tree().process_frame
+	if is_instance_valid(sc):
+		sc.scroll_vertical = v
 
 
 ## The left column: a SubViewport with its own 3D world (Godot's way to show a 3D model inside UI; Unity: a render
@@ -212,6 +259,7 @@ func _build_portrait() -> Control:
 	kit.set_script(PlayerBody)
 	_portrait = kit as PlayerBody
 	_portrait.first_person = false
+	_portrait.try_on = true                               # closet pieces you haven't bought can be tried on
 	_portrait.process_mode = Node.PROCESS_MODE_ALWAYS     # the menu pauses the game; a skinned body needs its skeleton to keep updating
 	_pivot.add_child(_portrait)
 	_portrait.play_idle()
@@ -279,18 +327,73 @@ func _apply_shot(k: float) -> void:
 	_pcam.look_at_from_position(pos, look, Vector3.UP)
 
 
-## What the portrait wears: your saved look and jewelry, with the selected item tried on in its slot.
+## What the portrait wears: your saved look, jewelry and closet outfit, with the selected item tried on in its slot.
 func _dress_portrait() -> void:
 	if _portrait == null:
 		return
-	var eq: Dictionary = GameData.save.get("equip", {}).duplicate()
+	var lk: Dictionary = (GameData.save.get("look", {}) as Dictionary).duplicate(true)
+	var eq: Dictionary = (GameData.save.get("equip", {}) as Dictionary).duplicate()
+	var o: Dictionary = (GameData.save.get("outfit", {}) as Dictionary).duplicate()
 	if not _sel.is_empty():
-		eq[_sel.slot] = _sel.id
-	_portrait.apply_look(GameData.save.get("look", {}))
-	_portrait.apply_jewelry(eq)
+		if mode == "shop":
+			eq[_sel.slot] = _sel.id
+			o.erase(_sel.slot)
+		elif _sel.src == "kit":
+			o.erase(_sel.slot)
+			if _sel.slot == "hair":
+				var old: Variant = lk.get("hair", {})
+				lk["hair"] = { "id": _sel.id, "color": old.get("color", "#0d0b0a") if old is Dictionary else "#0d0b0a" }
+			else:
+				lk[_sel.slot] = { "id": _sel.id, "colors": null }
+		else:
+			o[_sel.slot] = _sel.key
+			eq.erase(_sel.slot)
+	_portrait.equip = eq
+	_portrait.outfit = o
+	_portrait.apply_look(lk)
 
 
-# ───────────── jewelry ─────────────
+func _redress_world() -> void:
+	if body and is_instance_valid(body):
+		body.redress()
+	for b in extra_bodies:
+		if is_instance_valid(b):
+			b.redress()
+
+
+func _row(list: VBoxContainer, text: String, picked: bool, accent: Color, tag: String, tag_col: Color, cb: Callable) -> void:
+	var b := UIKit.button("%s%s" % ["▶ " if picked else "", text], cb, 15, UIKit.GOOD if picked else accent)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var r := UIKit.hbox(10)
+	r.add_child(b)
+	var t := UIKit.label(tag, 14, tag_col)
+	t.custom_minimum_size.x = 96
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	r.add_child(t)
+	list.add_child(r)
+
+
+func _select(it: Dictionary) -> void:
+	_sel = it
+	_set_shot(SLOT_SHOT.get(it.slot, "full"))
+	Fight.play("ui")
+	_refresh()
+
+
+func _cancel() -> void:
+	_sel = {}
+	_set_shot("full")
+	_refresh()
+
+
+func _done() -> void:
+	_redress_world()
+	_sel = {}
+	_set_shot("full")
+	_refresh()
+
+
+# ───────────── shop (jewelry) ─────────────
 
 func _jewelry(list: VBoxContainer) -> void:
 	var owned: Dictionary = GameData.save.get("owned", {})
@@ -303,21 +406,12 @@ func _jewelry(list: VBoxContainer) -> void:
 			var on: bool = equip.get(j.slot, "") == j.id
 			var own: bool = owned.get(j.id, false)
 			var tag := "WEARING" if on else ("OWNED" if own else "$%s" % _thousands(int(j.price)))
-			var picked: bool = not _sel.is_empty() and _sel.id == j.id
-			var b := UIKit.button("%s%s" % ["▶ " if picked else "", j.name], func(): _select(j), 15,
-					UIKit.GOOD if picked else (UIKit.CYAN if own else UIKit.DIM))
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var r := UIKit.hbox(10)
-			r.add_child(b)
-			var t := UIKit.label(tag, 14, UIKit.GOOD if on else (UIKit.PAPER if own else UIKit.WARN))
-			t.custom_minimum_size.x = 96
-			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			r.add_child(t)
-			list.add_child(r)
+			var picked: bool = not _sel.is_empty() and _sel.get("id") == j.id
+			_row(list, j.name, picked, UIKit.CYAN if own else UIKit.DIM, tag, UIKit.GOOD if on else (UIKit.PAPER if own else UIKit.WARN), func(): _select(j))
 
 
 ## The confirm bar under the list: what you're trying on and what you can do with it.
-func _build_detail(cash: int) -> Control:
+func _shop_detail(cash: int) -> Control:
 	var box := UIKit.panel()
 	box.custom_minimum_size.y = 74
 	var h := UIKit.hbox(10)
@@ -351,19 +445,6 @@ func _build_detail(cash: int) -> Control:
 	return box
 
 
-func _select(j: Dictionary) -> void:
-	_sel = j
-	_set_shot(SLOT_SHOT.get(j.slot, "full"))
-	Fight.play("ui")
-	_build()
-
-
-func _cancel() -> void:
-	_sel = {}
-	_set_shot("full")
-	_build()
-
-
 func _buy(j: Dictionary) -> void:
 	var cash := int(GameData.save.get("cash", 0))
 	if cash < int(j.price):
@@ -379,15 +460,10 @@ func _equip(slot: String, id: String) -> void:
 		GameData.save["equip"].erase(slot)
 	else:
 		GameData.save["equip"][slot] = id
+		if GameData.save.get("outfit") is Dictionary:
+			GameData.save["outfit"].erase(slot)            # a closet piece in this slot comes off (one per slot)
 	GameData.save_soon()
-	if body and is_instance_valid(body):
-		body.apply_jewelry(GameData.save["equip"])
-	for b in extra_bodies:
-		if is_instance_valid(b):
-			b.redress()
-	_sel = {}
-	_set_shot("full")
-	_build()
+	_done()
 
 
 static func _slot_name(slot: String) -> String:
@@ -397,10 +473,76 @@ static func _slot_name(slot: String) -> String:
 	return slot
 
 
-# ───────────── tapes ─────────────
+# ───────────── closet (clothes, boss and goon pieces) ─────────────
+
+func _closet(list: VBoxContainer) -> void:
+	var cur := ""
+	var found_any := false
+	for it in Closet.visible_items():
+		if it.slot != cur:
+			cur = it.slot
+			list.add_child(UIKit.label(Closet.slot_label(cur), 12, UIKit.CYAN))
+		var st: String = Closet.state(it.key)
+		var on: bool = Closet.worn(it.slot) == it.key
+		if it.src != "kit":
+			found_any = true
+		var tag := "WEARING" if on else ("OWNED" if st == "owned" else "$%s" % _thousands(int(it.price)))
+		var picked: bool = not _sel.is_empty() and _sel.get("key") == it.key
+		var text: String = it.name if it.src == "kit" else "%s  ·  %s" % [it.name, it.from]
+		_row(list, text, picked, UIKit.CYAN if st == "owned" else UIKit.DIM, tag,
+				UIKit.GOOD if on else (UIKit.PAPER if st == "owned" else UIKit.WARN), func(): _select(it))
+	if not found_any:
+		var l := UIKit.label("Nothing from the street yet. Beat a boss, drop some goons: what they leave turns up here after the run.", 13, UIKit.DIM)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		list.add_child(l)
+
+
+func _closet_detail(cash: int) -> Control:
+	var box := UIKit.panel()
+	box.custom_minimum_size.y = 74
+	var h := UIKit.hbox(10)
+	box.add_child(h)
+	if _sel.is_empty():
+		h.add_child(UIKit.label("Pick a piece to try it on.", 15, UIKit.DIM))
+		return box
+	var st: String = Closet.state(_sel.key)
+	var on: bool = Closet.worn(_sel.slot) == _sel.key
+	var price := int(_sel.price)
+	var info := UIKit.vbox(2)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_child(UIKit.label(_sel.name, 18))
+	var sub := "%s · %s · %s" % [Closet.slot_label(_sel.slot).capitalize(), _sel.from, "yours" if st == "owned" else "$" + _thousands(price)]
+	if st != "owned" and cash < price:
+		sub += " · need $%s more" % _thousands(price - cash)
+	info.add_child(UIKit.label(sub, 13, UIKit.DIM if st == "owned" or cash >= price else UIKit.HOT))
+	h.add_child(info)
+	if st != "owned":
+		var b := UIKit.button("BUY  $%s" % _thousands(price), func():
+			if Closet.buy(_sel.key):
+				Fight.play("cash")
+				Closet.wear(_sel.key)
+				_done(), 15, UIKit.GOOD)
+		b.disabled = cash < price
+		h.add_child(b)
+	elif not on:
+		h.add_child(UIKit.button("WEAR", func():
+			Closet.wear(_sel.key)
+			_done(), 15, UIKit.GOOD))
+	elif _sel.src != "kit":
+		h.add_child(UIKit.button("TAKE OFF", func():
+			Closet.take_off(_sel.slot)
+			_done(), 15, UIKit.WARN))
+	h.add_child(UIKit.button("CANCEL", _cancel, 15, UIKit.DIM))
+	return box
+
+
+# ───────────── tapes (the radio / TV corner) ─────────────
 
 func _tapes(list: VBoxContainer) -> void:
 	var found: Dictionary = GameData.save.get("tapes", {})
+	var now := int(GameData.save.get("hideout_track", 0))
+	if now >= 0 and now < TAPES.size():
+		list.add_child(UIKit.label("NOW PLAYING · %s" % String(TAPES[now][0]).to_upper(), 13, UIKit.GOOD))
 	for i in TAPES.size():
 		var row := UIKit.hbox(10)
 		var have: bool = i == 0 or found.has(str(i)) or found.has(i)
@@ -408,14 +550,14 @@ func _tapes(list: VBoxContainer) -> void:
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(n)
 		if have:
-			var playing: bool = int(GameData.save.get("hideout_track", 0)) == i
+			var playing := now == i
 			row.add_child(UIKit.button("PLAYING" if playing else "PLAY", func():
 				GameData.save["hideout_track"] = i
 				GameData.save_soon()
 				Audio.music_stop(0.2)
-				Audio.music_play(TAPES[i][1], 1)
+				Audio.music_play(TAPES[i][1], 1, 0.4)
 				Fight.play("scratch")
-				_build(), 14, UIKit.GOOD if playing else UIKit.CYAN))
+				_refresh(), 14, UIKit.GOOD if playing else UIKit.CYAN))
 		list.add_child(row)
 
 
@@ -424,7 +566,7 @@ static func drip_bonus() -> float:
 	for v in GameData.save.get("equip", {}).values():
 		if v != "":
 			n += 1
-	return n * 0.04
+	return (n + Closet.worn_extras()) * 0.04
 
 
 static func _thousands(n: int) -> String:

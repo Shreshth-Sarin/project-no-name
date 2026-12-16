@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://binwph08v2063"
+path="res://.godot/imported/rubber_boots.png-3b598b94c3787944fae0b1ae8311155d.image"
+
+[deps]
+
+source_file="res://art/chr/goon_kit/shoes/rubber_boots.png"
+dest_files=["res://.godot/imported/rubber_boots.png-3b598b94c3787944fae0b1ae8311155d.image"]
+
+[params]
+

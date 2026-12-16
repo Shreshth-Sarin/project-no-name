@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_water_tower.res" id="1_udfwv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cpws"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6dp8"]
+
+[node name="usa_water_tower" type="MeshInstance3D" unique_id=1400686770]
+mesh = ExtResource("1_udfwv")
+metadata/extras = {
+"nn_item_id": 239.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "cover,light"
+}
+
+[node name="NN_env_kit_usa_water_tower_c0" type="StaticBody3D" parent="." unique_id=459299784]
+transform = Transform3D(2.4, 0, 0, 0, 4, 0, 0, 0, 2.4, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_water_tower_c0" unique_id=1709982425]
+shape = SubResource("BoxShape3D_0cpws")
+
+[node name="NN_env_kit_usa_water_tower_c1" type="StaticBody3D" parent="." unique_id=1819013775]
+transform = Transform3D(3.2, 0, 0, 0, 3.1999998, 0, 0, 0, 3.2, 0, 5.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_water_tower_c1" unique_id=732250996]
+shape = SubResource("BoxShape3D_e6dp8")

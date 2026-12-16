@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_stage_deck.res" id="1_oym34"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e62yd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqna6"]
+
+[node name="usa_stage_deck" type="MeshInstance3D" unique_id=1468201081]
+mesh = ExtResource("1_oym34")
+metadata/extras = {
+"nn_item_id": 248.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "walkable"
+}
+
+[node name="NN_env_kit_usa_stage_deck_c0" type="StaticBody3D" parent="." unique_id=863993241]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_stage_deck_c0" unique_id=364770819]
+shape = SubResource("BoxShape3D_e62yd")
+
+[node name="NN_env_kit_usa_stage_deck_c1" type="StaticBody3D" parent="." unique_id=637199818]
+transform = Transform3D(2, 0, 0, 0, 0.16724119, -1, 0, 0.18582353, 0.90000004, 0, 0.4163794, 2.3570883)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_stage_deck_c1" unique_id=400889775]
+shape = SubResource("BoxShape3D_fqna6")

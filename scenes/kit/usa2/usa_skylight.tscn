@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_skylight.res" id="1_rx8q6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xok08"]
+
+[node name="usa_skylight" type="MeshInstance3D" unique_id=1512015075]
+mesh = ExtResource("1_rx8q6")
+metadata/extras = {
+"nn_item_id": 240.0,
+"nn_kit": "usa2",
+"nn_layer": "floor",
+"nn_region": "usa",
+"nn_snap": "floor",
+"nn_tags": "breakable,glass,drop_floor"
+}
+
+[node name="NN_env_kit_usa_skylight" type="StaticBody3D" parent="." unique_id=1841561799]
+transform = Transform3D(2, 0, 0, 0, 0.75, 0, 0, 0, 2, 0, 0.375, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_skylight" unique_id=1784450708]
+shape = SubResource("BoxShape3D_xok08")

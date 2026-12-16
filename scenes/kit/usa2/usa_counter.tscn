@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_counter.res" id="1_7hhge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptlev"]
+
+[node name="usa_counter" type="MeshInstance3D" unique_id=1704028714]
+mesh = ExtResource("1_7hhge")
+metadata/extras = {
+"nn_item_id": 227.0,
+"nn_kit": "usa2",
+"nn_layer": "prop",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "cover,pellet_block"
+}
+
+[node name="NN_env_kit_usa_counter" type="StaticBody3D" parent="." unique_id=517845355]
+transform = Transform3D(2.5, 0, 0, 0, 1.05, 0, 0, 0, 0.8, 0, 0.525, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_counter" unique_id=377612416]
+shape = SubResource("BoxShape3D_ptlev")

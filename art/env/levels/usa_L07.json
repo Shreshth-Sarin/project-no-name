@@ -1,0 +1,7769 @@
+{
+ "level": "usa_L07",
+ "name": "The Hill",
+ "city": "Washington",
+ "region": "usa",
+ "mesh_library": "NN_env_kit_usa + NN_env_kit_usa2 (one combined MeshLibrary: ids never collide)",
+ "kit_manifests": [
+  "res://art/env/kit/NN_env_kit_usa.json",
+  "res://art/env/kit/NN_env_kit_usa2.json"
+ ],
+ "grid": {
+  "cell_size": [
+   2,
+   3,
+   2
+  ],
+  "cell_center": {
+   "x": true,
+   "y": false,
+   "z": true
+  },
+  "rotation": "rot_deg about +Y; GridMap orientation = get_orthogonal_index_from_basis(Basis(Vector3.UP, deg_to_rad(rot_deg)))"
+ },
+ "cells": [
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_line",
+   "id": 4,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_a",
+   "id": 0,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -1
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -2
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -3
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -4
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -5
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -6
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -7
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -8
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -9
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_sidewalk",
+   "id": 3,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -10
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -12
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -13
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -14
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -12
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -13
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -14
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -12
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -13
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -14
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -15
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -16
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -17
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -18
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -19
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -20
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -21
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -22
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -3,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -2,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    -1,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    0,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    1,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    2,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    3,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    4,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    5,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "floor_concrete",
+   "id": 5,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -23
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -24
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -25
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -26
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -27
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -28
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -29
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -30
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -31
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -32
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -33
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "usa_floor_grass",
+   "id": 203,
+   "kit": "usa2",
+   "cell": [
+    6,
+    0,
+    -34
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -23
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -23
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -23
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -24
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -24
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -24
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -25
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -25
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -25
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -26
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -26
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -26
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -27
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -27
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -27
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -28
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -28
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -28
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -29
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -29
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -29
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -30
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -30
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -30
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_door",
+   "id": 8,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -31
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -31
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -31
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -32
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -32
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -32
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -33
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -33
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -33
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    -4,
+    0,
+    -34
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -4,
+    1,
+    -34
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -4,
+    2,
+    -34
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -15
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -15
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -15
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -16
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -16
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -16
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -17
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -17
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -17
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -18
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -18
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -18
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -19
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -19
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -19
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -20
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -20
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -20
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -21
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -21
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -21
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -22
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -22
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -22
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -3,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -3,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -3,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -1
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -1
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -1
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -1
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -2
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -2
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -2
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -2
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -3
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -3
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -3
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -3
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -4
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -4
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -4
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -4
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -5
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -5
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -5
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -5
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -6
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -6
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -6
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -6
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -7
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -7
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -7
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -7
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -8
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_dmg",
+   "id": 16,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -8
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -8
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -8
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -9
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -9
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -9
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -9
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -10
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -10
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -10
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    3,
+    -10
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    -2,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -2,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -2,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -1,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -1,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -1,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    -1,
+    1,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    -1,
+    2,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -1,
+    3,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    -1,
+    1,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -1,
+    2,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    -1,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_dmg",
+   "id": 16,
+   "kit": "usa",
+   "cell": [
+    -1,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    -1,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    0,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    0,
+    3,
+    -11
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_shopfront",
+   "id": 11,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -12
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    -12
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    -12
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -13
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    -13
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    -13
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -14
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    -14
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    -14
+   ],
+   "rot_deg": 90
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    0,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    0,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    0,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_shopfront",
+   "id": 11,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    1,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    1,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    1,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    1,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    1,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    1,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    2,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    2,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    2,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    2,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    2,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    2,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    3,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    3,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    3,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    3,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    3,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    3,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    4,
+    3,
+    0
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -11
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    -11
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    -11
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    4,
+    3,
+    -11
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -12
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    -12
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    -12
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -13
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    -13
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    -13
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    4,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    4,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    4,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -1
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -1
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -1
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -1
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -2
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -2
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -2
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -2
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -3
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -3
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -3
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -3
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -4
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -4
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -4
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -4
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -5
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -5
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -5
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -5
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -6
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -6
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -6
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -6
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -7
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -7
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -7
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -7
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -8
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -8
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -8
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -8
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -9
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_dmg",
+   "id": 16,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -9
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -9
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -9
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -10
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -10
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_dmg",
+   "id": 16,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -10
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    3,
+    -10
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -14
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    5,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    5,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    5,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -15
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -15
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -15
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_vent",
+   "id": 13,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -16
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -16
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -16
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -17
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -17
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -17
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -18
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -18
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -18
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_doorway",
+   "id": 9,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -19
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -19
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -19
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -20
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -20
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -20
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -21
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -21
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -21
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "corner_out_g",
+   "id": 21,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -22
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_u",
+   "id": 22,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -22
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "corner_out_cap",
+   "id": 23,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -22
+   ],
+   "rot_deg": 180
+  },
+  {
+   "item": "wall_g_shopfront",
+   "id": 11,
+   "kit": "usa",
+   "cell": [
+    6,
+    0,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_u",
+   "id": 15,
+   "kit": "usa",
+   "cell": [
+    6,
+    1,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    6,
+    2,
+    -35
+   ],
+   "rot_deg": 0
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -23
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_boarded",
+   "id": 19,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -23
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -23
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_door",
+   "id": 8,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -24
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -24
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -24
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -25
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -25
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -25
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -26
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -26
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -26
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -27
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -27
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -27
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_window",
+   "id": 12,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -28
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_dmg",
+   "id": 16,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -28
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -28
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_shutter",
+   "id": 10,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -29
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -29
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -29
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g",
+   "id": 6,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -30
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -30
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -30
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -31
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -31
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -31
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_dmg",
+   "id": 7,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -32
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window_lit",
+   "id": 18,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -32
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -32
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_door",
+   "id": 8,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -33
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -33
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -33
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_g_door",
+   "id": 8,
+   "kit": "usa",
+   "cell": [
+    7,
+    0,
+    -34
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_u_window",
+   "id": 17,
+   "kit": "usa",
+   "cell": [
+    7,
+    1,
+    -34
+   ],
+   "rot_deg": 270
+  },
+  {
+   "item": "wall_cap",
+   "id": 20,
+   "kit": "usa",
+   "cell": [
+    7,
+    2,
+    -34
+   ],
+   "rot_deg": 270
+  }
+ ],
+ "scenes": [
+  {
+   "module": "glass_shopfront",
+   "kit": "usa",
+   "pos": [
+    1.0,
+    0.0,
+    -23.0
+   ],
+   "rot_deg": 90,
+   "tag": "breakable"
+  },
+  {
+   "module": "glass_shopfront",
+   "kit": "usa",
+   "pos": [
+    3.0,
+    0.0,
+    1.0
+   ],
+   "rot_deg": 180,
+   "tag": "breakable"
+  },
+  {
+   "module": "glass_shopfront",
+   "kit": "usa",
+   "pos": [
+    13.0,
+    0.0,
+    -69.0
+   ],
+   "rot_deg": 0,
+   "tag": "breakable"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    3.0,
+    0.0,
+    -21.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_1"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    5.0,
+    0.0,
+    -21.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_1"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    7.0,
+    0.0,
+    -21.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_1"
+  },
+  {
+   "module": "fence_post",
+   "kit": "usa",
+   "pos": [
+    7.0,
+    0.0,
+    -21.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_1"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    3.0,
+    0.0,
+    -29.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_2"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    5.0,
+    0.0,
+    -29.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_2"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    7.0,
+    0.0,
+    -29.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_2"
+  },
+  {
+   "module": "fence_post",
+   "kit": "usa",
+   "pos": [
+    7.0,
+    0.0,
+    -29.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_2"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    -3.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    -1.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    1.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    3.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    5.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    7.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    9.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_chain",
+   "kit": "usa",
+   "pos": [
+    11.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "fence_post",
+   "kit": "usa",
+   "pos": [
+    11.0,
+    0.0,
+    -45.0
+   ],
+   "rot_deg": 0,
+   "tag": "gate_3"
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    -6.0,
+    0.0,
+    -52.4
+   ],
+   "rot_deg": 90,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    -7.0,
+    2.75,
+    -53.0
+   ],
+   "rot_deg": 90
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    -2.0,
+    0.0,
+    -0.4
+   ],
+   "rot_deg": 90,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    -3.0,
+    2.75,
+    -1.0
+   ],
+   "rot_deg": 90
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    -2.0,
+    0.0,
+    -14.4
+   ],
+   "rot_deg": 90,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    -3.0,
+    2.75,
+    -15.0
+   ],
+   "rot_deg": 90
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    -3.6,
+    0.0,
+    -68.0
+   ],
+   "rot_deg": 0,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    -3.0,
+    2.75,
+    -69.0
+   ],
+   "rot_deg": 0
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    2.0,
+    0.0,
+    -24.4
+   ],
+   "rot_deg": 90,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    1.0,
+    2.75,
+    -25.0
+   ],
+   "rot_deg": 90
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    12.0,
+    0.0,
+    -29.6
+   ],
+   "rot_deg": 270,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    13.0,
+    2.75,
+    -29.0
+   ],
+   "rot_deg": 270
+  },
+  {
+   "module": "door_leaf",
+   "kit": "usa",
+   "pos": [
+    12.0,
+    0.0,
+    -37.6
+   ],
+   "rot_deg": 270,
+   "tag": "spawn_door"
+  },
+  {
+   "module": "usa_wall_lamp",
+   "kit": "usa",
+   "pos": [
+    13.0,
+    2.75,
+    -37.0
+   ],
+   "rot_deg": 270
+  },
+  {
+   "module": "usa_suv",
+   "kit": "usa2",
+   "pos": [
+    1.6,
+    0.0,
+    -4.0
+   ],
+   "rot_deg": 0,
+   "tag": "motorcade"
+  },
+  {
+   "module": "usa_suv",
+   "kit": "usa2",
+   "pos": [
+    6.4,
+    0.0,
+    -10.0
+   ],
+   "rot_deg": 0,
+   "tag": "motorcade"
+  },
+  {
+   "module": "usa_suv",
+   "kit": "usa2",
+   "pos": [
+    1.6,
+    0.0,
+    -16.0
+   ],
+   "rot_deg": 0,
+   "tag": "motorcade"
+  },
+  {
+   "module": "usa_streetlight",
+   "kit": "usa",
+   "pos": [
+    -1.6,
+    0.0,
+    -6.0
+   ],
+   "rot_deg": 90
+  },
+  {
+   "module": "usa_streetlight",
+   "kit": "usa",
+   "pos": [
+    9.6,
+    0.0,
+    -14.0
+   ],
+   "rot_deg": 270
+  },
+  {
+   "module": "usa_metal_detector",
+   "kit": "usa2",
+   "pos": [
+    3.0,
+    0.0,
+    -23.0
+   ],
+   "rot_deg": 0,
+   "tag": "checkpoint"
+  },
+  {
+   "module": "usa_metal_detector",
+   "kit": "usa2",
+   "pos": [
+    7.0,
+    0.0,
+    -23.0
+   ],
+   "rot_deg": 0,
+   "tag": "checkpoint"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    5.0,
+    0.0,
+    -21.4
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    -3.0,
+    0.0,
+    -30.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    -3.0,
+    0.0,
+    -34.0
+   ],
+   "rot_deg": 90,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    -1.0,
+    0.0,
+    -38.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    -3.0,
+    0.0,
+    -42.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    9.0,
+    0.0,
+    -30.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    11.0,
+    0.0,
+    -34.0
+   ],
+   "rot_deg": 90,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    9.0,
+    0.0,
+    -38.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    11.0,
+    0.0,
+    -42.0
+   ],
+   "rot_deg": 0,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    0.0,
+    0.0,
+    -32.0
+   ],
+   "rot_deg": 90,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    8.0,
+    0.0,
+    -36.0
+   ],
+   "rot_deg": 90,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_hedge",
+   "kit": "usa2",
+   "pos": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "rot_deg": 90,
+   "tag": "cover"
+  },
+  {
+   "module": "usa_streetlight",
+   "kit": "usa",
+   "pos": [
+    2.6,
+    0.0,
+    -30.0
+   ],
+   "rot_deg": 90,
+   "tag": "lamp"
+  },
+  {
+   "module": "usa_streetlight",
+   "kit": "usa",
+   "pos": [
+    5.4,
+    0.0,
+    -38.0
+   ],
+   "rot_deg": 270,
+   "tag": "lamp"
+  },
+  {
+   "module": "usa_stage_deck",
+   "kit": "usa2",
+   "pos": [
+    2.0,
+    0.0,
+    -64.0
+   ],
+   "rot_deg": 0,
+   "tag": "stage"
+  },
+  {
+   "module": "usa_podium",
+   "kit": "usa2",
+   "pos": [
+    2.0,
+    1.0,
+    -63.2
+   ],
+   "rot_deg": 0,
+   "tag": "boss_shield"
+  },
+  {
+   "module": "usa_stage_truss",
+   "kit": "usa2",
+   "pos": [
+    2.0,
+    1.0,
+    -65.8
+   ],
+   "rot_deg": 0,
+   "tag": "light"
+  },
+  {
+   "module": "usa_flagpole",
+   "kit": "usa2",
+   "pos": [
+    -5.0,
+    0.0,
+    -65.0
+   ],
+   "rot_deg": 0,
+   "tag": "flag"
+  },
+  {
+   "module": "usa_flagpole",
+   "kit": "usa2",
+   "pos": [
+    9.0,
+    0.0,
+    -65.0
+   ],
+   "rot_deg": 0,
+   "tag": "flag"
+  },
+  {
+   "module": "usa_flagpole",
+   "kit": "usa2",
+   "pos": [
+    13.0,
+    0.0,
+    -65.0
+   ],
+   "rot_deg": 0,
+   "tag": "flag"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    -4.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    -2.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    0.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    2.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    4.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    6.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    8.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    10.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_rope_line",
+   "kit": "usa2",
+   "pos": [
+    12.0,
+    0.0,
+    -50.0
+   ],
+   "rot_deg": 0,
+   "tag": "barrier"
+  },
+  {
+   "module": "usa_press_riser",
+   "kit": "usa2",
+   "pos": [
+    4.0,
+    0.0,
+    -47.0
+   ],
+   "rot_deg": 180,
+   "tag": "press"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    -5.0,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    -5.0,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    -4.2,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    -4.2,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    -3.4,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    -3.4,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    9.6,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    9.6,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    10.4,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    10.4,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    11.2,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    11.2,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_a",
+   "kit": "usa",
+   "pos": [
+    12.0,
+    0.0,
+    -48.6
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_crowd_card_b",
+   "kit": "usa",
+   "pos": [
+    12.0,
+    0.0,
+    -47.4
+   ],
+   "rot_deg": 0,
+   "tag": "crowd"
+  },
+  {
+   "module": "usa_bd_dome",
+   "kit": "usa2",
+   "pos": [
+    4.0,
+    0.0,
+    -170.0
+   ],
+   "rot_deg": 0,
+   "tag": "backdrop"
+  },
+  {
+   "module": "usa_bd_obelisk",
+   "kit": "usa2",
+   "pos": [
+    -40.0,
+    0.0,
+    -150.0
+   ],
+   "rot_deg": 0,
+   "tag": "backdrop"
+  }
+ ],
+ "markers": {
+  "GATE_1": {
+   "pos": [
+    5.0,
+    0.0,
+    -20.0
+   ],
+   "info": "area gate: slides up when the area is clear",
+   "cells": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     10
+    ]
+   ]
+  },
+  "GATE_2": {
+   "pos": [
+    5.0,
+    0.0,
+    -28.0
+   ],
+   "info": "area gate: slides up when the area is clear",
+   "cells": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     14
+    ]
+   ]
+  },
+  "GATE_3": {
+   "pos": [
+    5.0,
+    0.0,
+    -44.0
+   ],
+   "info": "area gate: slides up when the area is clear",
+   "cells": [
+    [
+     -2,
+     22
+    ],
+    [
+     -1,
+     22
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     4,
+     22
+    ],
+    [
+     5,
+     22
+    ]
+   ]
+  },
+  "DOOR_00": {
+   "pos": [
+    -6.0,
+    0.0,
+    -53.0
+   ],
+   "info": "spawn door (area D): enemies walk out to 'entry'",
+   "entry": [
+    -4.4,
+    0.0,
+    -53.0
+   ],
+   "facing_deg": 90,
+   "area": "D"
+  },
+  "DOOR_01": {
+   "pos": [
+    -2.0,
+    0.0,
+    -1.0
+   ],
+   "info": "spawn door (area A): enemies walk out to 'entry'",
+   "entry": [
+    -0.4,
+    0.0,
+    -1.0
+   ],
+   "facing_deg": 90,
+   "area": "A"
+  },
+  "DOOR_02": {
+   "pos": [
+    -2.0,
+    0.0,
+    -15.0
+   ],
+   "info": "spawn door (area A): enemies walk out to 'entry'",
+   "entry": [
+    -0.4,
+    0.0,
+    -15.0
+   ],
+   "facing_deg": 90,
+   "area": "A"
+  },
+  "DOOR_03": {
+   "pos": [
+    -3.0,
+    0.0,
+    -68.0
+   ],
+   "info": "spawn door (area D): enemies walk out to 'entry'",
+   "entry": [
+    -3.0,
+    0.0,
+    -66.4
+   ],
+   "facing_deg": 0,
+   "area": "D"
+  },
+  "DOOR_04": {
+   "pos": [
+    2.0,
+    0.0,
+    -25.0
+   ],
+   "info": "spawn door (area B): enemies walk out to 'entry'",
+   "entry": [
+    3.6,
+    0.0,
+    -25.0
+   ],
+   "facing_deg": 90,
+   "area": "B"
+  },
+  "DOOR_05": {
+   "pos": [
+    12.0,
+    0.0,
+    -29.0
+   ],
+   "info": "spawn door (area C): enemies walk out to 'entry'",
+   "entry": [
+    10.4,
+    0.0,
+    -29.0
+   ],
+   "facing_deg": 270,
+   "area": "C"
+  },
+  "DOOR_06": {
+   "pos": [
+    12.0,
+    0.0,
+    -37.0
+   ],
+   "info": "spawn door (area C): enemies walk out to 'entry'",
+   "entry": [
+    10.4,
+    0.0,
+    -37.0
+   ],
+   "facing_deg": 270,
+   "area": "C"
+  },
+  "MOTORCADE_path": {
+   "pos": [
+    4.0,
+    0.0,
+    10.0
+   ],
+   "info": "SUV arrival set piece: the three usa_suv drive in from here along +Y and park at their spots; strobes alternate blue / white",
+   "path_end": [
+    4.0,
+    0.0,
+    -16.0
+   ]
+  },
+  "CHECKPOINT": {
+   "pos": [
+    5.0,
+    0.0,
+    -23.0
+   ],
+   "info": "security checkpoint: agents hold the arches; a goon thrown through a detector sets off the alarm (flavour)"
+  },
+  "PODIUM": {
+   "pos": [
+    2.0,
+    1.0,
+    -63.75
+   ],
+   "info": "the Commander signs his executive orders here (2 s); the podium blocks frontal hits: flank it"
+  },
+  "CROWD": {
+   "pos": [
+    4.0,
+    0.0,
+    -48.0
+   ],
+   "info": "crowd behind the rope lines: cheers combos (rep bonus), flashes cameras from the press riser"
+  },
+  "FIREWORKS": {
+   "pos": [
+    4.0,
+    40.0,
+    -90.0
+   ],
+   "info": "fireworks over the dome card when the Commander goes down (end of the USA campaign)"
+  },
+  "SPAWN_player": {
+   "pos": [
+    4.0,
+    0.0,
+    -1.8
+   ],
+   "info": "player start, facing +Y (Godot -Z)",
+   "facing_deg": 0
+  },
+  "AREA_A": {
+   "pos": [
+    4.0,
+    0.0,
+    -10.0
+   ],
+   "info": "area A (street) volume (cells i -1-4, j 0-9)",
+   "lo": [
+    -2.0,
+    0.0,
+    -0.0
+   ],
+   "hi": [
+    10.0,
+    6.0,
+    -20.0
+   ],
+   "kind": "street",
+   "storey": 0
+  },
+  "AREA_B": {
+   "pos": [
+    5.0,
+    0.0,
+    -24.0
+   ],
+   "info": "area B (checkpoint) volume (cells i 1-3, j 10-13)",
+   "lo": [
+    2.0,
+    0.0,
+    -20.0
+   ],
+   "hi": [
+    8.0,
+    6.0,
+    -28.0
+   ],
+   "kind": "checkpoint",
+   "storey": 0
+  },
+  "AREA_C": {
+   "pos": [
+    4.0,
+    0.0,
+    -36.0
+   ],
+   "info": "area C (garden) volume (cells i -2-5, j 14-21)",
+   "lo": [
+    -4.0,
+    0.0,
+    -28.0
+   ],
+   "hi": [
+    12.0,
+    6.0,
+    -44.0
+   ],
+   "kind": "garden",
+   "storey": 0
+  },
+  "AREA_D": {
+   "pos": [
+    4.0,
+    0.0,
+    -56.0
+   ],
+   "info": "area D (lawn) volume (cells i -3-6, j 22-33)",
+   "lo": [
+    -6.0,
+    0.0,
+    -44.0
+   ],
+   "hi": [
+    14.0,
+    6.0,
+    -68.0
+   ],
+   "kind": "lawn",
+   "storey": 0
+  },
+  "TRIGGER_A": {
+   "pos": [
+    4.0,
+    0.0,
+    -3.0
+   ],
+   "info": "crossing this line starts area A's waves"
+  },
+  "BOSS_spot": {
+   "pos": [
+    2.0,
+    1.0,
+    -62.6
+   ],
+   "info": "boss idle / intro spot"
+  },
+  "BOSS_cam_intro": {
+   "pos": [
+    4.0,
+    1.7,
+    -52.0
+   ],
+   "info": "boss intro: first shot"
+  },
+  "TAPE": {
+   "pos": [
+    11.0,
+    0.4,
+    -42.4
+   ],
+   "info": "the level's tape (hidden)"
+  },
+  "LOOT_0": {
+   "pos": [
+    9.0,
+    0.0,
+    -8.0
+   ],
+   "info": "fixed loot: katana",
+   "item": "katana"
+  },
+  "LOOT_1": {
+   "pos": [
+    6.0,
+    0.0,
+    -26.0
+   ],
+   "info": "fixed loot: patch",
+   "item": "patch"
+  },
+  "LOOT_2": {
+   "pos": [
+    -3.0,
+    0.0,
+    -36.0
+   ],
+   "info": "fixed loot: shotgun",
+   "item": "shotgun"
+  },
+  "LOOT_3": {
+   "pos": [
+    13.0,
+    0.0,
+    -58.0
+   ],
+   "info": "fixed loot: shot",
+   "item": "shot"
+  }
+ },
+ "lights": [
+  {
+   "name": "LIGHT_door_0",
+   "pos": [
+    -5.7,
+    2.7,
+    -53.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_1",
+   "pos": [
+    -1.7,
+    2.7,
+    -1.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_2",
+   "pos": [
+    -1.7,
+    2.7,
+    -15.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_3",
+   "pos": [
+    -3.0,
+    2.7,
+    -67.7
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_4",
+   "pos": [
+    2.3,
+    2.7,
+    -25.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_5",
+   "pos": [
+    11.7,
+    2.7,
+    -29.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_door_6",
+   "pos": [
+    11.7,
+    2.7,
+    -37.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 60,
+   "range": 6
+  },
+  {
+   "name": "LIGHT_street_W",
+   "pos": [
+    -0.5,
+    4.8,
+    -6.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 180,
+   "range": 13
+  },
+  {
+   "name": "LIGHT_street_E",
+   "pos": [
+    8.5,
+    4.8,
+    -14.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "watts_blender": 180,
+   "range": 13
+  },
+  {
+   "name": "LIGHT_strobe_blue",
+   "pos": [
+    4.0,
+    1.2,
+    -12.0
+   ],
+   "color": [
+    0.3,
+    0.45,
+    1.0
+   ],
+   "watts_blender": 60,
+   "range": 8
+  },
+  {
+   "name": "LIGHT_checkpoint",
+   "pos": [
+    5.0,
+    3.8,
+    -24.0
+   ],
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "watts_blender": 110,
+   "range": 9
+  },
+  {
+   "name": "LIGHT_garden_0",
+   "pos": [
+    3.7,
+    4.8,
+    -30.0
+   ],
+   "color": [
+    1.0,
+    0.92,
+    0.75
+   ],
+   "watts_blender": 120,
+   "range": 11
+  },
+  {
+   "name": "LIGHT_garden_1",
+   "pos": [
+    4.3,
+    4.8,
+    -38.0
+   ],
+   "color": [
+    1.0,
+    0.92,
+    0.75
+   ],
+   "watts_blender": 120,
+   "range": 11
+  },
+  {
+   "name": "LIGHT_flood_0",
+   "pos": [
+    -1.0,
+    6.8,
+    -65.45
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 220,
+   "range": 16
+  },
+  {
+   "name": "LIGHT_flood_1",
+   "pos": [
+    1.0,
+    6.8,
+    -65.45
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 220,
+   "range": 16
+  },
+  {
+   "name": "LIGHT_flood_2",
+   "pos": [
+    3.0,
+    6.8,
+    -65.45
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 220,
+   "range": 16
+  },
+  {
+   "name": "LIGHT_flood_3",
+   "pos": [
+    5.0,
+    6.8,
+    -65.45
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 220,
+   "range": 16
+  },
+  {
+   "name": "LIGHT_lawn_0",
+   "pos": [
+    -4.0,
+    5.5,
+    -54.0
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 180,
+   "range": 14
+  },
+  {
+   "name": "LIGHT_lawn_1",
+   "pos": [
+    12.0,
+    5.5,
+    -54.0
+   ],
+   "color": [
+    1.0,
+    0.98,
+    0.92
+   ],
+   "watts_blender": 180,
+   "range": 14
+  }
+ ],
+ "palette": {
+  "floor": "#dce4dc",
+  "wall": "#fbfaf7",
+  "accent": "#efe3be",
+  "neon": "#ffffff",
+  "fog": "#0b1020",
+  "grade": {
+   "sh": "#070b18",
+   "hi": "#fff3d6",
+   "amt": 0.45
+  }
+ },
+ "palette_sheet": {
+  "floor": "#3f6b3a",
+  "wall": "#e8e2d4",
+  "accent": "#c9a227",
+  "neon": "#ffffff",
+  "fog": "#0b1020",
+  "sh": "#070b18",
+  "hi": "#fff3d6"
+ },
+ "music": {
+  "track": "TBD (The Hill, finale)",
+  "bpm": 112,
+  "boss_bpm": 128
+ },
+ "areas": {
+  "A": {
+   "kind": "street",
+   "storey": 0,
+   "doors": [
+    "DOOR_01",
+    "DOOR_02"
+   ]
+  },
+  "B": {
+   "kind": "checkpoint",
+   "storey": 0,
+   "doors": [
+    "DOOR_04"
+   ]
+  },
+  "C": {
+   "kind": "garden",
+   "storey": 0,
+   "doors": [
+    "DOOR_05",
+    "DOOR_06"
+   ]
+  },
+  "D": {
+   "kind": "lawn",
+   "storey": 0,
+   "doors": [
+    "DOOR_00",
+    "DOOR_03"
+   ]
+  }
+ },
+ "waves": "EnemyDefs.LEVELS['usa_L07'] (schedule A, design sheet Dec 10)",
+ "notes": [],
+ "weather": {
+  "clear": true,
+  "fireworks_at_end": true,
+  "time": "night"
+ },
+ "signature_hazard": "crowds + staged show (CROWD), agent waves in suits (goon kit level look usa_L07), executive orders at PODIUM",
+ "boss": {
+  "id": "usa_L07",
+  "model": "res://art/chr/NN_chr_boss_usa_L07_commander"
+ },
+ "look_test": "the only light wall tint: check yellow / red tells and goon silhouettes against it"
+}

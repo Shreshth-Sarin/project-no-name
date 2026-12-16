@@ -1,0 +1,298 @@
+{
+ "version": 2,
+ "name": "NN_chr_boss_usa_L05_conductor",
+ "boss": "The Conductor",
+ "level": "usa_L05",
+ "rig": "same bones, rest pose and rolls as NN_chr_player_rig (17 bones; copied from Lil' Ronnie's file)",
+ "atlases": {
+  "body": {
+   "size": [
+    256,
+    128
+   ],
+   "material": "M_NN_chr_boss_usa_L05_conductor_body",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  },
+  "gear": {
+   "size": [
+    256,
+    256
+   ],
+   "material": "M_NN_chr_boss_usa_L05_conductor_gear",
+   "filter": "linear",
+   "lighting": "baked into the colour"
+  }
+ },
+ "base": {
+  "collection": "NN_chr_boss_usa_L05_conductor_base_body",
+  "tris": 1444,
+  "note": "underwear painted on, so nothing is bare when clothes come off",
+  "meshes": {
+   "NN_chr_boss_usa_L05_conductor_body_head": {
+    "bone": "head",
+    "role": "head"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_neck": {
+    "bone": "neck",
+    "role": "neck"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_torso": {
+    "bone": "spine",
+    "role": "torso"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_pelvis": {
+    "bone": "hips",
+    "role": "pelvis"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_upperarm.L": {
+    "bone": "upperarm.L",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_forearm.L": {
+    "bone": "forearm.L",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_hand.L": {
+    "bone": "hand.L",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_upperarm.R": {
+    "bone": "upperarm.R",
+    "role": "upperarm"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_forearm.R": {
+    "bone": "forearm.R",
+    "role": "forearm"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_hand.R": {
+    "bone": "hand.R",
+    "role": "hand"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_thigh.L": {
+    "bone": "thigh.L",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_shin.L": {
+    "bone": "shin.L",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_foot.L": {
+    "bone": "foot.L",
+    "role": "foot"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_thigh.R": {
+    "bone": "thigh.R",
+    "role": "thigh"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_shin.R": {
+    "bone": "shin.R",
+    "role": "shin"
+   },
+   "NN_chr_boss_usa_L05_conductor_body_foot.R": {
+    "bone": "foot.R",
+    "role": "foot"
+   }
+  }
+ },
+ "items": {
+  "hat/conductor_cap": {
+   "name": "Transit conductor cap",
+   "category": "hat",
+   "id": "conductor_cap",
+   "player_slot": "jewelry:hat",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 164,
+   "collection": "NN_chr_boss_usa_L05_conductor_hat_conductor_cap",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_hat_conductor_cap": {
+     "bone": "head",
+     "role": "hat"
+    }
+   }
+  },
+  "neck/whistle": {
+   "name": "Brass whistle on a lanyard",
+   "category": "neck",
+   "id": "whistle",
+   "player_slot": "jewelry:neck",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 96,
+   "collection": "NN_chr_boss_usa_L05_conductor_neck_whistle",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_neck_whistle": {
+     "bone": "spine",
+     "role": "jwl_neck"
+    }
+   }
+  },
+  "top/transit_coat": {
+   "name": "Transit coat (navy, brass buttons, reflective bands)",
+   "category": "top",
+   "id": "transit_coat",
+   "player_slot": "top",
+   "detachable": false,
+   "hides_body_roles": [
+    "torso",
+    "upperarm",
+    "forearm"
+   ],
+   "tris": 712,
+   "collection": "NN_chr_boss_usa_L05_conductor_top_transit_coat",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_torso": {
+     "bone": "spine",
+     "role": "torso"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_skirt": {
+     "bone": "hips",
+     "role": "coat_skirt"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_collar": {
+     "bone": "spine",
+     "role": "collar"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_upperarm.L": {
+     "bone": "upperarm.L",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_forearm.L": {
+     "bone": "forearm.L",
+     "role": "sleeve_forearm"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_upperarm.R": {
+     "bone": "upperarm.R",
+     "role": "sleeve_full"
+    },
+    "NN_chr_boss_usa_L05_conductor_top_transit_coat_forearm.R": {
+     "bone": "forearm.R",
+     "role": "sleeve_forearm"
+    }
+   }
+  },
+  "bottom/uniform_pants": {
+   "name": "Uniform trousers",
+   "category": "bottom",
+   "id": "uniform_pants",
+   "player_slot": "bottom",
+   "detachable": false,
+   "hides_body_roles": [
+    "pelvis",
+    "thigh",
+    "shin"
+   ],
+   "tris": 380,
+   "collection": "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants_pelvis": {
+     "bone": "hips",
+     "role": "pelvis"
+    },
+    "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants_thigh.L": {
+     "bone": "thigh.L",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants_shin.L": {
+     "bone": "shin.L",
+     "role": "shin"
+    },
+    "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants_thigh.R": {
+     "bone": "thigh.R",
+     "role": "thigh"
+    },
+    "NN_chr_boss_usa_L05_conductor_bottom_uniform_pants_shin.R": {
+     "bone": "shin.R",
+     "role": "shin"
+    }
+   }
+  },
+  "shoes/work_boots": {
+   "name": "Black work boots",
+   "category": "shoes",
+   "id": "work_boots",
+   "player_slot": "shoes",
+   "detachable": false,
+   "hides_body_roles": [
+    "foot"
+   ],
+   "tris": 192,
+   "collection": "NN_chr_boss_usa_L05_conductor_shoes_work_boots",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_shoes_work_boots.L": {
+     "bone": "foot.L",
+     "role": "shoe"
+    },
+    "NN_chr_boss_usa_L05_conductor_shoes_work_boots.R": {
+     "bone": "foot.R",
+     "role": "shoe"
+    }
+   }
+  },
+  "prop/signal_lantern": {
+   "name": "Signal lantern",
+   "category": "prop",
+   "id": "signal_lantern",
+   "player_slot": "prop (left hip)",
+   "detachable": true,
+   "hides_body_roles": [],
+   "tris": 200,
+   "collection": "NN_chr_boss_usa_L05_conductor_prop_signal_lantern",
+   "meshes": {
+    "NN_chr_boss_usa_L05_conductor_prop_signal_lantern": {
+     "bone": "hips",
+     "role": "prop"
+    },
+    "NN_chr_boss_usa_L05_conductor_prop_signal_lantern_glass": {
+     "bone": "hips",
+     "role": "prop_glow"
+    }
+   }
+  }
+ },
+ "default_look": [
+  "hat/conductor_cap",
+  "neck/whistle",
+  "top/transit_coat",
+  "bottom/uniform_pants",
+  "shoes/work_boots",
+  "prop/signal_lantern"
+ ],
+ "glow_meshes": [
+  "NN_chr_boss_usa_L05_conductor_prop_signal_lantern_glass"
+ ],
+ "tris": {
+  "file_total": 3188,
+  "dressed_visible": 2160
+ },
+ "rules": {
+  "visibility": "show the base + worn items; hide base meshes whose nn_role is in a worn item's hides_body_roles",
+  "detach": "detachable items carry nn_detach = true: reparent the mesh to a RigidBody3D to knock it off (BossBody.knock_off)",
+  "glow": "meshes in glow_meshes carry nn_glow = true: make them unshaded / emissive (their atlas rect is unlit)",
+  "player": "top / bottom / shoes replace the player's item of that category; jewelry and props fit the player's fists / head"
+ },
+ "gimmick": {
+  "name": "On the beat",
+  "how": "his wind-ups snap to the boss track's beat; when the train passes he tries an unblockable shove toward the tracks",
+  "counter": "guard on the beat; parry the last hit before the train to swap places: he hits the train and loses a mark",
+  "glow": "prop/signal_lantern glass is nn_glow: warm OmniLight3D inside (keep it amber-white, never red, in the boss court); swing it on the beat"
+ },
+ "fly_off_suggested": {
+  "hat/conductor_cap": "first posture break",
+  "neck/whistle": "hit that leaves him at 60 % of a mark",
+  "prop/signal_lantern": "first finisher (loot)"
+ },
+ "curve": {
+  "marks": 3,
+  "windup_ms": [
+   440,
+   660
+  ],
+  "feints": 0.28,
+  "unblockables": 0.18,
+  "hp_per_mark": 190,
+  "damage": 16
+ },
+ "crew": "armored goons + goons in work jackets / hi-vis vests / beanies (goon kit dress code L05)"
+}

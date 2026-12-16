@@ -10,8 +10,9 @@ var main
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(OUT)
 	get_window().size = Vector2i(1280, 720)
-	var saved_world: Dictionary = GameData.save["world"].duplicate(true)
+	var saved_world: Dictionary = GameData.save.duplicate(true)
 	GameData.save["world"] = {}
+	GameData.save["taken"] = {}
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await _wait(1.5)
@@ -66,7 +67,7 @@ func _ready() -> void:
 	main.show_map("globe")
 	await _wait(1.5)
 	_shot("11_back_to_globe")
-	GameData.save["world"] = saved_world
+	GameData.save = saved_world
 	GameData.write_save()
 	print("FLOWCHECK_DONE")
 	get_tree().quit()

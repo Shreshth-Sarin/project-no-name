@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/env/kit/usa2/meshes/usa_canopy.res" id="1_0ualj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8xr8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmoks"]
+
+[node name="usa_canopy" type="MeshInstance3D" unique_id=708781725]
+mesh = ExtResource("1_0ualj")
+metadata/extras = {
+"nn_item_id": 229.0,
+"nn_kit": "usa2",
+"nn_layer": "setpiece",
+"nn_region": "usa",
+"nn_snap": "free",
+"nn_tags": "light"
+}
+
+[node name="NN_env_kit_usa_canopy_c0" type="StaticBody3D" parent="." unique_id=1679392253]
+transform = Transform3D(0.5, 0, 0, 0, 4.2, 0, 0, 0, 0.5, -2.5, 2.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_canopy_c0" unique_id=352325882]
+shape = SubResource("BoxShape3D_e8xr8")
+
+[node name="NN_env_kit_usa_canopy_c1" type="StaticBody3D" parent="." unique_id=932869609]
+transform = Transform3D(0.5, 0, 0, 0, 4.2, 0, 0, 0, 0.5, 2.5, 2.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NN_env_kit_usa_canopy_c1" unique_id=611043900]
+shape = SubResource("BoxShape3D_vmoks")

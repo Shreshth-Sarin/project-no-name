@@ -1,5 +1,5 @@
 extends Node
-# Boss check (Dec 6) in USA L01: Lil' Ronnie spawns through the level's own boss code with his model, his items come
+# Boss check (Dec 6; 2 marks since Dec 11) in USA L01: Lil' Ronnie spawns through the level's own boss code with his model, his items come
 # off on the fly_off events (EnemyDefs.BOSSES), and the last finisher puts him down.
 # Screenshots + log in res://tests/_out/boss/ (log.txt). Run: run_project(scene = "res://tests/boss_check.tscn").
 
@@ -53,20 +53,13 @@ func _ready() -> void:
 	await _wait(2.6)
 	boss.next_atk_t = Fight.now + 600000.0
 	await _hold(boss, p, "4_after_mark_1")
-	_log("after finisher 1 worn=%s marks=%d state=%s" % [bb.worn, boss.marks, boss.state])
-	boss.break_enemy()
-	boss.do_finisher()
-	await _wait(0.3)
-	_shot("5_jacket_flying")
-	await _wait(2.6)
-	boss.next_atk_t = Fight.now + 600000.0
-	await _hold(boss, p, "5_after_mark_2")
-	_log("after finisher 2 worn=%s marks=%d visible_tris=%d" % [bb.worn, boss.marks, bb.visible_tris()])
+	_log("after finisher 1 worn=%s marks=%d state=%s visible_tris=%d" % [bb.worn, boss.marks, boss.state, bb.visible_tris()])
+	# Dec 11: Ronnie has 2 marks (sheet curve); the jacket and chain came off with the first finisher
 	boss.break_enemy()
 	boss.do_finisher()
 	await _wait(1.2)
 	_shot("6_down")
-	_log("after finisher 3 state=%s marks=%d loose=%d" % [boss.state, boss.marks, bb.loose.size()])
+	_log("after finisher 2 state=%s marks=%d loose=%d" % [boss.state, boss.marks, bb.loose.size()])
 	_finish()
 
 
