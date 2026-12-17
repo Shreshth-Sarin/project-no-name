@@ -10448,30 +10448,6 @@ metadata/extras = {
 "nn_tags": "breakable,glass,light"
 }
 
-[node name="Breakable_usa_cooler7" type="Node3D" parent="Scenes" unique_id=1437012312]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, -21)
-script = ExtResource("40_8jh4u")
-radius = 1.1
-metadata/loot = false
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_cooler",
-"pos": [-5.0, 0.0, -21.0],
-"rot_deg": 90.0,
-"tag": "breakable"
-}
-
-[node name="usa_cooler" type="MeshInstance3D" parent="Scenes/Breakable_usa_cooler7" unique_id=2034740110 instance=ExtResource("51_te84x")]
-mesh = ExtResource("52_e2pa5")
-metadata/extras = {
-"nn_item_id": 226.0,
-"nn_kit": "usa2",
-"nn_layer": "addon",
-"nn_region": "usa",
-"nn_snap": "wall",
-"nn_tags": "breakable,glass,light"
-}
-
 [node name="Breakable_usa_cooler8" type="Node3D" parent="Scenes" unique_id=289884346]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 13, 0, -21)
 script = ExtResource("40_8jh4u")
@@ -11119,30 +11095,6 @@ metadata/extras = {
 "nn_tags": "breakable"
 }
 
-[node name="Breakable_usa_shelf_wall8" type="Node3D" parent="Scenes" unique_id=72377013]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, -35)
-script = ExtResource("40_8jh4u")
-radius = 1.1
-metadata/loot = false
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_shelf_wall",
-"pos": [-3.0, 0.0, -35.0],
-"rot_deg": 90.0,
-"tag": "breakable"
-}
-
-[node name="usa_shelf_wall" type="MeshInstance3D" parent="Scenes/Breakable_usa_shelf_wall8" unique_id=1536025493 instance=ExtResource("69_cr8ad")]
-mesh = ExtResource("70_1qpnu")
-metadata/extras = {
-"nn_item_id": 225.0,
-"nn_kit": "usa2",
-"nn_layer": "addon",
-"nn_region": "usa",
-"nn_snap": "wall",
-"nn_tags": "breakable"
-}
-
 [node name="Breakable_usa_shelf_wall9" type="Node3D" parent="Scenes" unique_id=964580854]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 13, 0, -35)
 script = ExtResource("40_8jh4u")
@@ -11560,30 +11512,6 @@ metadata/layout = {
 }
 
 [node name="usa_cooler" type="MeshInstance3D" parent="Scenes/Breakable_usa_cooler14" unique_id=1810900137 instance=ExtResource("51_te84x")]
-mesh = ExtResource("52_e2pa5")
-metadata/extras = {
-"nn_item_id": 226.0,
-"nn_kit": "usa2",
-"nn_layer": "addon",
-"nn_region": "usa",
-"nn_snap": "wall",
-"nn_tags": "breakable,glass,light"
-}
-
-[node name="Breakable_usa_cooler15" type="Node3D" parent="Scenes" unique_id=1943875498]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -59)
-script = ExtResource("40_8jh4u")
-radius = 1.1
-metadata/loot = false
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_cooler",
-"pos": [1.0, 0.0, -59.0],
-"rot_deg": 0.0,
-"tag": "breakable"
-}
-
-[node name="usa_cooler" type="MeshInstance3D" parent="Scenes/Breakable_usa_cooler15" unique_id=342791270 instance=ExtResource("51_te84x")]
 mesh = ExtResource("52_e2pa5")
 metadata/extras = {
 "nn_item_id": 226.0,

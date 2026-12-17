@@ -1175,9 +1175,44 @@ func _swing_door(at: Vector3) -> void:
 		return
 	var r0 := best.rotation.y
 	var tw := create_tween()
-	tw.tween_property(best, "rotation:y", r0 - 1.5, 0.25)
+	tw.tween_property(best, "rotation:y", r0 + 1.5 * _door_swing(best), 0.25)
 	tw.tween_interval(1.0)
 	tw.tween_property(best, "rotation:y", r0, 0.6)
+
+
+## Dec 16: which way a spawn-door leaf opens (-1 = out onto the street, as before; +1 = in, into the dark doorway).
+## Leaves always swung out, and L05's area-B leaf swung into the platform stairs beside its doorway. The open leaf is
+## tested once against the level's colliders (cached in meta "swing"); if anything is in the way it opens inwards
+## and the level gets a warning, so a layout edit that puts a prop in a door's arc shows up in the log.
+func _door_swing(leaf: Node3D) -> float:
+	if leaf.has_meta(&"swing"):
+		return float(leaf.get_meta(&"swing"))
+	var dir := -1.0
+	var space := get_world_3d().direct_space_state if is_inside_tree() else null
+	if space:
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.95, 1.9, 0.12)                # the 1.2 x 2.28 leaf, less the hinge end and the floor gap
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = box
+		q.collide_with_areas = false
+		var ex: Array[RID] = []
+		for b in leaf.find_children("*", "CollisionObject3D", true, false):
+			ex.append((b as CollisionObject3D).get_rid())
+		if player:
+			ex.append(player.get_rid())
+		q.exclude = ex
+		var xf := leaf.global_transform
+		xf.basis = xf.basis * Basis(Vector3.UP, -1.5)
+		q.transform = xf * Transform3D(Basis(), Vector3(0.68, 1.25, 0.03))
+		var hits := space.intersect_shape(q, 4)
+		if not hits.is_empty():
+			dir = 1.0
+			var what: Node = hits[0].collider
+			var who := String(what.get_parent().name) if what and what.get_parent() else "?"
+			leaf.set_meta(&"swing_blocker", who)
+			push_warning("%s: door leaf %s would open into %s; it opens inwards" % [name, leaf.name, who])
+	leaf.set_meta(&"swing", dir)
+	return dir
 
 
 ## Enemies slide along XZ boxes (Fight.collide), not physics: walls, props and closed gates. Each box keeps its height

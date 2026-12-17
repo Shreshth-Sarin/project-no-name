@@ -12584,13 +12584,13 @@ metadata/layout = {
 }
 
 [node name="Crate4" type="Node3D" parent="Scenes" unique_id=350940802]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 0, -9.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.6, 0, -12.2)
 script = ExtResource("52_ys8ts")
 metadata/loot = true
 metadata/layout = {
 "kit": "usa2",
 "module": "usa_fish_crate",
-"pos": [7.0, 0.0, -9.5],
+"pos": [6.6, 0.0, -12.2],
 "rot_deg": 90.0,
 "tag": "breakable"
 }
@@ -12607,7 +12607,7 @@ metadata/extras = {
 }
 
 [node name="usa_fish_crate4" type="MeshInstance3D" parent="Scenes" unique_id=783724649 instance=ExtResource("67_6bsjs")]
-transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 7, 0.35, -9.5)
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 6.6, 0.35, -12.2)
 mesh = ExtResource("68_holp2")
 metadata/extras = {
 "nn_item_id": 210.0,
@@ -12620,7 +12620,7 @@ metadata/extras = {
 metadata/layout = {
 "kit": "usa2",
 "module": "usa_fish_crate",
-"pos": [7.0, 0.35, -9.5],
+"pos": [6.6, 0.35, -12.2],
 "rot_deg": 105.0
 }
 
@@ -13427,43 +13427,6 @@ metadata/extras = {
 "nn_tags": "breakable,light_physics"
 }
 
-[node name="usa_container_red3" type="MeshInstance3D" parent="Scenes" unique_id=725406592 instance=ExtResource("83_2ltkv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 0, -45.5)
-mesh = ExtResource("84_lwlre")
-metadata/extras = {
-"nn_item_id": 207.0,
-"nn_kit": "usa2",
-"nn_layer": "prop",
-"nn_region": "usa",
-"nn_snap": "free",
-"nn_tags": "cover,throw_target"
-}
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_container_red",
-"pos": [-2.6, 0.0, -45.5],
-"rot_deg": 90.0,
-"tag": "cover"
-}
-
-[node name="usa_container_blue2" type="MeshInstance3D" parent="Scenes" unique_id=1294574423 instance=ExtResource("85_mjebc")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 2.6, -45.7)
-mesh = ExtResource("86_3t2vr")
-metadata/extras = {
-"nn_item_id": 208.0,
-"nn_kit": "usa2",
-"nn_layer": "prop",
-"nn_region": "usa",
-"nn_snap": "free",
-"nn_tags": "cover,throw_target"
-}
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_container_blue",
-"pos": [-2.6, 2.6, -45.7],
-"rot_deg": 90.0
-}
-
 [node name="usa_container_blue3" type="MeshInstance3D" parent="Scenes" unique_id=612111616 instance=ExtResource("85_mjebc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 0, -52)
 mesh = ExtResource("86_3t2vr")
@@ -13498,43 +13461,6 @@ metadata/layout = {
 "kit": "usa2",
 "module": "usa_container_red",
 "pos": [-2.6, 2.6, -52.2],
-"rot_deg": 90.0
-}
-
-[node name="usa_container_red5" type="MeshInstance3D" parent="Scenes" unique_id=1613211481 instance=ExtResource("83_2ltkv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 0, -58.5)
-mesh = ExtResource("84_lwlre")
-metadata/extras = {
-"nn_item_id": 207.0,
-"nn_kit": "usa2",
-"nn_layer": "prop",
-"nn_region": "usa",
-"nn_snap": "free",
-"nn_tags": "cover,throw_target"
-}
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_container_red",
-"pos": [-2.6, 0.0, -58.5],
-"rot_deg": 90.0,
-"tag": "cover"
-}
-
-[node name="usa_container_blue4" type="MeshInstance3D" parent="Scenes" unique_id=763107738 instance=ExtResource("85_mjebc")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6, 2.6, -58.7)
-mesh = ExtResource("86_3t2vr")
-metadata/extras = {
-"nn_item_id": 208.0,
-"nn_kit": "usa2",
-"nn_layer": "prop",
-"nn_region": "usa",
-"nn_snap": "free",
-"nn_tags": "cover,throw_target"
-}
-metadata/layout = {
-"kit": "usa2",
-"module": "usa_container_blue",
-"pos": [-2.6, 2.6, -58.7],
 "rot_deg": 90.0
 }
 
